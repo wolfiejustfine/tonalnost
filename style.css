@@ -261,9 +261,10 @@ body.reading #score { font-size:24px }
 .tabs { display:flex; border-bottom:1px solid var(--edge); margin-top:6px; gap:18px }
 .tabs button { min-height:44px; padding:4px 0; font-size:15px; color:var(--muted); border-bottom:2px solid transparent; border-radius:0 }
 .tabs button[aria-pressed=true] { border-color:var(--warm); color:var(--warm) }
-#origin { text-underline-offset:3px }
+#origin { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:3px }
 #fromBook { display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; margin:10px 0 0; font-size:14px }
-#songNote { color:var(--muted) }
+#songNote { color:var(--muted); order:1 }
+#songNote:empty,#count:empty { display:none }
 .rawhead>div { display:flex; align-items:center; gap:15px }
 .rawhead .link { min-height:42px }
 #editor .analysis { align-items:center }
@@ -410,7 +411,7 @@ body.at-home .song-menu,body:not(.at-home) .home-menu { display:none }
 #urlMessage,#lyricStatus { color:var(--warm) }
 #pasteLink { min-height:40px; align-self:flex-start }
 #pasteLink+.field { margin-top:4px }
-#bookWords { min-height:36px }
+#bookWords { min-height:44px }
 @media screen and (max-width:900px) {
   #transport { padding-block:3px 9px; gap:6px; justify-content:space-between }
   #transport #play { width:clamp(104px,30vw,140px); padding-inline:10px }

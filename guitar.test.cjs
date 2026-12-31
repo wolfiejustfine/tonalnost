@@ -9,7 +9,8 @@ const book=require('./catalog.json');
 const example=fs.readFileSync(path.join(__dirname,'song.txt'),'utf8');
 test('PDF entries, links and preferences survive the import',()=>{
   assert.equal(book.length,46);
-  assert.equal(book.filter(x=>x.url).length,40);
+  assert.equal(book.filter(x=>x.url && !x.webSource).length,40);
+  assert.equal(book.filter(x=>x.url && x.webSource).length,6);
   assert.equal(book.filter(x=>x.name==='Искала').length,1);
   assert.equal(book.filter(x=>x.raw).length,2);
   assert.equal(book.filter(x=>x.shift||x.target).length,10);

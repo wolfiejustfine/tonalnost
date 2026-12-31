@@ -3,6 +3,14 @@ const assert=require('node:assert/strict');
 const S=require('./songs');
 const M=require('./music');
 const catalog=require('./catalog.json');
+test('all 46 PDF titles resolve by their own online link without fetching a chart',()=>{
+  assert.equal(catalog.length,46);
+  assert.deepEqual(catalog.filter(x=>x.webSource).map(x=>x.id),[1,8,12,19,30,31]);
+  for(const entry of catalog) {
+    assert.equal(new URL(entry.url).protocol,'https:');
+    assert.equal(S.lookup(entry.url,catalog,[]).entry.id,entry.id);
+  }
+});
 test('the recording metadata is combined with the previously analysed sections',()=>{
   const entry=catalog.find(e=>e.id===17);
   const chart=M.parse(entry.raw);

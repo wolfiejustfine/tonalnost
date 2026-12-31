@@ -549,7 +549,7 @@ function inspect() {
   draft = Music.parse($('raw').value);
   const count = draft.chords.length;
   $('count').textContent = count ? 'Найдено аккордов — ' + count : $('raw').value.trim() ?
-    'Аккорды не распознаны. Проверьте запись, например Am или C/G.' : 'Вставьте текст с аккордами';
+    'Аккорды не распознаны. Проверьте запись, например Am или C/G.' : '';
   $('save').disabled = count === 0;
   if (!manualKey) fillKeys($('editkey'),draft.key);
   displayShifts();
@@ -564,14 +564,14 @@ function editor(isNew,entry=null) {
   audioDraft=false;
   userShift=false;
   bookEntry=entry;
-  $('pasteLink').hidden=!isNew;
+  $('pasteLink').hidden=!isNew || !!entry;
   $('audioStatus').hidden=true;
   $('audioImport').disabled=false;
   document.querySelector('.new-shift').hidden=!isNew;
   $('fromBook').hidden=!entry;
   $('origin').hidden=!entry?.url;
   $('origin').href=entry?.url||'';
-  $('songNote').textContent=entry ? bookHint(entry) || 'Пробный сдвиг −2. Проверьте голосом.' : '';
+  $('songNote').textContent=entry ? bookHint(entry) : '';
   silence();
   creating = isNew;
   manualKey = !isNew;
@@ -584,7 +584,7 @@ function editor(isNew,entry=null) {
   $('editor').showModal();
   fitEditor();
   document.querySelector('.edit-body').scrollTop = 0;
-  $('raw').focus();
+  if(!entry) $('raw').focus();
   $('raw').setSelectionRange(0,0);
   $('raw').scrollTop = 0;
 }

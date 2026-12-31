@@ -140,7 +140,7 @@
     <button id="stage" data-icon="expand">Режим чтения</button>
     <button id="edit" data-icon="edit">Изменить песню</button>
     <button id="lyricsOpen" data-icon="words">Слова песни</button>
-    <a id="sourceLink" target="_blank" rel="noopener noreferrer" data-icon="chain" hidden>Открыть ссылку из PDF</a>
+    <a id="sourceLink" target="_blank" rel="noopener noreferrer" data-icon="chain" hidden>Открыть подбор онлайн</a>
     <details id="exportSong">
       <summary>Поделиться и скачать</summary>
       <button id="shareSong" data-icon="upload">Ссылка на эту песню</button>
@@ -182,7 +182,7 @@
   <form id="urlForm">
     <div class="heading"><h2 id="urlTitle">Добавить по ссылке</h2><button type="button" class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
     <label class="field">Ссылка на песню<input id="urlValue" type="url" required inputmode="url" placeholder="https://…" autocapitalize="off" autocomplete="off"></label>
-    <p>Подойдёт ссылка из «Тональности», ссылка из PDF или прямая ссылка на ваш файл TXT или ChordPro. Из PDF откроется сохранённый подбор, если он уже есть на устройстве.</p>
+    <p>Подойдёт ссылка из «Тональности», ссылка на подбор из песенника или прямая ссылка на ваш файл TXT или ChordPro. Если песня уже есть на устройстве, откроется ваша версия.</p>
     <p id="urlMessage" role="status" hidden></p>
     <div class="footer"><button class="btn plain" type="button" id="urlManual" hidden>Вставить текст</button><button id="urlSave" class="btn primary">Добавить</button></div>
   </form>
@@ -200,7 +200,7 @@
     <div class="edit-body">
     <button id="pasteLink" class="link accent" data-icon="chain" type="button">Добавить по ссылке</button>
     <label class="field">Название песни<input id="name" type="text" maxlength="160" placeholder="Можно оставить пустым" autocomplete="off"></label>
-    <div id="fromBook" hidden><button class="link accent" type="button" id="bookWords" hidden>Слова песни</button><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Открыть ссылку из PDF</a></div>
+    <div id="fromBook" hidden><button class="link accent" type="button" id="bookWords" hidden>Слова песни</button><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Открыть подбор онлайн</a></div>
     <div class="heading rawhead"><label for="raw">Текст с аккордами</label>
       <div><button class="link" type="button" data-icon="sound" id="audioImport">Из аудио</button>
       <button class="link" type="button" data-icon="upload" id="import">Из файла</button></div>
