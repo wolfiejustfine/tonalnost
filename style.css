@@ -96,6 +96,7 @@ h1[tabindex="-1"]:focus { outline:none }
 .lyric,.harmony { white-space:pre-wrap; overflow-wrap:anywhere }
 .music-line { margin-bottom:.72em; break-inside:avoid; page-break-inside:avoid }
 .music-line.continues { margin-bottom:.08em; break-after:avoid }
+.music-line.continues:has(+ .music-line .harmony) { margin-bottom:.52em }
 .harmony { position:relative; height:max(24px,1.31em); font-weight:700; color:var(--warm); font-size:.92em; line-height:1.24 }
 .harmony>* { position:absolute; display:inline; font:inherit; text-align:left; bottom:0; border-radius:4px; max-width:100%; white-space:nowrap }
 .harmony button { min-width:24px; min-height:24px; scroll-margin-block:72px }

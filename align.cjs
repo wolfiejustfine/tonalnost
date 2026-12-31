@@ -16,6 +16,19 @@ function placements(id, rows) {
         ['Финал', [verse.slice(0,1)], [1]] // First line of the first stanza again.
       ];
     }
+    case 2: { // От заката до рассвета
+      const [loop]=rows;
+      const answer=word=>loop.length===4?[1,word]:[1];
+      const refrain=['Припев', [loop,loop], [1,6],answer(4),[1,6],answer(3)];
+      return [
+        ['Куплет 1', [loop,loop], [1,4],answer(5),[1,4],answer(6)],
+        refrain,
+        ['Куплет 2', [loop,loop], [1,5],answer(6),[1,5],answer(5)],
+        refrain,
+        ['Переход', [loop,loop,loop], [1,6],answer(3),[1,7],answer(6),[1,5],answer(5)],
+        refrain
+      ];
+    }
     case 3: { // Выхода нет
       const [intro, verse, chorus, end] = rows;
       const refrain = ['Припев', [chorus,chorus,end], [1,3],[1,4],[1,3],[1,3],[1,2],[1]];
@@ -27,6 +40,83 @@ function placements(id, rows) {
         refrain,
         ['Куплет 3', [verse,verse], [1,4,8],[1,3,5],[1,4,7],[1,3],[1]],
         ['Припев', [chorus,chorus,end,end], ...refrain.slice(2), [1,2],[1]]
+      ];
+    }
+    case 4: { // Сансара
+      const [intro, verse, a, b]=rows;
+      const words=[[1,5],[1,4],[1],[1,5],[1]];
+      const refrain=label=>[label,[a,b,a,b],...words,...words];
+      const voices='Припев · Баста и Диана Арбенина, все';
+      const verses=Array(5).fill(verse);
+      return [
+        ['Вступление', [intro]],
+        ['Куплет 1 · Баста', verses, [1,3],[1],[1,4],[1],[1],[1,7],[1,6],[1,5],[1],[1]],
+        refrain(voices),
+        ['Куплет 2 · Баста', verses, [1,4],[1],[1,6],[1,7],[1],[1,9],[1],[1,5],[1],[1]],
+        refrain('Припев · Все'),
+        ['Бридж · Диана Арбенина', [a,b], ...words],
+        refrain(voices)
+      ];
+    }
+    case 5: { // Люби меня люби
+      const [loop]=rows;
+      const refrain=['Припев', [loop,loop], [1,4],[1,4],[1,4],[1,3]];
+      return [
+        ['Куплет 1', [loop], ...starts(4)], refrain,
+        ['Повтор', [loop], [1,3],[1,3]],
+        ['Куплет 2', [loop], ...starts(4)], refrain,
+        ['Повтор', [loop], [1,4],[1,4]], refrain,
+        ['Припев', [loop,loop,loop.slice(0,1)], ...refrain.slice(2), [1]]
+      ];
+    }
+    case 6: { // Дорога в облака
+      const [verse,p,q,r,...chorus]=rows;
+      const detailed=chorus.length===4;
+      const refrain=detailed
+        ? ['Припев',chorus,[1,5],[1,4],[1,5],[1,3]]
+        : ['Припев',chorus,[1,3,5],[1,4],[1,3,6],[1,3]];
+      return [
+        ['Куплет 1', [verse,verse], [1],[1,4],[1],[1,3]],
+        detailed ? ['Переход', [p,q,r], [1,3,5,6],[1,3,5],[1,7]]
+                 : ['Переход', [p,q,r], [1,5],[1,5],[1,7]],
+        refrain,
+        ['Куплет 2', [verse,verse], [1],[1,2],[1],[1,3]],
+        detailed ? ['Переход', [p,q,r], [1,4,6,9],[1,3,4],[1,5]]
+                 : ['Переход', [p,q,r], [1,6],[1,4],[1,5]],
+        refrain
+      ];
+    }
+    case 7: { // Проклятый старый дом
+      const [intro,a,b,chorus,breakRow]=rows;
+      const refrain=['Припев', [chorus,chorus], [1,6],[1,5],[1,5],[1,4,7],[1]];
+      return [
+        ['Вступление', [intro]],
+        ['Куплет 1', [a,b], [1,4],[1,4],[1,4],[1],[1]],
+        refrain,
+        ['Куплет 2', [a,b], [1,5],[1,6],[1,4],[1],[1]],
+        refrain,
+        ['Проигрыш', [breakRow]],
+        ['Финал · По схеме куплета', [a], [1,5],[1,4]]
+      ];
+    }
+    case 9: { // Песня друзей
+      const [a,b,c,breakRow]=rows;
+      const verse=[a,b,c,breakRow];
+      return [
+        ['Куплет 1', verse, [1,4],[1,4],[1,4,6],[1,3],[1,3],[1,2],[1,2]],
+        ['Куплет 2', verse, [1,4],[1,4],[1,3,4],[1,3],[1,3],[1,2],[1,2]],
+        ['Куплет 3', verse, [1,4],[1,4],[1,4,5],[1,4],[1,4],[1,2],[1,3]]
+      ];
+    }
+    case 10: { // Медведица
+      const [loop]=rows;
+      const part=title=>[title,[loop],...starts(4)];
+      const refrain=['Припев', [loop,loop], [1,2,5],[1],[1,2,5],[1]];
+      return [
+        part('Куплет 1'), part('Продолжение'), refrain,
+        part('Куплет 2'), part('Продолжение'), refrain,
+        ['Припев', [loop,loop], [1,5],[1,5],[1,2,5],[1]],
+        ['Финал', [loop.slice(0,1)], [1]]
       ];
     }
     case 16: { // Как жизнь без весны

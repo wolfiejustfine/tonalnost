@@ -99,7 +99,7 @@ const Songs=((M)=>{
   function lookup(link,list,library) {
     const path=address(link);
     if(!path) return {};
-    const entry=list.find(x=>[x.url,x.tableUrl].some(url=>url && address(url)===path));
+    const entry=list.find(x=>[x.url,x.tableUrl,x.lyricsUrl].some(url=>url && address(url)===path));
     const found=library.find(s=>(entry && s.book===entry.id) || (s.link && address(s.link)===path));
     return {entry,found};
   }
@@ -107,16 +107,23 @@ const Songs=((M)=>{
     return {id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
       shift:entry.defaultShift??entry.shift??entry.trial??0,raw:entry.raw,note:entry.note,tempo:entry.tempo};
   }
-  const bookVersion=4;
+  const bookVersion=5;
   // Used both on device upgrades and when importing a backup without a version.
   // Match the old chart byte for byte. Keep all personal settings and edits.
   function updateBuiltin(song,builtins,from=0) {
     const entry=builtins.find(b=>b.id===song.book);
-    if(!entry || (from>=2 && !entry.lyrics)) return;
-    if(song.raw===entry.previous || (from<2 && song.raw===entry.raw && song.id==='book-'+entry.id)) {
-      song.raw=entry.raw;
-      song.note=entry.note;
-      song.tempo??=entry.tempo;
+    if(!entry || from>=(entry.lyricsVersion || (entry.lyrics ? 4 : 2))) return;
+    for(const settings of [song,song.otherSettings]) {
+      if(typeof settings?.raw!=='string') continue;
+      const version=[entry,entry.alternate].find(v=>v && settings.raw===v.previous);
+      if(version) {
+        settings.raw=version.raw;
+        settings.note=version.note;
+        if(settings===song) song.tempo??=entry.tempo;
+      } else if(from<2 && settings.raw===entry.raw && song.id==='book-'+entry.id) {
+        settings.note=entry.note;
+        song.tempo??=entry.tempo;
+      }
     }
   }
   // Only install entries introduced since the user's previous release.

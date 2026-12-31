@@ -17,6 +17,7 @@
   },
   {
     "id": 4, "name": "Сансара", "key": "Em",
+    "note": "Бридж по схеме припева.",
     "parts": [["Вступление", "C Am Em D"], ["Куплет", "C Am Em"], ["Припев", "Am C G D", "Am C Em D"]],
     "url": "https://mychords.net/en/basta/92494-basta-sansara.html"
   },
@@ -28,6 +29,9 @@
   },
   {
     "id": 6, "name": "Дорога в облака", "key": "Gm",
+    "otherKey": "Am",
+    "other": [["Куплет", "Am Dm Am"], ["Переход", "E Am E Am", "G C Am", "Dm E"], ["Припев", "Am Dm", "E Am", "Dm Am", "E Am"]],
+    "otherNote": "Второй куплет по схеме первого.",
     "parts": [["Куплет", "Gm Cm Gm"], ["Переход", "D7 Gm", "F Gm", "Eb D7"], ["Припев", "D7 Gm Cm Dm Eb", "Cm Gm Eb D7 Gm"]],
     "url": "https://mychords.net/en/bravo/5966-bravo-doroga-v-oblaka.html"
   },
@@ -43,6 +47,7 @@
   },
   {
     "id": 9, "name": "Песня друзей", "key": "C",
+    "note": "Слова Ю. Энтина, музыка Г. Гладкова.",
     "parts": [["Куплет", "C Em Dm G", "C Em Am", "Dm G C Am"], ["Проигрыш", "C Bb C Eb"]],
     "url": "https://mychords.net/ru/bremenskiye-muzykanty/283118-iz-mf-bremenskiye-muzykanty-pesnya-druzey-nichego.html"
   },

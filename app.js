@@ -314,7 +314,7 @@ function renderScore() {
         // A very short tail looks like a new lyric. Prefer to wrap at a chord
         // and keep its phrase together, or move the preceding word with it.
         const tail=text.slice(end).trim();
-        if (space>start && /^\S+(?:\s+\S+)?$/.test(tail)) {
+        if (space>start && /^\S+(?:\s+\S+){0,2}$/.test(tail)) {
           const cue=cells.slice().reverse().find(({pos})=>
             pos>start && pos<=end && /\s/.test(text[pos-1]) && /\S\s+\S/.test(text.slice(pos)) &&
             textWidth(text.slice(start,pos))>=width*.42 && textWidth(text.slice(pos))<=width);

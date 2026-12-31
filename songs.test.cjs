@@ -18,7 +18,7 @@ test('the recording metadata is combined with the previously analysed sections',
   assert.equal(chart.chords.length,81);
   assert.equal(S.text(chart).split('\n').length,52);
   assert.equal(entry.tempo,105);
-  assert.equal(catalog.filter(e=>e.lyrics).length,7);
+  assert.equal(catalog.filter(e=>e.lyrics && !e.lyricsVersion).length,7);
 });
 test('adding words preserves all symbols in the original order, including long names',()=>{
   const entry=catalog.find(e=>e.id===29);
@@ -70,10 +70,10 @@ const progressions=require('./progressions.json');
 const available=book.filter(e=>e.raw);
 test('book distinguishes supplied fragments from hints and preserves older lyrics',()=>{
   assert.equal(available.length,36);
-  assert.equal(book.filter(e=>e.alternate).length,3);
+  assert.deepEqual(book.filter(e=>e.alternate).map(e=>e.id),[2,6,17,29]);
   assert.deepEqual(book.filter(e=>!e.raw).map(e=>e.id),[14,18,20,26,33,34,35,38,40,42]);
   assert.match(book.find(e=>e.id===38).hint,/нота A/);
-  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,8);
+  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,15);
   for(const entry of book.filter(e=>e.lyrics)) {
     assert.equal(S.text(M.parse(entry.raw)),entry.lyrics.trim().replace(/\n+/g,'\n'));
   }
@@ -90,7 +90,7 @@ test('all supplied sections, chords and bass notes appear exactly at the request
       // Check the exact table before layout expands rows across repeated stanzas.
       const chart=M.parse(entry.lyrics ? version.previous : song.raw);
       const t=M.transpose(song.source,song.shift);
-      assert.equal(t.target,row.key,row.name);
+      assert.equal(t.target,i && row.otherKey || row.key,row.name);
       const expected=parts.flatMap(([, ...lines])=>lines.flatMap(line=>line.split(' ')));
       assert.deepEqual(chart.chords.map(t.format),expected,row.name);
       if(entry.lyrics) {
@@ -114,30 +114,56 @@ test('all supplied sections, chords and bass notes appear exactly at the request
   const h=book.find(e=>e.id===13);
   assert.deepEqual(M.parse(h.raw).chords.map(c=>c.raw),['A','F','D']);
 });
-test('all seven songbook texts have chords on word boundaries, in the same stanza order',()=>{
+test('all songbook texts have chords on word boundaries, in the same stanza order',()=>{
   const aligned=available.filter(e=>e.lyrics);
-  assert.deepEqual(aligned.map(e=>e.id),[1,3,16,21,43,45,47]);
+  assert.deepEqual(aligned.filter(e=>!e.lyricsVersion).map(e=>e.id),[1,3,16,21,43,45,47]);
   let count=0;
   for(const entry of aligned) {
-    const parsed=M.parse(entry.raw);
-    const lyrics=parsed.lines.filter(line=>line.kind==='lyrics' && line.text);
-    const sections=parsed.lines.filter(line=>line.kind==='label');
-    assert.ok(!sections.some(line=>line.text==='Слова'));
-    assert.equal(sections.length,entry.lyrics.trim().split(/\n\s*\n/).length+(entry.id===3?1:0));
-    assert.equal(parsed.lines.filter(l=>l.kind==='lyrics' && !l.text).length,entry.id===3?1:0);
-    assert.deepEqual(lyrics.map(l=>l.text),entry.lyrics.trim().split(/\n+/));
-    assert.match(entry.note,/примерная/);
-    assert.equal(M.plain(parsed,c=>c.raw),entry.raw);
-    for(const line of lyrics) {
-      count++;
-      assert.equal(line.cells[0]?.pos,0,entry.name);
-      for(const cell of line.cells) {
-        assert.ok(cell.chord && line.text[cell.pos] && /\S/.test(line.text[cell.pos]));
-        assert.ok(!cell.pos || /\s/.test(line.text[cell.pos-1]),entry.name);
+    for (const version of [entry,entry.alternate].filter(Boolean)) {
+      const parsed=M.parse(version.raw);
+      const lyrics=parsed.lines.filter(line=>line.kind==='lyrics' && line.text);
+      const sections=parsed.lines.filter(line=>line.kind==='label');
+      assert.ok(!sections.some(line=>line.text==='Слова'));
+      const instrumental=parsed.lines.filter(l=>l.kind==='lyrics' && !l.text).length;
+      assert.equal(sections.length,entry.lyrics.trim().split(/\n\s*\n/).length+instrumental);
+      assert.deepEqual(lyrics.map(l=>l.text),entry.lyrics.trim().split(/\n+/));
+      assert.match(version.note,/примерная/);
+      assert.equal(M.plain(parsed,c=>c.raw),version.raw);
+      for(const line of lyrics) {
+        if(!entry.lyricsVersion) count++;
+        assert.equal(line.cells[0]?.pos,0,entry.name);
+        for(const cell of line.cells) {
+          assert.ok(cell.chord && line.text[cell.pos] && /\S/.test(line.text[cell.pos]));
+          assert.ok(!cell.pos || /\s/.test(line.text[cell.pos-1]),entry.name);
+        }
       }
     }
   }
   assert.equal(count,230);
+});
+test('new lyrics replace only stock charts in both stored versions, including backups',()=>{
+  const updated=available.filter(e=>e.lyricsVersion===5);
+  assert.deepEqual(updated.map(e=>e.id),[2,4,5,6,7,9,10]);
+  for(const entry of updated) {
+    assert.equal(S.text(M.parse(entry.previous)),'');
+    assert.ok(!/https?:|You might also like|[\\*]/.test(entry.lyrics));
+    if(entry.lyricsUrl) assert.equal(S.lookup(entry.lyricsUrl,book,[]).entry.id,entry.id);
+  }
+  const first=updated[0],primary={...S.fromBook(first),raw:first.previous,shift:-1};
+  const alt={...primary,raw:first.alternate.previous,edition:1,shift:1,otherSettings:{...primary}};
+  const custom={...primary,raw:primary.raw+'\nМой текст',otherSettings:{...alt}};
+  const lib={bookVersion:4,songs:[alt]};
+  assert.ok(S.upgradeBook(lib,available));
+  assert.equal(lib.songs.length,1);
+  assert.equal(alt.raw,first.alternate.raw);
+  assert.equal(alt.otherSettings.raw,first.raw);
+  assert.equal(alt.shift,1);
+  assert.equal(alt.otherSettings.shift,-1);
+  assert.equal(S.arrangement(alt,first),first.alternate);
+  S.updateBuiltin(custom,available);
+  assert.equal(custom.raw,primary.raw+'\nМой текст');
+  assert.equal(custom.otherSettings.raw,first.alternate.raw);
+  assert.equal(S.upgradeBook(lib,available),false);
 });
 test('v3 stock charts and backups gain word positions without changing personal settings',()=>{
   const entries=available.filter(e=>e.lyrics);
@@ -147,7 +173,7 @@ test('v3 stock charts and backups gain word positions without changing personal 
   const custom={...old[0],id:'personal',raw:old[0].raw+'\nМоя пометка'};
   const library={bookVersion:3,open:custom.id,zoom:2,songs:[...old,structuredClone(custom)]};
   assert.ok(S.upgradeBook(library,available));
-  assert.equal(library.bookVersion,4);
+  assert.equal(library.bookVersion,S.bookVersion);
   assert.equal(library.songs.length,entries.length+1);
   for(const [i,entry] of entries.entries()) {
     assert.deepEqual(library.songs[i],{...saved[i],raw:entry.raw,note:entry.note});

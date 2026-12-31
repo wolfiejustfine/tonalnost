@@ -25,12 +25,14 @@ function brief(entry, row, parts) {
     rows.push(...chords.map(line=>line.split(/\s+/)));
     return ['['+label+']',...chords].join('\n');
   });
-  const lyrics=entry.lyrics || (entry.raw && Songs.text(Music.parse(entry.raw)));
+  // v3 already contained seven separate lyric blocks. Later additions replace
+  // chord-only charts, including the saved second version of a song.
+  const lyrics=entry.lyricsVersion ? '' : entry.lyrics || (entry.raw && Songs.text(Music.parse(entry.raw)));
   if(lyrics) groups.push('[Слова]\n'+lyrics.trim());
   const raw=groups.join('\n\n');
   const settings={source,defaultShift:shift,brief:true};
   if(entry.lyrics) {
-    // Keep the exact v3 text to distinguish stock charts from personal edits.
+    // Keep the original text to distinguish stock charts from personal edits.
     const note=[row.note,'Расстановка аккордов примерная.'].filter(Boolean).join(' ');
     return {...settings,raw:align(entry,rows),previous:raw,note};
   }
@@ -61,7 +63,7 @@ function buildBook() {
       entry.alternate=fragment;
     } else {
       Object.assign(entry,fragment,{introduced:3});
-      if(row.other) entry.alternate=brief(entry,row,row.other);
+      if(row.other) entry.alternate=brief(entry,{...row,key:row.otherKey||row.key,note:row.otherNote||row.note},row.other);
     }
   }
   return book;
