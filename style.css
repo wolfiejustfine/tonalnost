@@ -443,6 +443,7 @@ summary { cursor:pointer; padding:13px 0; font-weight:600; font-size:15px }
 #changes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(119px,100%),1fr)); row-gap:6px; margin:14px 0 20px; font-size:16px }
 #changes div { display:flex; gap:6px; align-items:center; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
 #changes strong { color:var(--warm) }
+#changes>span { grid-column:1/-1; color:var(--muted); font-size:14px }
 #changes .ico { width:16px; color:var(--muted) }
 #changes.wide-names { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
 .reduce { display:flex; gap:10px; align-items:center; cursor:pointer; min-height:38px; line-height:1.3 }

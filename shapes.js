@@ -37,7 +37,7 @@ function compareChords() {
     change.append(make('span','',original),icon('right'),make('strong','',item.name));
     $('changes').append(change);
   }
-  if (!examples.size) $('changes').append(make('span','', 'Аппликатуры останутся прежними.'));
+  if (!examples.size && !n) $('changes').append(make('span','', 'Сейчас уже выбраны удобные формы.'));
 }
 $('simplify').onclick = () => {
   withCapo=!!song.capo;

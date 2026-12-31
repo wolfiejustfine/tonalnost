@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="tonality-version" content="097a0880ce2c446a">
+<meta name="tonality-version" content="10e438982e42afee">
 <link rel="manifest" href="./app.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Тональность</title>
@@ -1214,6 +1214,7 @@ summary { cursor:pointer; padding:13px 0; font-weight:600; font-size:15px }
 #changes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(119px,100%),1fr)); row-gap:6px; margin:14px 0 20px; font-size:16px }
 #changes div { display:flex; gap:6px; align-items:center; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
 #changes strong { color:var(--warm) }
+#changes>span { grid-column:1/-1; color:var(--muted); font-size:14px }
 #changes .ico { width:16px; color:var(--muted) }
 #changes.wide-names { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
 .reduce { display:flex; gap:10px; align-items:center; cursor:pointer; min-height:38px; line-height:1.3 }
@@ -2940,7 +2941,7 @@ function compareChords() {
     change.append(make('span','',original),icon('right'),make('strong','',item.name));
     $('changes').append(change);
   }
-  if (!examples.size) $('changes').append(make('span','', 'Аппликатуры останутся прежними.'));
+  if (!examples.size && !n) $('changes').append(make('span','', 'Сейчас уже выбраны удобные формы.'));
 }
 $('simplify').onclick = () => {
   withCapo=!!song.capo;
