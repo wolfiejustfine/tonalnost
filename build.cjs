@@ -20,6 +20,7 @@ const vars = {
   ENGINE: read('music.js'), EXAMPLE: JSON.stringify(read('song.txt').trim()), APP: read('app.js'),
   GUITAR: read('guitar.js'), SHAPES:read('shapes.js'), DETECT:read('detect-audio.js'),
   SONGS:read('songs.js'), PLAYER:read('player.js'), IMPORTS:read('imports.js'),
+  BULKLYRICS:read('bulk-lyrics.js'), BULKUI:read('bulk-ui.js'),
   CATALOG:JSON.stringify(require('./book.cjs')().concat(require('./extras.json'))).replaceAll('<','\\u003c'),
   OFFLINE: read('offline.js'), QR:read('install-qr.svg'), SITE:read('install.url.txt').trim()
 };

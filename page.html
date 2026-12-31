@@ -114,6 +114,7 @@
   <div class="heading"><h2 id="extraTitle">Ещё</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
   <div class="menu-items home-menu">
     <button id="libraryUrl" data-icon="chain">Добавить по ссылке</button>
+    <button id="pasteMany" data-icon="words" aria-haspopup="dialog">Вставить тексты песен</button>
     <button id="bulk" data-icon="upload">Добавить аудио и TXT</button>
     <input id="bulkFile" hidden multiple type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.txt,.cho,.chopro,.pro,.crd,.md,.chordpro,text/plain">
     <button id="backup" data-icon="download">Скачать библиотеку</button>
@@ -187,6 +188,29 @@
     <p id="urlMessage" role="status" hidden></p>
     <div class="footer"><button class="btn plain" type="button" id="urlManual" hidden>Вставить текст</button><button id="urlSave" class="btn primary">Добавить</button></div>
   </form>
+</dialog>
+<dialog id="batchDialog" aria-labelledby="batchTitle">
+  <div class="heading"><h2 id="batchTitle" tabindex="-1">Тексты песен</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <div id="batchBody">
+    <div id="batchPaste">
+      <label for="batchInput">Вставьте все тексты в одно поле</label>
+      <p id="batchHelp">Оставьте названия песен. Если их нет, разделите песни строкой из трёх дефисов <b>---</b></p>
+      <textarea id="batchInput" spellcheck="false" autocorrect="off" autocomplete="off" aria-describedby="batchHelp" placeholder="Название первой песни&#10;Слова…&#10;&#10;---&#10;&#10;Название второй песни&#10;Слова…"></textarea>
+      <p class="fine">Ссылки и рекомендации уберём. Тексты останутся на этом устройстве.</p>
+    </div>
+    <div id="batchReview" hidden>
+      <p id="batchHint">Проверьте выбранные песни. Аккорды из песенника расставлены примерно.</p>
+      <div id="batchRows"></div>
+    </div>
+  </div>
+  <p id="batchMessage" role="status" hidden></p>
+  <button id="batchJump" class="link accent" hidden></button>
+  <div class="footer">
+    <button class="btn plain" id="batchClear">Очистить</button>
+    <button class="btn plain" id="batchBack" hidden>Назад</button>
+    <button class="btn primary" id="batchParse">Разобрать</button>
+    <button class="btn primary" id="batchSave" hidden>Сохранить</button>
+  </div>
 </dialog>
 <dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
   <div class="heading"><h2 id="lyricsTitle">Слова песни</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
@@ -294,6 +318,7 @@
   <h3>Если уже знаете свою тональность</h3>
   <p>На телефоне нажмите на текущую тональность между «−» и «+». Проверьте поле «Исходная» и выберите нужное значение в поле «Новая». Приложение сохранит лад и выберет ближайшую тональность. «Сбросить» возвращает исходные аккорды.</p>
   <h3>Как добавить свою песню</h3>
+  <p>Чтобы добавить слова сразу к нескольким песням с аккордами, в меню «…» песенника выберите «Вставить тексты песен». Сохранённые слова останутся без изменений.</p>
   <p>В песеннике нажмите «Добавить». Вставьте аккорды с текстом или откройте текстовый файл. Используйте буквенные обозначения от A до G, где B означает си, а Bb — си-бемоль. Допускается H для си. Первый аккорд даёт лишь подсказку о тональности.</p>
   <p>В песеннике ниже готовых песен есть раздел «Без аккордов». Выберите название и вставьте свои аккорды или нажмите «Из аудио». Приложение распознаёт основные аккорды на устройстве. Проверьте получившийся черновик на слух.</p>
   <h3>Как играть проще</h3>
@@ -318,11 +343,13 @@
 %%GUITAR%%
 %%DETECT%%
 %%SONGS%%
+%%BULKLYRICS%%
 const catalog = %%CATALOG%%;
 const initialText = %%EXAMPLE%%;
 %%APP%%
 %%SHAPES%%
 %%IMPORTS%%
+%%BULKUI%%
 %%PLAYER%%
 %%OFFLINE%%
 </script>

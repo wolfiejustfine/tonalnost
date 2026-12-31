@@ -615,9 +615,12 @@ function editor(isNew,entry=null) {
 }
 function fitEditor() {
   const viewport = window.visualViewport;
-  if (!viewport || !$('editor').open) return;
-  $('editor').style.setProperty('--visible-height', viewport.height+'px');
-  $('editor').style.setProperty('--visible-top', viewport.offsetTop+'px');
+  if (!viewport) return;
+  for(const dialog of [$('editor'),$('batchDialog')]) {
+    if(!dialog.open) continue;
+    dialog.style.setProperty('--visible-height', viewport.height+'px');
+    dialog.style.setProperty('--visible-top', viewport.offsetTop+'px');
+  }
 }
 window.visualViewport?.addEventListener('resize',fitEditor);
 window.visualViewport?.addEventListener('scroll',fitEditor);

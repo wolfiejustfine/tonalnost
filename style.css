@@ -449,6 +449,54 @@ body.at-home .song-menu,body:not(.at-home) .home-menu { display:none }
 
 body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden }
 #extra #install { font-size:16px; min-height:46px; gap:12px }
+
+/* Multi-song paste shares the editor's viewport and keeps the save action visible. */
+#batchDialog[open] {
+  display:flex; flex-direction:column; width:min(94%,610px); max-height:min(90%,90dvh);
+  padding:14px 22px 0; overflow:hidden;
+}
+#batchDialog>.heading { flex:none; padding:0 0 8px; border-bottom:1px solid var(--edge) }
+#batchTitle { outline:0 }
+#batchBody { overflow:auto; min-height:0; overscroll-behavior:contain; padding:0 5px; margin:0 -5px }
+#batchPaste { padding-top:18px }
+#batchDialog p { margin:6px 0 14px; color:var(--muted); line-height:1.45 }
+#batchDialog .fine { margin-top:12px; font-size:14px }
+#batchDialog textarea { white-space:pre-wrap; font:16px/1.5 var(--ui); overflow-wrap:anywhere; resize:vertical }
+#batchInput { height:36dvh }
+#batchDialog .footer { flex:none; margin:0; padding:12px 0; border-top:1px solid var(--edge); justify-content:space-between }
+#batchDialog .primary { min-width:45% }
+#batchDialog #batchHint { margin:15px 0 }
+#batchDialog #batchMessage { color:var(--warm); font-size:14px; margin:8px 0 }
+.batch-row { border-top:1px solid var(--edge); padding:5px 0 10px }
+.batch-row label { display:block; font-size:14px; color:var(--muted); overflow-wrap:anywhere }
+.batch-row .batch-song { position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; color:var(--ink); font-size:16px; font-weight:650 }
+.batch-song .accent { flex:none; font-size:14px }
+.batch-song select { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; font-size:16px }
+.batch-song:focus-within { outline:2px solid var(--warm); outline-offset:1px; border-radius:4px }
+.batch-row summary { display:flex; flex-direction:column; gap:3px; padding:2px 0 5px; font-size:15px; color:var(--muted); font-weight:400; line-height:1.4; overflow-wrap:anywhere; min-height:44px }
+.batch-row summary::-webkit-details-marker { display:none }
+.review-caption { color:var(--ink); font-weight:550; font-size:14px }
+.review-caption::after { content:''; display:inline-block; margin:0 0 3px 9px; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) }
+.batch-row details[open] .review-caption::after { transform:rotate(225deg); margin-bottom:0 }
+.batch-row details[open] summary { margin-bottom:10px }
+#batchDialog .batch-warning { margin:0 0 5px; font-size:14px; color:var(--warm) }
+#batchJump { flex:none; min-height:44px; justify-content:flex-start; text-align:left }
+.batch-row textarea { height:22dvh; margin-bottom:8px }
+.batch-row pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 10px; font:15px/1.5 Consolas,monospace }
+.batch-row pre strong { color:var(--warm) }
+@media screen and (max-width:620px), screen and (max-height:520px) {
+  #batchDialog[open] {
+    position:fixed; inset:var(--visible-top,0px) 0 auto; margin:0 auto;
+    height:var(--visible-height,100dvh); max-height:100%; width:100%; max-width:700px;
+    border:0; border-radius:0; padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));
+  }
+  #batchDialog>.heading { padding:5px 0 }
+  #batchBody { flex:1 }
+  #batchPaste { min-height:100%; display:flex; flex-direction:column }
+  #batchInput { flex:1; min-height:135px; resize:none }
+  #batchDialog .btn { padding-inline:11px }
+  #batchDialog .primary { min-width:53% }
+}
 #speed .speed-head strong { white-space:nowrap }
 @media (max-width:350px) {
   #speed .speed-head { gap:5px }
