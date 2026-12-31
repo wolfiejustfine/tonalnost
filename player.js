@@ -17,7 +17,6 @@ transport=(()=>{
     button.disabled=!buttons.length;
     $('rewind').disabled=!running && !startBeat && active<0;
     document.body.classList.toggle('performing',running);
-    syncQuick();
   }
   function showPreferences() {
     $('bpm').textContent=prefs.tempo;
@@ -25,6 +24,9 @@ transport=(()=>{
     $('gain').value=prefs.volume;
     $('beats').value=prefs.beats;
     $('band').value=prefs.mode;
+    $('bandName').hidden=prefs.mode==='off';
+    $('volumeControls').hidden=prefs.mode==='off';
+    $('bandName').textContent=$('band').selectedOptions[0].textContent;
     $('tempoValue').textContent=prefs.tempo+' BPM';
     $('gainValue').textContent=prefs.volume+' %';
     $('slower').disabled=prefs.tempo<=35;
@@ -243,7 +245,7 @@ transport=(()=>{
     // At the start lift only the settings out of view, then glide from the
     // first beat. Resuming must keep the line where it was paused.
     if(!startBeat || Number.isInteger(index) || !focusY) {
-      focusY=Math.max(reading?147:94,Math.min(innerHeight*.40,first-(compact.matches?sheetTop:0)));
+      focusY=Math.max(94,Math.min(innerHeight*.40,first-(compact.matches?sheetTop:0)));
     }
     lastWritten=-1;
     layoutDirty=true;

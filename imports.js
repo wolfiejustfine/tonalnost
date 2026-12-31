@@ -1,12 +1,16 @@
 // Source documents are handled locally. A URL may refer to a chart already
 // present on the device, a self-contained fragment, or the user's own text file.
-$('emptyLibrary').onclick=()=>$('library').click();
-$('more').onclick=()=>$('extra').showModal();
+$('moreHome').onclick=$('more').onclick=()=>{
+  $('extraTitle').textContent=atHome?'Меню песенника':'Меню песни';
+  $('exportSong').open=false;
+  $('extra').showModal();
+  $('extra').scrollTop=0;
+};
 $('extra').addEventListener('click',e=>{
-  if(e.target.closest('.menu-items button')) $('extra').close();
+  if(e.target.closest('.menu-items button') && !e.target.closest('.zoom-row')) $('extra').close();
 },true);
 document.addEventListener('click',e=>{
-  if(e.target.closest('#library,#edit,#more,#new,#shapes,#simplify,#playHint')) transport?.pause();
+  if(e.target.closest('#library,#edit,#more,#shapes,#simplify,#playHint')) transport?.pause();
 },true);
 function lyricsDialog({words='',readOnly=false,title='Слова песни'}={}) {
   $('lyricsTitle').textContent=title;
@@ -61,7 +65,6 @@ async function shareLink() {
 $('shareSong').onclick=shareLink;
 function openLink(value='',automatic=false) {
   transport?.pause();
-  $('collection').close();
   $('urlValue').value=value;
   $('urlManual').hidden=true;
   $('urlMessage').hidden=true;
@@ -70,7 +73,7 @@ function openLink(value='',automatic=false) {
   if(automatic) $('urlForm').requestSubmit();
   else $('urlValue').focus();
 }
-$('pasteLink').onclick=$('addByUrl').onclick=$('libraryUrl').onclick=()=>openLink();
+$('pasteLink').onclick=$('libraryUrl').onclick=()=>openLink();
 let linkRun=0,controller;
 $('urlDialog').addEventListener('close',()=>{linkRun++;controller?.abort();});
 function linkNotice(s,manual=false) {

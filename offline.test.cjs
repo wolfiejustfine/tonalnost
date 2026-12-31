@@ -56,6 +56,20 @@ test('complete Home Screen launch from the worker alone', async () => {
     assert.equal(body.readUInt32BE(20),size);
   }
 });
+test('offline start shows the light catalog before any song is selected', async () => {
+  const app = worker();
+  const manifest = await app.get('app.webmanifest').json();
+  const page = await app.get(manifest.start_url).text();
+  const mains = page.match(/<main\b[^>]*>/g);
+  assert.equal(mains.length,2);
+  assert.match(mains[0],/id="collection"/);
+  assert.doesNotMatch(mains[0],/\bhidden\b/);
+  assert.match(mains[1],/workspace.*\bhidden\b/);
+  assert.match(page,/<meta name="color-scheme" content="light">/);
+  assert.equal(manifest.background_color,manifest.theme_color);
+  assert.ok(page.includes('name="theme-color" content="'+manifest.theme_color+'"'));
+  assert.doesNotMatch(page,/prefers-color-scheme:\s*dark/);
+});
 test('only app requests are handled, never other sites or sign-in routes', () => {
   const app = worker();
   assert.equal(app.get('https://elsewhere.test/tonality/'),undefined);

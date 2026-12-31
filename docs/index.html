@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Тональность">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202022">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f3f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="tonality-version" content="689aa08a40dae276">
+<meta name="tonality-version" content="569766ab4daf4972">
 <link rel="manifest" href="./app.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Тональность</title>
@@ -770,8 +770,10 @@ That's all there is to it!
   unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
 :root {
-  --paper:#f5f5f5; --ink:#202023; --muted:#656568; --edge:#e4e4e6; --warm:#bf461d;
-  --action:#232325; --selection:#fff2e8; --ui:'Onest Variable','Segoe UI',sans-serif;
+  color-scheme:only light;
+  --paper:#f2f3f5; --surface:#fff; --ink:#202124; --muted:#565a60; --edge:#d5d8dd;
+  --action:#282a2e; --warm:#ac3915; --selection:#ffede3;
+  --ui:'Onest Variable','Segoe UI',sans-serif;
   font:16px/1.45 var(--ui); color:var(--ink); background:var(--paper);
 }
 * { box-sizing:border-box }
@@ -779,15 +781,15 @@ body,h1,h2,h3,p { margin:0 }
 body:has(dialog[open]) { overflow:hidden }
 button,select,input,textarea { font:inherit; border:0; color:inherit; background:none; padding:0; margin:0 }
 button,select { cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; line-height:1.25; border-radius:8px; font-weight:600; transition:background .12s,color .12s,box-shadow .12s }
+button { display:inline-flex; align-items:center; justify-content:center; gap:8px; line-height:1.25; border-radius:10px; font-weight:600; transition:background .12s,color .12s }
 button:disabled { opacity:.43; cursor:default }
 button:not(:disabled):active { transform:translateY(1px) }
-:focus-visible { outline:3px solid #d9743a; outline-offset:3px }
+:focus-visible { outline:3px solid var(--warm); outline-offset:3px }
 svg { display:block; flex:none }
 svg.ico { width:20px; height:20px }
 i[data-icon] { display:inline-flex; align-items:center; justify-content:center; pointer-events:none }
 .frame { width:min(1160px,93%); margin:auto }
-.heading,.actions,.keys,.adjust,.signs,.segments,.footer,.analysis,.entry { display:flex; align-items:center }
+.heading,.keys,.adjust,.signs,.segments,.footer,.analysis { display:flex; align-items:center }
 .heading,.adjust,.signs,.analysis { justify-content:space-between }
 #installation ol { padding-left:1.35em; margin:18px 0 0 }
 #installation li { padding-left:4px; margin-bottom:10px }
@@ -796,38 +798,69 @@ i[data-icon] { display:inline-flex; align-items:center; justify-content:center; 
 #qrCode { margin:16px auto; max-width:192px; background:white }
 #qrCode svg { width:100%; height:auto; fill:#101010 }
 #openSite { color:var(--warm); text-underline-offset:3px; font-weight:600; display:inline-flex; align-items:center; min-height:44px }
-.backup-tools { display:flex; gap:6px 12px; flex-wrap:wrap; justify-content:space-between; margin-top:18px; border-top:1px solid var(--edge); padding-top:8px }
-.backup-tools .link { min-height:44px }
-#libraryStatus { margin:4px 0 0; color:var(--ink) }
 @media (max-width:650px) {
   #installation li { font-size:15px }
 }
-.btn { padding:0 18px; min-height:44px; font-size:15px; border-radius:12px; font-weight:600 }
+.btn { padding:0 18px; min-height:44px; font-size:15px; border-radius:10px; font-weight:600 }
 .btn.primary { color:#fff; background:var(--action) }
 .btn.primary:hover:not(:disabled),.step:hover:not(:disabled) { background:#434346 }
-.btn.plain:hover,.icon:hover,.actions button:not(:disabled):hover { background:#f5f5f5; color:var(--action) }
-.icon { height:36px; width:36px; color:#656568; flex:none }
-.workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(366px,31vw,380px); gap:26px; align-items:start; padding:16px 0 64px }
-.tools { grid-column:2; grid-row:1; position:sticky; top:20px; display:grid; gap:20px; min-width:0 }
-.panel { background:#fff; border:1px solid var(--edge); border-radius:20px }
-.sheet { grid-column:1; grid-row:1; min-width:0; --pad:38px }
-.song-head { display:flex; align-items:center; gap:14px; margin:14px var(--pad) 0 }
+@media (hover:hover) {
+  .btn.plain:hover,.icon:hover,#library:hover,#more:hover,#moreHome:hover { background:#e4e6ea; color:var(--ink) }
+}
+.icon { height:44px; width:44px; color:var(--muted); flex:none }
 h1 { flex:1; min-width:0; overflow-wrap:anywhere; font:600 clamp(25px,2.4vw,32px)/1.18 'Lora Variable',Georgia,serif; letter-spacing:-.7px }
-#tonic { color:var(--ink); gap:6px; min-height:44px; padding:0 6px; font-size:15px; flex:none }
-#tonic:hover,#tonic.playing,#shapes:hover { background:var(--selection); color:var(--warm) }
+h1[tabindex="-1"]:focus { outline:none }
+
+/* The catalog is the starting page. Each song is a single touch target. */
+#collection { width:min(740px,100%); padding:clamp(16px,4vh,46px) 20px 60px }
+#collection .heading { gap:8px }
+#songsTitle { font-size:clamp(26px,6.6vw,36px) }
+#add { padding-inline:15px; gap:5px; border-radius:10px }
+#add .ico { stroke-width:2 }
+#moreHome,#more,#library { flex:none; height:44px; width:44px }
+#moreHome,#more { margin-right:-9px }
+#moreHome .ico,#more .ico { stroke-width:3.5; width:26px; height:26px }
+.search { position:relative; display:block; margin-top:20px }
+.search>.ico { position:absolute; top:50%; left:14px; transform:translateY(-50%); color:var(--muted); pointer-events:none }
+#findSong { margin:0; min-height:46px; appearance:none; padding-left:43px; background:#fff; border:1px solid var(--edge); border-radius:10px }
+#findSong::placeholder { color:var(--muted); opacity:1 }
+#collection .tabs { gap:24px; margin-top:10px }
+#collection .tabs button { font-size:16px; font-weight:600; min-height:48px }
+#libraryStatus { margin:12px 0; color:var(--ink); font-size:15px }
+#bookDescription { font-size:16px; letter-spacing:0; font-weight:600; color:var(--muted); margin-top:26px; padding-bottom:10px; border-bottom:1px solid var(--edge) }
+#readyEntries:empty+#bookDescription { margin-top:16px }
+.choose { width:100%; min-height:62px; display:flex; text-align:left; padding:13px 0; gap:12px; font-size:18px; font-weight:600; border-bottom:1px solid var(--edge); border-radius:0 }
+.choose span { flex:1; overflow-wrap:anywhere }
+.choose small { display:block; color:var(--muted); font-size:15px; font-weight:400; margin-top:4px }
+.choose strong { font-size:17px; color:var(--warm); font-weight:600 }
+.choose .ico { width:18px; height:18px; color:var(--muted) }
+.choose:active { background:#e6e8ec }
+@media (hover:hover) {
+  .choose:hover span { color:var(--warm) }
+}
+#empty { padding:28px 0 }
+#empty h2 { margin-bottom:12px }
+#empty .btn { padding-inline:8px; color:var(--warm) }
+
+/* Song and the desktop key controls. */
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(338px,30vw,370px); gap:40px; align-items:start; padding:28px 0 64px }
+.tools { grid-column:2; grid-row:1; position:sticky; top:20px; display:grid; gap:28px; min-width:0; padding:8px 0 20px 30px; border-left:1px solid var(--edge) }
+.sheet { grid-column:1; grid-row:1; min-width:0; --pad:0px }
+.song-head { display:flex; align-items:center; gap:10px; margin:0 var(--pad) 8px; min-height:48px }
+#library { margin-left:-12px }
+#library .ico { width:24px; height:24px; stroke-width:2.1 }
+#tonic { gap:6px; min-height:44px; font-size:16px; flex-wrap:wrap }
+#tonic:hover,#tonic.playing,#shapes:hover { color:var(--warm) }
 #ruKey { font-weight:400; color:var(--muted); font-size:14px }
-#shapes,#simplify { min-height:42px; font-size:15px; font-weight:600 }
-#shapes .ico,#simplify .ico { width:20px; height:20px }
+#simplify { min-height:44px; font-size:16px; font-weight:600; white-space:nowrap; flex-shrink:0 }
+#simplify .ico { width:20px; height:20px }
+#reset { min-height:44px; white-space:nowrap; margin-left:6px }
+.shift-heading { margin-top:8px }
+#keySettings .desk-heading { display:none }
+#keySettings .footer .btn { width:100% }
 #playHint,#chartNote { margin:2px var(--pad) 0; color:var(--muted); text-align:left; font-size:14px }
 #playHint { color:var(--warm) }
 #chartNote { margin-top:12px }
-.actions { gap:6px; margin:0 calc(var(--pad) - 8px); min-height:50px; color:#555558; position:relative }
-.actions:after { content:''; position:absolute; left:8px; right:8px; bottom:0; border-bottom:1px solid var(--edge) }
-.actions button { font-size:14px; height:36px; padding:0 8px; flex:none; position:relative }
-.actions .ico { height:18px; width:18px }
-#smaller,#bigger { font-weight:600; font-size:16px; letter-spacing:-.6px }
-.flex { flex:1 }
-.sep { width:1px; background:var(--edge); height:22px; margin:0 6px }
 #score { margin:0 var(--pad); padding:19px 0 46px; font-size:20px; line-height:1.38; font-weight:400; font-kerning:normal }
 .label { font-size:.84em; font-weight:600; color:var(--muted); margin:1.4em 0 .85em; overflow-wrap:anywhere }
 .label:first-child,.rest+.label { margin-top:0 }
@@ -840,52 +873,50 @@ h1 { flex:1; min-width:0; overflow-wrap:anywhere; font:600 clamp(25px,2.4vw,32px
 .harmony span { color:var(--muted) }
 .rest { height:.93em }
 .words { margin-bottom:.28em }
-.tools .panel { padding:24px 26px }
 h2 { font-size:21px; line-height:1.25; font-weight:700; letter-spacing:-.65px }
 .link { font-size:14px; color:#555558; gap:6px; font-weight:500; min-height:30px }
 .link .ico { width:16px; height:16px }
 .link:not(:disabled):hover { color:var(--warm) }
-.keys { gap:14px; margin:19px 0 20px; align-items:flex-end }
+.keys { gap:12px; margin:8px 0 18px; align-items:flex-end }
 .keys label { flex:1; font-size:14px; font-weight:500; color:var(--muted); min-width:0 }
 .keys>i { height:54px; color:#77777b }
 .select { display:block; position:relative; margin-top:7px; color:var(--ink) }
-.select select { width:100%; height:54px; border:1px solid #d3d3d6; padding:0 34px 0 15px; border-radius:12px; font-weight:600; font-size:22px; appearance:none; letter-spacing:-.4px }
+.select select { margin:0; background:#fff; width:100%; height:54px; border:1px solid #d3d3d6; padding:0 34px 0 15px; border-radius:10px; font-weight:600; font-size:22px; appearance:none; letter-spacing:-.4px }
 .select select:hover { border-color:#919194 }
 .select i { position:absolute; right:13px; top:50%; transform:translateY(-50%) }
 .select .ico { width:18px; height:18px }
 .destination { color:var(--warm) }
 .destination select { background:var(--selection); border-color:#d89770 }
 select option,select optgroup { background:white; color:var(--ink); font-size:16px }
-.step { background:var(--action); color:#fff; height:54px; width:64px; border-radius:12px }
+.step { background:var(--action); color:#fff; height:54px; width:64px; border-radius:10px }
 .step .ico { width:25px; height:25px; stroke-width:2 }
 output { display:grid; line-height:1.15; justify-items:center; gap:3px }
 output b { font-size:33px; font-weight:700; letter-spacing:-1.4px; font-variant-numeric:tabular-nums }
 output span { font-size:14px; color:var(--muted) }
 .signs { margin-top:17px; padding-top:12px; border-top:1px solid var(--edge); font-size:15px; font-weight:500 }
-.segments { border-radius:12px; padding:3px; background:#f1f1f3 }
-.segments button { height:32px; width:44px; font-size:21px; color:#626266; font-family:'Segoe UI Symbol',Arial,sans-serif; font-weight:500 }
-.segments button:first-child { font:600 14px var(--ui); width:65px }
-.segments button[aria-pressed=true] { background:white; color:var(--action); box-shadow:0 1px 4px #0002; font-weight:700 }
+.segments { border-radius:10px; padding:2px; background:#e5e7eb }
+.segments button { height:44px; width:44px; font-size:21px; color:#626266; font-family:'Segoe UI Symbol',Arial,sans-serif; font-weight:500 }
+.segments button:first-child { font:600 14px var(--ui); width:54px }
+.segments button[aria-pressed=true] { background:white; color:var(--action); font-weight:700 }
 .segments button:hover { color:var(--warm) }
-.listen .heading i { color:var(--action) }
-.listen .heading .ico { width:22px; height:22px }
-.listen p { color:var(--muted); margin:7px 0 17px; font-size:14px }
-#palette { display:flex; flex-wrap:wrap; gap:8px }
-#palette button { font-size:16px; height:37px; min-width:calc((100% - 32px)/5); padding:0 8px; background:#fff6ee; color:#b64620; border:1px solid #f6e1d3; font-weight:600; overflow-wrap:anywhere; max-width:100% }
-#palette button:hover,#palette button.playing { border-color:#ed8e63; background:#ffe5d4; color:#9e3616 }
-#piano { display:flex; position:relative; margin:21px -13px 0; height:76px; isolation:isolate; border:1px solid #bdbdc0; border-top:3px solid #202023; border-radius:4px; overflow:hidden }
+#palette { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px }
+#palette button { font-size:17px; min-height:44px; min-width:54px; padding:0 9px; color:var(--warm); background:#fff; font-weight:600; overflow-wrap:anywhere; max-width:100% }
+#palette button:hover,#palette button.playing { background:var(--selection) }
+.keyboard { margin-top:10px }
+.keyboard summary { font-weight:500; color:var(--muted) }
+#piano { display:flex; position:relative; height:76px; isolation:isolate; border:1px solid #bdbdc0; border-top:3px solid #202023; border-radius:4px; overflow:hidden }
 .octave { flex:1; position:relative; display:flex }
-#piano .white { flex:1; background:linear-gradient(#f1f1f3,#fff 20%,#fff 94%,#eeeef0 95%); border-radius:0 0 3px 3px; border-right:1px solid #bdbdc0; align-items:end; font-size:11px; color:#555558; padding-bottom:6px }
+#piano .white { flex:1; background:#fff; border-radius:0 0 4px 4px; border-right:1px solid #bdbdc0; align-items:end; font-size:11px; color:#555558; padding-bottom:6px }
 .octave:last-child button:last-child { border:0 }
 #piano .black { height:61%; width:max(24px,10%); position:absolute; transform:translateX(-50%); top:0; z-index:1 }
-#piano .black:after { content:''; position:absolute; left:17%; right:17%; inset-block:0; background:linear-gradient(#1e1e21 88%,#444447 88%); border:1px solid #1e1e21; border-radius:0 0 3px 3px; box-shadow:0 1px 2px #0002 }
+#piano .black:after { content:''; position:absolute; left:17%; right:17%; inset-block:0; background:#202124; border:1px solid #1e1e21; border-radius:0 0 4px 4px }
 #piano .white:hover,#piano .white.lit { background:#ffbb89; color:#813516 }
 #piano .black.lit:after,#piano .black:hover:after { background:#d56b3d }
 #piano .lit:before { content:''; position:absolute; bottom:5%; width:5px; height:5px; border-radius:50%; background:#261f19; z-index:2 }
 #piano .white.lit { position:relative; padding-bottom:9px }
 #piano button:focus-visible { outline-offset:-3px }
-dialog { padding:28px 30px; border:1px solid var(--edge); border-radius:20px; color:var(--ink); width:min(92%,520px); max-width:none; max-height:93dvh; box-shadow:0 22px 100px #16161624 }
-dialog::backdrop { background:#10101280; backdrop-filter:blur(4px) }
+dialog { padding:28px 30px; border:1px solid var(--edge); border-radius:16px; color:var(--ink); width:min(92%,520px); max-width:none; max-height:93dvh; background:var(--surface) }
+dialog::backdrop { background:#16191e70 }
 dialog h2 { font-size:24px; text-wrap:balance }
 dialog p { color:#555558; font-size:15px; line-height:1.55; margin:12px 0 18px; overflow-wrap:anywhere }
 dialog label { font-size:15px; font-weight:600 }
@@ -893,7 +924,7 @@ dialog h3 { margin-top:20px; font-size:17px }
 dialog h3+p { margin-top:5px }
 #editor { width:min(94%,690px) }
 .field { display:block; margin-top:20px }
-input[type=text],input[type=search],textarea,dialog select { border:1px solid #d3d3d6; border-radius:12px; background:#fdfdfd; padding:11px 13px; font-weight:400; font-size:16px; display:block; width:100%; margin-top:7px }
+input[type=text],input[type=search],textarea,dialog select { border:1px solid #d3d3d6; border-radius:10px; background:#fdfdfd; padding:11px 13px; font-weight:400; font-size:16px; display:block; width:100%; margin-top:7px }
 dialog select { display:inline-block; padding:8px; width:auto; margin:0 0 0 6px; font-weight:600 }
 input:focus,textarea:focus { outline:2px solid #ffcdad; border-color:#b7572b }
 textarea { resize:vertical; height:clamp(150px,33dvh,410px); min-height:120px; white-space:pre; font:15px/1.48 Consolas,monospace }
@@ -903,138 +934,64 @@ textarea { resize:vertical; height:clamp(150px,33dvh,410px); min-height:120px; w
 #hint { margin:8px 0 15px }
 .analysis { flex-wrap:wrap; gap:8px; color:var(--action) }
 .footer { justify-content:flex-end; margin-top:23px; gap:10px }
-#entries { margin:20px 0; border-bottom:1px solid var(--edge) }
-.entry { border-top:1px solid var(--edge); padding:7px 0; gap:8px }
-#empty { padding:30px; margin-top:32px; width:min(92%,480px) }
-#empty p { margin:12px 0 24px; color:var(--muted) }
-#empty .btn { margin:4px 0 }
 [hidden] { display:none!important }
-.choose.active:before { content:'✓'; color:var(--action) }
-.choose span { flex:1 }
-.entry>.choose { flex:1; flex-wrap:wrap; text-align:left; padding:10px 8px; justify-content:space-between; min-width:0 }
-.choose span { overflow-wrap:anywhere }
-.choose strong { color:var(--warm); font-weight:700 }
-.choose.active,.choose:hover { background:var(--selection) }
 #confirmRemove { background:#a43b1d }
-#toast { position:fixed; z-index:10; bottom:22px; left:50%; transform:translateX(-50%); padding:12px 22px; background:#232325; color:white; border-radius:12px; text-align:center; width:max-content; max-width:93vw; font-size:15px; box-shadow:0 4px 20px #0002 }
-body.reading .tools,body.reading .listen,body.reading .actions> :is(#edit,#more,#new,#library) { display:none }
-body.reading .workspace { display:block; padding:12px 0; max-width:910px }
-body.reading .actions { position:sticky; top:0; z-index:2; background:white; min-height:54px }
+#toast { position:fixed; z-index:10; bottom:max(22px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); padding:12px 20px; background:var(--action); color:white; border-radius:10px; text-align:center; width:max-content; max-width:93vw; font-size:15px; pointer-events:none }
+body.reading .tools,body.reading .listen { display:none }
+body.reading .workspace { display:block; max-width:910px }
 body.reading #score { font-size:24px }
 @media (min-width:901px) and (max-height:740px) {
   .tools { position:static }
 }
 @media (max-width:1080px) {
-  .workspace { gap:19px; grid-template-columns:minmax(0,1fr) 360px }
-  .tools .panel { padding:22px }
-  .sheet { --pad:27px }
-  .actions { gap:2px }
-  .keys { gap:10px }
-}
-@media (max-width:900px) {
-  .workspace { display:flex; flex-direction:column; padding:10px 0 32px; max-width:740px; gap:16px }
-  .sheet,.tools { width:100% }
-  .tools { display:contents }
-  .knobs,.listen { width:100% }
-  .knobs { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; column-gap:30px }
-  .knobs .heading { grid-column:1/-1 }
-  .listen { order:3 }
-  .signs { grid-column:1/-1; margin:0; padding-top:10px }
-  .keys { margin:7px 0 14px }
-  .adjust { padding-top:20px }
-  .actions { gap:5px }
-  #piano { max-width:480px; height:94px; margin-inline:0 }
+  .workspace { gap:24px }
+  .tools { padding-left:19px }
 }
 @media (max-width:650px) {
-  .workspace { padding-top:8px; gap:8px }
-  .panel { border-radius:16px }
-  .tools .panel { padding:14px 17px }
-  .knobs { grid-template-columns:1fr 1fr; column-gap:14px; row-gap:8px }
-  .knobs .heading,.keys { grid-column:1/-1 }
-  h2 { font-size:18px }
-  .keys { margin:0; gap:12px }
-  .keys label { font-size:13px }
-  .select { margin-top:4px }
-  .keys>i,.select select { height:44px; font-size:19px }
-  .adjust { padding:0; grid-column:1/-1; margin:3px 0 }
-  .step { height:44px; width:56px; border-radius:12px }
-  output { display:flex; gap:6px; align-items:baseline }
-  output b { font-size:25px }
-  .signs { padding-top:8px; font-size:14px }
-  .segments button { height:29px; width:41px }
-  .sheet { --pad:19px }
-  h1 { font-size:clamp(20px,5vw,25px); letter-spacing:-.55px }
-  #tonic { font-size:13px; gap:5px; padding:0 }
-  #tonic strong { font-size:15px }
-  #tonic .ico { width:17px; height:17px }
-
-  .actions { min-height:48px; gap:2px; margin-inline:calc(var(--pad) - 6px) }
-  .actions button { padding:0 8px; min-height:40px; font-size:13px }
-  .actions #smaller,.actions #bigger,.actions #stage { min-width:40px }
-
-  .sep { margin:0 3px }
-  #score { padding:20px 0; font-size:16px }
+  h2 { font-size:19px }
+  .keys { gap:10px }
+  .keys>i,.select select { height:46px; font-size:19px }
+  .step { height:46px; width:56px; border-radius:10px }
+  output b { font-size:26px }
+  #collection { padding:calc(16px + env(safe-area-inset-top)) 18px calc(42px + env(safe-area-inset-bottom)) }
+  #collection .tabs { gap:20px; margin-top:6px }
+  #collection .tabs button { font-size:15px }
+  .search { margin-top:14px }
+  .choose { font-size:17px; gap:8px }
+  .choose small { font-size:14px }
+  .song-head { gap:4px; min-height:48px; margin-bottom:0 }
+  h1 { font-size:clamp(20px,5.25vw,25px); letter-spacing:-.55px }
+  #score { padding:14px 0 24px; font-size:16px }
   .label { font-size:14px }
-  .listen .heading { margin-top:6px }
-  #piano { margin:20px -10px 5px; height:78px }
-  dialog { padding:19px }
+  dialog { padding:18px; border-radius:16px }
   dialog h2 { font-size:21px }
   dialog .btn { font-size:14px; padding:0 14px }
   textarea { font-size:16px }
 }
-@media (max-width:390px) {
-  .frame { width:95% }
-  .sheet { --pad:14px }
-  .actions { gap:0 }
-  .sep { margin:0 1px }
-}
-@media (max-width:370px) {
-
-}
 @media (max-width:374px) {
+  #collection { padding-inline:13px }
+  #collection .heading { gap:4px }
+  #add { font-size:14px; padding-inline:10px }
+  #collection .tabs { gap:14px }
+  #collection .tabs button { font-size:14px }
   #piano { flex-direction:column; height:150px; margin-inline:0 }
   .octave+.octave { border-top:3px solid #202023 }
-}
-@media (max-width:350px) {
-  .actions button { padding:0 8px }
+  #simplify .ico { display:none }
+  #ruKey { display:none }
+  .segments button:first-child { width:48px }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none!important; animation-duration:0s!important }
   button:not(:disabled):active:not(.black) { transform:none }
 }
-@media screen and (prefers-color-scheme:dark) {
-  :root { color-scheme:dark; --paper:#121213; --ink:#f6f6f6; --muted:#bdbdbf; --edge:#38383a; --warm:#ff9e74; --action:#ffab78; --selection:#37312e }
-  .panel,dialog,body.reading .actions { background:#202022 }
-  .link,.actions,.icon,dialog p { color:#dedee0 }
-  .btn.primary,.step { background:#ffa56e; color:#1b1816 }
-  .btn.primary:hover:not(:disabled),.step:hover:not(:disabled) { background:#ffbc94 }
-  .btn.plain:hover,.icon:hover,.actions button:not(:disabled):hover,.segments button[aria-pressed=true] { background:#363638; color:var(--ink) }
-  input[type=text],input[type=search],textarea,dialog select,select option,select optgroup { background:#18181a; border-color:#545458 }
-  .select select { border-color:#616166 }
-  .destination select { border-color:#ba7b54 }
-  .segments { background:#18181a }
-  .segments button { color:#cccdd0 }
-  #palette button { background:#3c2a22; border-color:#684636; color:#ffb08a }
-  #palette button:hover,#palette button.playing,.harmony button:hover,.harmony .playing { background:#63391f; color:#ffe0cc; box-shadow:none }
-  #confirmRemove { color:#fff }
-  :focus-visible { outline-color:#ffb386 }
-}
-#quick { display:none }
 @media screen and (max-width:900px) {
-  html { -webkit-text-size-adjust:100%; scroll-padding-block:60px 100px }
-  body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right); padding-bottom:calc(76px + env(safe-area-inset-bottom)) }
-  .workspace,body.reading .workspace { padding-top:calc(8px + env(safe-area-inset-top)) }
-  body.reading .actions { top:env(safe-area-inset-top) }
-  #quick { position:fixed; z-index:5; bottom:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; margin:auto; max-width:540px; padding:9px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); background:white; border-top:1px solid var(--edge); box-shadow:0 -4px 12px #0000000a }
-  #quick .step { height:46px; width:60px }
-  #qkey { min-height:46px; gap:9px; font-size:14px; align-items:center }
-  #qkey strong { font-size:19px; color:var(--action) }
-  #qkey span { color:var(--muted); font-weight:500 }
-  #toast { bottom:calc(80px + env(safe-area-inset-bottom)); pointer-events:none }
-  .actions button { min-height:44px }
-  #palette button { height:44px }
-  #tonic { min-height:40px }
-  .icon { min-width:36px; min-height:44px }
+  html { -webkit-text-size-adjust:100%; scroll-padding-block:65px 24px }
+  body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right) }
+  .workspace,body.reading .workspace { display:block; width:100%; max-width:740px; padding:calc(4px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom)) }
+  .sheet { --pad:clamp(13px,4.35vw,22px) }
+  .tools { display:none }
+  .listen { margin:18px var(--pad,18px) 0; border-top:1px solid var(--edge); padding-top:18px }
+  #piano { max-width:480px }
   #editor[open] {
     position:fixed; inset:var(--visible-top,0px) 0 auto; margin:0 auto;
     height:var(--visible-height,100dvh); max-height:none; width:100%; max-width:700px;
@@ -1054,83 +1011,27 @@ body.reading #score { font-size:24px }
   #songform .footer { margin:0; flex:none; border-top:1px solid var(--edge); padding:10px 0 }
   #songform .footer .primary { flex:1; max-width:240px }
 }
-@media screen and (max-width:900px) and (prefers-color-scheme:dark) {
-  #quick { background:#202022 }
-}
-@media screen and (min-width:391px) and (max-width:650px) {
-  .actions button:not(#edit) { min-width:40px }
-  .actions { gap:0 }
-
-  .actions .sep { margin:0 2px }
-  .knobs .heading { height:26px }
-  .segments button { height:34px }
-  #score { padding-top:12px }
-}
 @media screen and (max-width:350px) {
-  #quick { padding-inline:10px }
-  #quick .step { width:44px }
-  #qkey { gap:6px }
   .rawhead { gap:4px }
   .rawhead label,.rawhead button { font-size:13px }
-}
-@media screen and (min-width:701px) and (max-width:900px) and (max-height:520px) {
-  .frame { width:97%; max-width:100% }
-  .workspace { display:grid; grid-template-columns:minmax(0,1fr) 248px; align-items:start; gap:12px; padding:10px 0 }
-  .sheet { grid-column:1; grid-row:1; --pad:18px }
-  .knobs { grid-column:2; grid-row:1; position:sticky; top:6px; display:block; padding:12px!important }
-  .knobs h2 { font-size:16px }
-  .keys>i,.select select { height:44px; font-size:18px }
-  .select select { padding-left:9px }
-  .keys { gap:5px }
-  .adjust { padding:0 0 12px }
-  .step { height:44px; width:48px }
-  .signs { gap:6px; font-size:14px }
-  output b { font-size:25px }
-  .listen { grid-column:1/-1 }
-  h1 { font-size:25px }
-  #tonic { min-height:36px }
-  .actions { min-height:48px; gap:0 }
-  #score { padding-top:10px }
 }
 @media print {
   @page { margin:14mm }
   :root { background:#fff; color:#000 }
-  .tools,.listen,.actions,#shapes,#tonic .ico,#toast,dialog { display:none!important }
+  .tools,.listen,#shapes,#library,#more,#toast,dialog { display:none!important }
   .workspace,.sheet { width:100%; display:block; padding:0; margin:0; border:none; box-shadow:none; --pad:0 }
   h1 { font-size:23pt }
-  #tonic { margin:5px 0; padding:0 }
   #score { font-size:12pt!important; padding:8px 0 }
   .music-line { margin-bottom:.45em }
   .harmony { color:#98370d }
   .label { break-after:avoid }
 }
 
-:root { --surface:#fff }
-@media screen and (prefers-color-scheme:dark) { :root { --surface:#202022 } }
-.accent, #fromBook a, .entry a { color:var(--warm); font-weight:600 }
-#tonic,#shapes,#simplify { white-space:nowrap; flex-shrink:0 }
-#shapes { gap:6px; padding:0 6px; margin-right:-6px }
-#simplify { min-width:0 }
-#playHint { display:flex; text-align:left }
-#collection { width:min(94%,610px); max-height:min(90dvh,860px) }
-#collection[open] { display:flex; flex-direction:column; overflow:hidden }
-#collection>* { flex:none }
-#collection #entries { flex:1 1 auto; min-height:82px; overflow:auto; overscroll-behavior:contain; margin:4px -4px 12px; padding-inline:4px; scrollbar-width:thin }
-#collection .heading { gap:8px }
-#findSong { margin:16px 0 6px; min-height:44px; appearance:none }
-#findSong::placeholder { color:var(--muted) }
+.accent,#fromBook a { color:var(--warm); font-weight:600 }
+#playHint { display:flex; text-align:left; min-height:38px }
 .tabs { display:flex; border-bottom:1px solid var(--edge); margin-top:6px; gap:18px }
 .tabs button { min-height:44px; padding:4px 0; font-size:15px; color:var(--muted); border-bottom:2px solid transparent; border-radius:0 }
 .tabs button[aria-pressed=true] { border-color:var(--warm); color:var(--warm) }
-#bookDescription,#collection #libraryStatus { font-size:14px; margin:10px 0; line-height:1.35 }
-#collection .backup-tools { margin-top:10px; padding-top:4px; gap:2px 6px }
-#collection .entry { gap:4px; padding:3px 0 }
-#collection .entry:first-child { border-top:0 }
-.entry a { display:grid; place-items:center; font-size:22px; text-decoration:none }
-#collection .choose { padding:9px 6px; min-height:46px; gap:7px; font-size:16px }
-.choose small { display:block; font-size:13px; font-weight:400; color:var(--muted); margin-top:4px }
-#collection .choose strong { font-size:14px; font-weight:600 }
-#bulk,.entry a { min-height:44px }
 #origin { text-underline-offset:3px }
 #fromBook { display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; margin:10px 0 0; font-size:14px }
 #songNote { color:var(--muted) }
@@ -1176,22 +1077,9 @@ summary { cursor:pointer; padding:13px 0; font-weight:600; font-size:15px }
 .reduce input { flex:none; width:24px; height:24px; accent-color:var(--warm) }
 .reduce+.fine { margin-top:3px }
 #undoGuitar { margin-right:auto; padding-inline:0 }
-@media (max-width:1080px) {
-  #ruKey { display:none }
-}
 @media (max-width:650px) {
-  .song-head { gap:12px; margin-top:7px }
-  #shapes,#simplify { font-size:14px }
-  #shapes { gap:4px }
-  #shapes .ico { width:17px }
-  #ruKey { display:none }
-  #collection { padding:13px 16px; max-height:calc(98dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) }
-  #findSong { margin:6px 0 3px }
-  #collection .backup-tools { margin-top:6px; padding-top:0 }
-  #collection .choose { font-size:15px }
   .tabs { gap:14px }
   .tabs button { font-size:14px }
-  #collection #entries { margin-bottom:8px }
   #finger { padding:15px 19px }
   #fingerTitle { font-size:24px }
   #shapeGrid { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -1204,87 +1092,53 @@ summary { cursor:pointer; padding:13px 0; font-weight:600; font-size:15px }
   #guitar .footer { margin-top:16px }
 }
 @media (max-width:390px) {
-  .song-head { gap:10px }
-  #shapes .ico,#audioImport .ico { display:none }
-  #simplify { gap:5px }
+  #audioImport .ico { display:none }
   .fingering { gap:8px; grid-template-columns:1fr 120px }
   #hearShape { padding:0; font-size:13px }
   #shapeNotes { font-size:14px }
   #changes { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  #collection .link { font-size:13px }
   #guitar .tabs { gap:12px }
   .tabs button { font-size:13px }
 }
 @media (max-width:350px) {
-  #shapes { font-size:13px }
   #changes.wide-names { grid-template-columns:1fr }
-  #simplify .ico,#import .ico { display:none }
-  #simplify { font-size:13px }
-  .segments button:first-child { width:47px }
-  .segments button { width:34px }
-  #collection .link .ico { display:none }
+  #import .ico { display:none }
   #finger { padding-inline:12px }
   #guitar { padding:14px }
   #editor .rawhead button { font-size:13px }
-  #collection .choose strong { font-size:13px }
 }
-@media screen and (min-width:701px) and (max-width:900px) and (max-height:520px) {
-  #simplify .ico { display:none }
-  #simplify { font-size:13px }
-  .segments button:first-child { width:45px }
-  .segments button { width:34px }
-}
-@media (max-height:580px) {
-  #collection[open] { display:block; overflow:auto }
-  #collection #entries { max-height:46dvh }
-}
-@media print {
-  #shapes { display:none }
-  .song-head { margin:0 }
-}
-
-
 body.touch-focus dialog .heading button:focus-visible { outline:none }
-#fold { display:none }
 #backShapes { flex:none; font-size:15px; min-height:44px }
 #finger .heading { gap:8px }
 #fingerTitle { flex:1 }
 #backShapes:not([hidden])+#fingerTitle { text-align:center; font-size:21px }
-@media screen and (max-width:900px) {
-  #fold { display:flex; gap:5px; font-size:inherit; min-height:36px; letter-spacing:inherit; font-weight:inherit }
-  #fold .ico { width:17px; height:17px; margin-left:-3px }
-  #fold[aria-expanded=false] .ico { transform:rotate(-90deg) }
-  #foldKey { color:var(--warm) }
-  .desk-heading, .knobs.folded>:not(.heading) { display:none }
-  .tools .knobs.folded { padding-block:9px!important }
-}
-@media screen and (min-width:701px) and (max-width:900px) and (max-height:520px) {
-  .knobs .heading { flex-wrap:wrap }
-  .knobs.folded #reset { display:none }
-  .workspace:has(.folded) { display:flex; flex-direction:column }
-  .workspace:has(.folded) .knobs { position:static }
-}
 
-
-/* Playback sits inside the score. Only this narrow row follows the music. */
+/* Keep playback and the current key within reach as the score scrolls. */
 #transport {
-  display:flex; align-items:center; gap:9px; position:sticky; top:env(safe-area-inset-top,0px);
-  z-index:3; padding:7px var(--pad) 8px; background:var(--surface); isolation:isolate;
+  display:flex; align-items:center; gap:10px; position:sticky; top:env(safe-area-inset-top,0px);
+  z-index:3; padding:7px var(--pad) 10px; background:var(--paper); isolation:isolate;
 }
-#transport button,.band-field { min-height:42px; border-radius:10px; font-size:15px; font-weight:600 }
-#transport button { padding:0 10px }
-#transport button:not(#play):not(:disabled):hover,.band-field:hover { background:var(--selection) }
-#transport #play { color:var(--surface); background:var(--action); min-width:105px; padding:0 13px }
+#transport:before { content:''; position:absolute; bottom:100%; left:0; right:0; height:env(safe-area-inset-top); background:var(--paper) }
+#transport button { min-height:44px; min-width:44px; border-radius:10px; font-size:16px; font-weight:600; padding:0 9px }
+#transport #play { color:#fff; background:var(--action); min-width:104px; padding-inline:13px }
 #play .ico,#playHere .ico { fill:currentColor; stroke-width:1.6 }
 #play[aria-pressed=true] .ico { stroke-width:5 }
+#transport .song-head { flex:1; min-width:0; margin:0 }
+#transport #library,#transport #more { padding:0 }
+#rewind:disabled { display:none }
 #rewind .ico { width:18px; height:18px }
-#more .ico { stroke-width:4 }
-#tempoOpen { font-variant-numeric:tabular-nums; gap:5px }
-#tempoOpen span { color:var(--muted); font-size:13px }
-#tempoOpen .ico,.band-field .ico { width:16px; height:16px }
-.band-field { position:relative; margin-left:auto; display:flex; align-items:center; color:var(--ink) }
-#band { font-size:16px; line-height:1.35; appearance:none; padding:0 28px 0 10px; min-height:44px; border-radius:9px; width:145px; color:inherit; font-weight:500; text-align:right; text-align-last:right }
-.band-field i { position:absolute; right:6px; top:50%; transform:translateY(-50%) }
+#tempoOpen { font-variant-numeric:tabular-nums }
+.pace-label { margin-left:auto; text-align:right; display:grid; gap:1px; color:var(--muted); font-size:13px; white-space:nowrap; font-weight:500 }
+#bpm { font-size:16px; color:var(--ink); font-weight:600 }
+#bandName { color:var(--warm); font-size:12px; line-height:1.1 }
+#fold .ico { width:16px; height:16px }
+#quick { display:flex; align-items:center; background:#e3e5e9; border-radius:10px }
+#quick button { padding:0 }
+#quick #fold { gap:3px; min-width:70px; padding:0 4px; font-size:18px; color:var(--warm) }
+#qdown .ico,#qup .ico { width:23px; height:23px; stroke-width:2 }
+@media (hover:hover) {
+  #transport button:not(#play):not(:disabled):hover { background:#d9dce1 }
+}
 .progress-track { height:2px; position:absolute; bottom:0; left:var(--pad); right:var(--pad); background:var(--edge); overflow:hidden }
 #progress { width:100%; height:100%; background:var(--warm); transform:scaleX(0); transform-origin:0 50% }
 #score .harmony .current { background:var(--action); color:var(--surface); box-shadow:0 0 0 3px var(--action) }
@@ -1293,16 +1147,25 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
 #attachWords,#playHere { min-height:44px }
 #missingWords+#chartNote { margin-top:5px }
 #playHere { margin:8px 0 -7px }
-body.reading #transport { top:calc(54px + env(safe-area-inset-top,0px)) }
 body.reading #missingWords,body.reading #chartNote { display:none }
 body.performing { overflow-anchor:none }
 body.performing #toast { bottom:max(22px,env(safe-area-inset-bottom)) }
-#extra { width:min(92%,414px) }
-.menu-items { display:grid; margin:14px 0 0 }
-.menu-items button { justify-content:flex-start; min-height:47px; font-size:16px; font-weight:500; padding:0 10px; gap:12px; text-align:left }
-.menu-items button:hover { background:var(--selection); color:var(--warm) }
-.menu-items #install { color:var(--warm); border-top:1px solid var(--edge); border-radius:0; margin-top:6px; padding-left:10px }
-.menu-items #install[data-state="ok"]:before { content:'✓'; font-weight:700 }
+#extra { width:min(94%,420px); padding:16px 18px 20px }
+#extra>.heading { position:sticky; top:-16px; background:white; padding:6px 0; border-bottom:1px solid var(--edge); z-index:1 }
+.menu-items { display:grid }
+.menu-items button,.menu-items a { display:flex; align-items:center; justify-content:flex-start; min-height:48px; font-size:16px; font-weight:500; padding:0 6px; gap:12px; text-align:left; color:inherit; text-decoration:none }
+.menu-items button:hover,.menu-items a:hover { background:var(--selection); color:var(--warm) }
+body.at-home .song-menu,body:not(.at-home) .home-menu { display:none }
+.zoom-row { display:flex; align-items:center; gap:6px; padding:6px 0 6px 6px; font-weight:500 }
+.zoom-row span { flex:1 }
+.zoom-row button { min-width:52px; min-height:44px; background:var(--paper); justify-content:center; font-weight:600 }
+#exportSong summary { font-size:16px; font-weight:500; padding:13px 6px; list-style:none; display:flex; align-items:center; gap:17px }
+#exportSong summary::-webkit-details-marker { display:none }
+#exportSong summary::before { content:''; margin:0 6px 0 4px; width:8px; height:8px; border-right:2px solid; border-bottom:2px solid; transform:rotate(-45deg) }
+#exportSong[open] summary::before { transform:rotate(45deg) }
+#exportSong button { width:100%; padding-left:20px }
+#extra #removeSong { color:#a2351e }
+#extra :is(#install,#edit,#exportSong) { border-top:1px solid var(--edge); border-radius:0 }
 .speed-head { gap:12px; margin:20px 0 7px }
 #speed strong { font-variant-numeric:tabular-nums; color:var(--warm) }
 #speed input { width:100%; min-width:0; min-height:44px; accent-color:var(--warm); cursor:pointer }
@@ -1314,61 +1177,32 @@ body.performing #toast { bottom:max(22px,env(safe-area-inset-bottom)) }
 #defaultTempo { padding-inline:4px }
 #lyricsInfo { display:block; margin-top:13px; font-weight:400; color:var(--muted) }
 #lyricsText { white-space:pre-wrap; font:16px/1.5 var(--ui); overflow-wrap:anywhere; min-height:140px; height:42dvh }
-#urlValue { width:100%; display:block; margin-top:8px; border:1px solid var(--edge); border-radius:9px; min-height:46px; padding-inline:12px; font-weight:400; font-size:16px; background:var(--paper) }
+#urlValue { width:100%; display:block; margin-top:8px; border:1px solid var(--edge); border-radius:10px; min-height:46px; padding-inline:12px; font-weight:400; font-size:16px; background:var(--paper) }
 #urlMessage,#lyricStatus { color:var(--warm) }
 #pasteLink { min-height:40px; align-self:flex-start }
 #pasteLink+.field { margin-top:4px }
 #bookWords { min-height:36px }
-#libraryUrl { order:1; color:var(--warm); min-width:44px; height:44px }
-#bulk { order:2 }
-#extra #help { width:100% }
-.actions #library { color:var(--warm) }
-.actions .sep { margin-inline:4px }
-.actions .ico { flex:none }
-#transport:before { content:''; position:absolute; bottom:100%; left:0; right:0; height:env(safe-area-inset-top); background:var(--surface) }
-@media screen and (max-width:1080px) {
-  #edit span,#more span { display:none }
-  .actions { gap:0 }
-  #transport { gap:5px }
-  #transport #play { min-width:44px }
+@media screen and (max-width:900px) {
+  #transport { padding-block:3px 9px; gap:6px; justify-content:space-between }
+  #transport #play { width:clamp(104px,30vw,140px); padding-inline:10px }
 }
-@media screen and (max-width:650px),screen and (min-width:701px) and (max-width:900px) and (max-height:520px) {
-  .actions button { padding:0 7px; min-width:38px; gap:5px; font-size:14px }
-  #new span,#play span { display:none }
-  #transport { padding-block:5px 6px; gap:4px; justify-content:space-between }
-  #transport button { padding:0 7px; min-height:44px }
-  #transport #play { padding:0; width:50px; min-width:44px }
-  #transport #rewind { min-width:40px; padding:0 5px }
-  #band { width:124px; padding:0 23px 0 3px; font-size:16px; letter-spacing:-.4px }
-  #tempoOpen { gap:4px }
-  #tempoOpen span { font-size:12px }
-  #extra { padding-bottom:12px }
-  .bottom-tools .btn { padding-inline:8px }
-  #bulk { gap:4px }
-}
-@media screen and (max-width:390px) {
-  .actions button { min-width:33px; padding-inline:5px; font-size:13px }
-  #transport { gap:0 }
-  #tempoOpen .ico,.actions .sep,#bulk .ico { display:none }
-  #transport #play { width:45px }
-  #band { width:116px; padding-right:21px; font-size:15px }
-  #libraryUrl { min-width:36px }
-  #add { font-size:13px; padding-inline:9px; gap:3px }
+@media screen and (max-width:389px) {
+  #transport { gap:4px }
+  #quick #fold { min-width:62px }
 }
 @media screen and (max-width:350px) {
-  #transport #tempoOpen { padding-inline:3px }
-  #tempoOpen span { font-size:11px }
-  #transport #rewind { min-width:32px }
-  .actions button { padding-inline:4px; min-width:31px }
-  #library { font-size:12px; gap:3px }
-  #band { font-size:14px; width:111px }
+  #transport #play { min-width:44px; width:80px; padding:0 }
+  #transport #play span { display:none }
+  #quick #fold { min-width:55px; font-size:16px; gap:1px }
+  #quick #fold .ico { width:13px }
   #editor .rawhead { line-height:1.15 }
   #speed .footer { gap:5px }
   #speed .btn { font-size:13px }
   #lyricsDialog .btn { padding-inline:8px }
 }
 @media print {
-  #transport,#missingWords { display:none!important }
+  #transport { display:block; position:static; padding:0; background:none }
+  #transport>:not(.song-head),#missingWords { display:none!important }
   #score .harmony .current { color:inherit; background:none; box-shadow:none }
 }
 
@@ -1376,41 +1210,51 @@ body.performing #toast { bottom:max(22px,env(safe-area-inset-bottom)) }
 body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden }
 #extra #install { font-size:16px; min-height:46px; gap:12px }
 #speed .speed-head strong { white-space:nowrap }
-#collection #add { gap:5px }
-#collection #libraryUrl { min-width:max-content; padding:0 2px }
-@media (max-width:520px) {
-  #collection #add span { display:none }
-  #collection .bottom-tools { gap:5px }
-}
-@media (max-width:375px) {
-  #collection #libraryUrl .ico,#collection #bulk .ico { display:none }
-  #collection #add { padding-inline:7px }
-}
 @media (max-width:350px) {
-  #collection #add .ico { display:none }
-  #collection #libraryUrl { padding:0 }
   #speed .speed-head { gap:5px }
   #speed .speed-head label { font-size:14px }
 }
 
 </style>
 </head>
-<body>
-<section id="empty" class="frame panel" hidden>
-  <h2>Добавьте первую песню</h2>
-  <p>Вставьте текст с аккордами или откройте файл.</p>
-  <button id="emptyLibrary" class="btn plain" data-icon="books">Песенник</button>
-  <button id="emptyNew" class="btn primary" data-icon="plus">Новая песня</button>
-  <button id="example" class="btn plain">Открыть пример</button>
-</section>
-<main class="frame workspace">
+<body class="at-home">
+<main id="collection" class="frame" aria-labelledby="songsTitle">
+  <div class="heading">
+    <h1 id="songsTitle" tabindex="-1">Песенник</h1>
+    <button id="add" class="btn primary" data-icon="plus">Добавить</button>
+    <button id="moreHome" data-icon="more" aria-label="Меню песенника" aria-haspopup="dialog"></button>
+  </div>
+  <label class="search" data-icon="search">
+    <input id="findSong" type="search" aria-label="Поиск по песеннику" placeholder="Название или исполнитель" autocomplete="off">
+  </label>
+  <div class="tabs" role="group" aria-label="Песни">
+    <button id="showBook" aria-pressed="true">Все песни</button>
+    <button id="showReady" aria-pressed="false">С аккордами</button>
+  </div>
+  <p role="status" id="libraryStatus" hidden></p>
+  <div id="entries" aria-label="Список песен">
+    <div id="readyEntries"></div>
+    <h2 id="bookDescription" hidden>Без аккордов</h2>
+    <div id="pendingEntries"></div>
+  </div>
+  <section id="empty" hidden>
+    <h2 id="emptyHeading">Ничего не найдено</h2>
+    <button id="emptyLibrary" class="btn plain">Все песни</button>
+    <button id="emptyNew" class="btn plain" data-icon="plus">Новая песня</button>
+    <button id="example" class="btn plain">Открыть пример</button>
+  </section>
+</main>
+<main class="frame workspace" aria-labelledby="title" hidden>
   <aside class="tools" aria-label="Управление тональностью">
     <section class="panel knobs">
-      <div class="heading"><h2><span class="desk-heading">Тональность</span>
-        <button id="fold" aria-expanded="true" data-icon="down">Тональность<span id="foldKey"></span></button></h2>
-        <button id="reset" class="link" data-icon="reset">Сбросить</button>
+      <h2 class="desk-heading">Тональность</h2>
+      <div class="heading shift-heading">
+        <button id="tonic" data-icon="sound" title="Послушать тонический аккорд">
+          <strong id="tonicName"></strong><span id="ruKey"></span>
+        </button>
+        <button id="reset" class="link" data-icon="reset" title="Сбросить тональность" aria-label="Сбросить тональность"><span>Сбросить</span></button>
       </div>
-      <div class="keys">
+      <div class="keys" id="keyChoices">
         <label>Исходная
           <span class="select"><select id="source" aria-label="Исходная тональность"></select><i data-icon="down"></i></span>
         </label>
@@ -1424,7 +1268,7 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
         <output id="result" aria-live="polite"><b id="shift"></b><span id="unit"></span></output>
         <button id="higher" class="step" data-icon="plus" aria-label="Выше на полтона" title="Выше на полтона (+)"></button>
       </div>
-      <div class="signs">
+      <div class="signs" id="signsPanel">
         <button id="simplify" class="link accent" data-icon="guitar" aria-haspopup="dialog">Упростить</button>
         <div class="segments" role="group" aria-label="Знаки альтерации">
           <button data-spell="auto">Авто</button>
@@ -1434,49 +1278,30 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
       </div>
     </section>
     <section class="panel listen">
-      <div class="heading"><h2>Аккорды песни</h2><i data-icon="sound"></i></div>
-      <p>Нажмите на аккорд, чтобы услышать его и увидеть аппликатуру.</p>
+      <div class="heading"><h2>Аккорды песни</h2></div>
       <div id="palette" role="group" aria-label="Аккорды песни"></div>
-      <div id="piano" role="group" aria-label="Клавиши фортепиано"></div>
+      <details class="keyboard">
+        <summary>Клавиши пианино</summary>
+        <div id="piano" role="group" aria-label="Клавиши фортепиано"></div>
+      </details>
     </section>
   </aside>
   <article class="panel sheet">
     <div class="song-head">
-        <h1 id="title"></h1>
-        <button id="tonic" data-icon="sound" title="Послушать тонический аккорд">
-          <strong id="tonicName"></strong><span id="ruKey"></span>
-        </button>
-        <button id="shapes" class="link" data-icon="grid" aria-haspopup="dialog">Схемы</button>
+      <button id="library" title="В песенник" aria-label="В песенник" data-icon="back"></button>
+      <h1 id="title" tabindex="-1"></h1>
     </div>
-    <button id="playHint" class="link" hidden></button>
-    <div class="actions">
-      <button id="library" title="Песенник" aria-label="Песенник" data-icon="books">Песни</button>
-      <button id="new" title="Новая песня" aria-label="Новая песня" data-icon="plus"><span>Новая</span></button>
-      <button id="edit" title="Изменить исходный текст" aria-label="Изменить" data-icon="edit"><span>Изменить</span></button>
-      <button id="more" title="Действия с песней и установка" aria-label="Ещё" data-icon="more"><span>Ещё</span></button>
-      <div class="flex"></div>
-      <button id="smaller" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
-      <button id="bigger" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
-      <span class="sep"></span>
-      <button id="stage" data-icon="expand" title="Режим чтения" aria-label="Режим чтения"></button>
-    </div>
-    <div id="transport" role="group" aria-label="Прокрутка и сопровождение">
+    <div id="transport" role="group" aria-label="Управление песней">
       <button id="play" aria-label="Начать прокрутку" title="Play · Начать прокрутку" data-icon="play"><span>Играть</span></button>
-      <button id="rewind" data-icon="rewind" title="К началу песни" aria-label="К началу песни"></button>
-      <button id="tempoOpen" aria-haspopup="dialog" title="Скорость прокрутки, темп и громкость">
-        <strong id="bpm"></strong><span>BPM</span><i data-icon="down"></i>
-      </button>
-      <label class="band-field" title="Сопровождение">
-        <select id="band" aria-label="Сопровождение">
-          <option value="off">Без звука</option>
-          <option value="bass">Бас</option>
-          <option value="drums">Ритм</option>
-          <option value="both">Бас и ритм</option>
-        </select>
-        <i data-icon="down"></i>
-      </label>
+      <div id="quick" aria-label="Тональность" role="group">
+        <button id="qdown" data-icon="minus" aria-label="Ниже на полтона"></button>
+        <button id="fold" aria-haspopup="dialog" aria-controls="keySettings" title="Настройки тональности"><span id="qkey" aria-live="polite"><strong id="foldKey"></strong></span><i data-icon="down"></i></button>
+        <button id="qup" data-icon="plus" aria-label="Выше на полтона"></button>
+      </div>
+      <button id="more" title="Действия с песней" aria-label="Меню песни" data-icon="more" aria-haspopup="dialog"></button>
       <div class="progress-track"><div id="progress"></div></div>
     </div>
+    <button id="playHint" class="link" hidden></button>
     <div id="missingWords" hidden>
       <button id="attachWords" class="link accent" data-icon="plus">Добавить слова</button>
     </div>
@@ -1484,22 +1309,46 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
     <div id="score" role="group" aria-label="Текст с аккордами"></div>
   </article>
 </main>
-<div id="quick" aria-label="Тональность при чтении" role="group" hidden>
-  <button id="qdown" class="step" data-icon="minus" aria-label="Ниже на полтона"></button>
-  <button id="qkey" data-icon="sound" title="Послушать тональность"><strong></strong><span></span></button>
-  <button id="qup" class="step" data-icon="plus" aria-label="Выше на полтона"></button>
-</div>
+<dialog id="keySettings" aria-labelledby="settingsTitle">
+  <div class="heading"><h2 id="settingsTitle">Тональность</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <div class="footer"><button class="btn primary" data-close>Готово</button></div>
+</dialog>
 <dialog id="extra" aria-labelledby="extraTitle">
   <div class="heading"><h2 id="extraTitle">Ещё</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
-  <div class="menu-items">
-    <button id="addByUrl" data-icon="chain">Добавить по ссылке</button>
-    <button id="shareSong" data-icon="upload">Ссылка на эту песню</button>
-    <button id="lyricsOpen" data-icon="words">Слова песни</button>
-    <button id="copy" data-icon="copy">Копировать с аккордами</button>
-    <button id="download" data-icon="download">Скачать TXT</button>
-    <button id="print" data-icon="print">Печать или PDF</button>
+  <div class="menu-items home-menu">
+    <button id="libraryUrl" data-icon="chain">Добавить по ссылке</button>
+    <button id="bulk" data-icon="upload">Добавить аудио и TXT</button>
+    <input id="bulkFile" hidden multiple type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.txt,.cho,.chopro,.pro,.crd,.md,.chordpro,text/plain">
+    <button id="backup" data-icon="download">Скачать библиотеку</button>
+    <button id="restore" data-icon="upload">Восстановить из копии</button>
+    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+    <button id="install" data-icon="phone" aria-haspopup="dialog"><span>Установить на iPhone</span></button>
     <button id="help" data-icon="help">Как пользоваться</button>
-    <button id="install" data-icon="download" aria-haspopup="dialog">Установить на iPhone</button>
+  </div>
+  <div class="menu-items song-menu">
+    <button id="tempoOpen" aria-haspopup="dialog" data-icon="play">
+      Прокрутка и звук
+      <span class="pace-label"><span><strong id="bpm"></strong> BPM</span><small id="bandName" hidden></small></span>
+    </button>
+    <button id="rewind" data-icon="rewind">К началу песни</button>
+    <button id="shapes" data-icon="grid" aria-haspopup="dialog">Схемы аккордов</button>
+    <div class="zoom-row" role="group" aria-label="Размер текста">
+      <span>Размер текста</span>
+      <button id="smaller" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
+      <button id="bigger" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
+    </div>
+    <button id="stage" data-icon="expand">Режим чтения</button>
+    <button id="edit" data-icon="edit">Изменить песню</button>
+    <button id="lyricsOpen" data-icon="words">Слова песни</button>
+    <a id="sourceLink" target="_blank" rel="noopener noreferrer" data-icon="chain" hidden>Открыть ссылку из PDF</a>
+    <details id="exportSong">
+      <summary>Поделиться и скачать</summary>
+      <button id="shareSong" data-icon="upload">Ссылка на эту песню</button>
+      <button id="copy" data-icon="copy">Копировать с аккордами</button>
+      <button id="download" data-icon="download">Скачать TXT</button>
+      <button id="print" data-icon="print">Печать или PDF</button>
+    </details>
+    <button id="removeSong" data-icon="trash">Удалить песню</button>
   </div>
 </dialog>
 <dialog id="speed" aria-labelledby="speedTitle">
@@ -1514,8 +1363,18 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
     <select id="beats"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select>
   </div>
   <p id="pace"></p>
-  <div class="heading speed-head"><label for="gain">Громкость сопровождения</label><strong id="gainValue"></strong></div>
-  <input id="gain" type="range" min="0" max="100">
+  <div class="heading speed-head"><label for="band">Сопровождение</label>
+    <select id="band">
+      <option value="off">Без звука</option>
+      <option value="bass">Бас</option>
+      <option value="drums">Ритм</option>
+      <option value="both">Бас и ритм</option>
+    </select>
+  </div>
+  <div id="volumeControls" hidden>
+    <div class="heading speed-head"><label for="gain">Громкость</label><strong id="gainValue"></strong></div>
+    <input id="gain" type="range" min="0" max="100">
+  </div>
   <p>Прокрутка следует за аккордами. Уменьшите темп, чтобы замедлить её. Если нужно начать с другой строки, нажмите на её аккорд.</p>
   <div class="footer"><button id="defaultTempo" class="btn plain">Сбросить темп</button><button class="btn primary" data-close>Готово</button></div>
 </dialog>
@@ -1541,7 +1400,7 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
     <div class="edit-body">
     <button id="pasteLink" class="link accent" data-icon="chain" type="button">Добавить по ссылке</button>
     <label class="field">Название песни<input id="name" type="text" maxlength="160" placeholder="Можно оставить пустым" autocomplete="off"></label>
-    <div id="fromBook" hidden><button class="link accent" type="button" id="bookWords" hidden>Слова песни</button><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Ссылка из PDF ↗</a></div>
+    <div id="fromBook" hidden><button class="link accent" type="button" id="bookWords" hidden>Слова песни</button><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Открыть ссылку из PDF</a></div>
     <div class="heading rawhead"><label for="raw">Текст с аккордами</label>
       <div><button class="link" type="button" data-icon="sound" id="audioImport">Из аудио</button>
       <button class="link" type="button" data-icon="upload" id="import">Из файла</button></div>
@@ -1579,28 +1438,6 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
     <button id="retry" class="btn primary" hidden>Повторить загрузку</button>
     <p>Песни хранятся на этом устройстве. Скачайте копию библиотеки перед удалением приложения или очисткой данных.</p>
   </div>
-</dialog>
-<dialog id="collection" aria-labelledby="songsTitle">
-  <div class="heading"><h2 id="songsTitle">Песенник</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
-  <input id="findSong" type="search" aria-label="Поиск по песеннику" placeholder="Название или исполнитель" autocomplete="off">
-  <div class="tabs" role="group" aria-label="Песни">
-    <button id="showReady" aria-pressed="true">С аккордами</button>
-    <button id="showBook" aria-pressed="false">Из PDF</button>
-  </div>
-  <p id="bookDescription"></p>
-  <div id="entries" aria-label="Список песен"></div>
-  <div class="heading bottom-tools">
-    <button id="libraryUrl" aria-label="Добавить по ссылке" title="Добавить по ссылке" class="link accent" data-icon="chain">По ссылке</button>
-    <button id="add" class="btn primary" data-icon="plus" aria-label="Новая песня">Новая<span>песня</span></button>
-    <button id="bulk" class="link" data-icon="upload">Аудио и TXT</button>
-    <input id="bulkFile" hidden multiple type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.txt,.cho,.chopro,.pro,.crd,.md,.chordpro,text/plain">
-  </div>
-  <div class="backup-tools">
-    <button id="backup" class="link" data-icon="download">Скачать библиотеку</button>
-    <button id="restore" class="link" data-icon="upload">Из копии</button>
-    <input type="file" id="backupFile" accept=".json,application/json" hidden>
-  </div>
-  <p role="status" id="libraryStatus" hidden></p>
 </dialog>
 <dialog id="guitar" aria-labelledby="guitarTitle">
   <div class="heading"><h2 id="guitarTitle">Упростить аккорды</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
@@ -1648,19 +1485,19 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="heading"><h2 id="guideTitle">Как подобрать тональность</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
   <h3>Как играть под прокрутку</h3>
-  <p>Нажмите ▶ для запуска. Эта же кнопка ставит песню на паузу. Нажмите на BPM для выбора темпа, количества долей на аккорд и громкости. Настройки и тональность запоминаются для каждой песни на этом устройстве.</p>
-  <p>Вместо «Без звука» выберите «Бас», «Ритм» или «Бас и ритм». Аккомпанемент идёт в заданном темпе по аккордам песни. Микрофон не нужен. Если сбились, нажмите на аккорд в тексте и выберите «Играть отсюда».</p>
+  <p>Нажмите ▶ для запуска. Эта же кнопка ставит песню на паузу. В меню «…» выберите «Прокрутка и звук», чтобы настроить темп, количество долей на аккорд и громкость. Настройки и тональность запоминаются для каждой песни на этом устройстве.</p>
+  <p>В настройках темпа вместо «Без звука» выберите «Бас», «Ритм» или «Бас и ритм». Аккомпанемент идёт в заданном темпе по аккордам песни. Микрофон не нужен. Если сбились, нажмите на аккорд в тексте и выберите «Играть отсюда».</p>
   <h3>Если петь высоко</h3>
   <p>Нажмите «−», послушайте первый аккорд и спойте самую высокую фразу. Каждое нажатие опускает песню на полтона. Если петь низко, нажмите «+». Можно использовать и клавиши − и +.</p>
   <h3>Если уже знаете свою тональность</h3>
-  <p>Проверьте поле «Исходная» и выберите нужное значение в поле «Новая». Приложение сохранит лад и выберет ближайшую тональность. «Сбросить» возвращает исходные аккорды.</p>
+  <p>На телефоне нажмите на текущую тональность между «−» и «+». Проверьте поле «Исходная» и выберите нужное значение в поле «Новая». Приложение сохранит лад и выберет ближайшую тональность. «Сбросить» возвращает исходные аккорды.</p>
   <h3>Как добавить свою песню</h3>
-  <p>Нажмите «Новая песня». Вставьте аккорды с текстом или откройте текстовый файл. Используйте буквенные обозначения от A до G, где B означает си, а Bb — си-бемоль. Допускается H для си. Первый аккорд даёт лишь подсказку о тональности.</p>
-  <p>В «Песеннике» откройте вкладку «Из PDF». Выберите песню и вставьте свои аккорды или нажмите «Из аудио». Приложение распознаёт основные аккорды на устройстве. Проверьте получившийся черновик на слух.</p>
+  <p>В песеннике нажмите «Добавить». Вставьте аккорды с текстом или откройте текстовый файл. Используйте буквенные обозначения от A до G, где B означает си, а Bb — си-бемоль. Допускается H для си. Первый аккорд даёт лишь подсказку о тональности.</p>
+  <p>В песеннике ниже готовых песен есть раздел «Без аккордов». Выберите название и вставьте свои аккорды или нажмите «Из аудио». Приложение распознаёт основные аккорды на устройстве. Проверьте получившийся черновик на слух.</p>
   <h3>Как играть проще</h3>
-  <p>«Упростить» подберёт лад каподастра, чтобы сохранить высоту голоса. Без каподастра можно перенести всю песню ниже. «Схемы» показывают аппликатуры от каподастра или верхнего порожка.</p>
-  <p>Нажмите на аккорд в тексте или списке, чтобы услышать его, посмотреть, как зажать струны, или заменить аккорд во всей песне. С клавиатуры выбирайте аккорды и клавиши пианино стрелками и нажимайте пробел. Динамик у названия играет основной аккорд тональности.</p>
-  <p>В режиме чтения доступны прокрутка, аккорды и размер текста. Нажмите Esc для выхода.</p>
+  <p>Нажмите «Упростить» в настройках тональности. Можно перенести всю песню ниже или выбрать лад каподастра, чтобы сохранить высоту голоса. В меню «…» выберите «Схемы аккордов», чтобы посмотреть все аппликатуры.</p>
+  <p>Нажмите на аккорд в тексте или списке, чтобы услышать его, посмотреть, как зажать струны, или заменить аккорд во всей песне. С клавиатуры выбирайте аккорды и клавиши пианино стрелками и нажимайте пробел. Динамик в настройках тональности играет основной аккорд тональности.</p>
+  <p>Откройте «…» в песне, чтобы изменить размер текста, включить режим чтения или выйти из него.</p>
 </dialog>
 <dialog id="remove" aria-labelledby="removeTitle">
   <h2 id="removeTitle">Удалить песню?</h2><p id="removeText"></p>
@@ -2294,6 +2131,9 @@ const make = (name, cls, text) => {
 };
 const paths = {
   play:'M7 4l13 8L7 20Z',pause:'M7 5v14M17 5v14',rewind:'M5 5v14M19 5L8 12l11 7z',
+  back:'M15 5l-7 7 7 7',forward:'M9 5l7 7-7 7',
+  phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18.5h2',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21',
   more:'M5 12h.2M12 12h.2M19 12h.2',
   chain:'M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M17 14l2-2a5 5 0 0 0-7-7l-2 2',
   words:'M4 5h16M4 10h12M4 15h16M4 20h9',
@@ -2383,12 +2223,11 @@ let song = library.songs.find(s => s.id === library.open) || library.songs[0] ||
 let chart = Music.parse(song.raw), trans, chords = new Map(), reading = false, inPrint = false;
 const mobileLayout = matchMedia('(max-width:900px)');
 const workspace = document.querySelector('.workspace');
-function placePiano() {
-  const parent = mobileLayout.matches ? workspace : document.querySelector('.tools');
-  parent.append(document.querySelector('.listen'));
-}
-placePiano();
-mobileLayout.addEventListener('change',placePiano);
+let atHome = true, catalogScroll = 0;
+try {
+  history.scrollRestoration = 'manual';
+  history.replaceState({view:'catalog'},'');
+} catch { /* Local files may lack History API support. */ }
 const shiftText = v => v < 0 ? '−' + Math.abs(v) : v > 0 ? '+' + v : '0';
 const unit = v => v === 1 ? 'полутон' : v > 1 && v < 5 ? 'полутона' : 'полутонов';
 function fillKeys(select, key, onlyTarget = false, spell = 'auto') {
@@ -2426,29 +2265,31 @@ $('lower').onclick = () => setShift(song.shift - 1);
 $('higher').onclick = () => setShift(song.shift + 1);
 $('qdown').onclick = $('lower').onclick;
 $('qup').onclick = $('higher').onclick;
-$('qkey').onclick = () => $('tonic').click();
-const compact = matchMedia('(max-width:900px)');
-const widePhone = matchMedia('(min-width:701px) and (max-width:900px) and (max-height:520px)');
-const adjust = document.querySelector('.adjust');
+const compact = mobileLayout;
 const knobs = document.querySelector('.knobs');
-function syncFold() {
-  knobs.classList.toggle('folded',!!library.folded);
-  $('fold').setAttribute('aria-expanded',String(!library.folded));
-  $('foldKey').textContent=library.folded && trans ? trans.target : '';
+const sidebar = document.querySelector('.tools');
+const listen = document.querySelector('.listen');
+const songHeading = document.querySelector('.song-head');
+// Reuse one form in the desktop sidebar and the phone's key dialog.
+function placeControls() {
+  const popup = compact.matches || reading;
+  if (popup) $('keySettings').querySelector('.footer').before(knobs);
+  else {
+    if ($('keySettings').open) $('keySettings').close();
+    sidebar.prepend(knobs);
+  }
+  $('quick').hidden = !popup;
+  if(compact.matches) $('transport').before(songHeading);
+  else $('transport').prepend(songHeading);
+  (compact.matches ? workspace : sidebar).append(listen);
+  transport?.refresh();
 }
+placeControls();
+compact.addEventListener('change',placeControls);
 $('fold').onclick=()=>{
-  library.folded=!library.folded;
-  syncFold();
-  syncQuick();
-  storeSongs();
+  transport?.pause();
+  $('keySettings').showModal();
 };
-function syncQuick() {
-  const control=library.folded ? knobs : adjust;
-  const pinned = !workspace.hidden && compact.matches && (reading || (!widePhone.matches && control.getBoundingClientRect().bottom < 0));
-  $('quick').hidden = !pinned || !!transport?.running;
-}
-window.addEventListener('scroll',syncQuick,{passive:true});
-window.addEventListener('resize',syncQuick);
 $('source').onchange = e => { song.source = e.target.value; setShift(0); };
 $('target').onchange = e => {
   const offset = Music.mod(Music.pitch(e.target.value) - Music.pitch(song.source));
@@ -2492,13 +2333,14 @@ function makeNavigable(id) {
   };
 }
 function render(save = true) {
-  $('empty').hidden = library.songs.length !== 0;
-  workspace.hidden = !$('empty').hidden;
-  syncQuick();
-  if (workspace.hidden) {
+  workspace.hidden = atHome;
+  $('collection').hidden = !atHome;
+  document.body.classList.toggle('at-home',atHome);
+  if (atHome) {
     transport?.stop(false);
     silence();
-    document.title = 'Тональность';
+    document.title = 'Песенник · Тональность';
+    fillLibrary();
     if (save) storeSongs();
     return;
   }
@@ -2506,8 +2348,6 @@ function render(save = true) {
   const index = group ? [...group.querySelectorAll('button')].indexOf(document.activeElement) : -1;
   silence();
   trans = Guitar.plan(song,chart,song.capo||0,!!song.reduce);
-  syncFold();
-  syncQuick();
   const hints=[];
   if(song.capo) hints.push('Капо '+song.capo+' · играйте '+trans.playKey+' · звучит '+trans.target);
   if(song.reduce) hints.push('Простые аккорды');
@@ -2530,8 +2370,12 @@ function render(save = true) {
   $('higher').disabled = song.shift >= 11;
   $('qdown').disabled = $('lower').disabled;
   $('qup').disabled = $('higher').disabled;
-  $('qkey').querySelector('strong').textContent = trans.target;
-  $('qkey').querySelector('span').textContent = shiftText(song.shift) + ' ' + unit(Math.abs(song.shift));
+  $('foldKey').textContent = trans.target;
+  $('fold').setAttribute('aria-label','Тональность '+trans.target+' · настройки');
+  $('tonic').setAttribute('aria-label','Послушать '+trans.target);
+  const sourceUrl = metaFor(song)?.url;
+  $('sourceLink').hidden = !sourceUrl;
+  if (sourceUrl) $('sourceLink').href = sourceUrl;
   $('reset').disabled = !song.shift && song.spell === 'auto' && !hints.length;
   document.querySelectorAll('[data-spell]').forEach(b => b.setAttribute('aria-pressed', b.dataset.spell === song.spell));
   chords = new Map([...trans.items].map(([name,item])=>[name,item.sound]));
@@ -2630,8 +2474,8 @@ function toggleReading() {
   const scrolled = $('score').getBoundingClientRect().top < 0;
   reading = !reading;
   document.body.classList.toggle('reading',reading);
-  syncQuick();
-  $('stage').replaceChildren(icon(reading ? 'shrink':'expand'));
+  placeControls();
+  $('stage').replaceChildren(icon(reading ? 'shrink':'expand'),reading?'Выйти из режима чтения':'Режим чтения');
   $('stage').title = reading ? 'Выйти из режима чтения (Esc)' : 'Режим чтения';
   $('stage').setAttribute('aria-label',$('stage').title);
   renderScore();
@@ -2876,7 +2720,6 @@ function fitEditor() {
 }
 window.visualViewport?.addEventListener('resize',fitEditor);
 window.visualViewport?.addEventListener('scroll',fitEditor);
-$('new').onclick = () => editor(true);
 $('emptyNew').onclick = () => editor(true);
 $('example').onclick = () => { library.songs.push(demo()); openSong(library.songs[0]); };
 $('edit').onclick = () => editor(false);
@@ -2926,14 +2769,44 @@ $('file').onchange = async e => {
     if(creating && !bookEntry) { bookEntry=matchBook($('name').value); displayShifts(); }
   } catch { $('count').textContent = 'Не удалось прочитать файл'; }
 };
-function openSong(next) {
+function openSong(next, navigate=true) {
   transport?.stop(false);
+  if (atHome) catalogScroll=window.scrollY;
+  if (navigate) {
+    const state={view:'song',id:next.id};
+    try {
+      if(atHome) history.pushState(state,'');
+      else history.replaceState(state,'');
+    } catch { /* The in-app back button works without browser history. */ }
+  }
+  atHome=false;
   song = next;
   chart = Music.parse(song.raw);
   library.open = song.id;
   render();
   window.scrollTo(0,0);
+  $('title').focus({preventScroll:true});
 }
+function showCatalog() {
+  if (reading) toggleReading();
+  atHome=true;
+  $('libraryStatus').hidden=true;
+  render(false);
+  window.scrollTo(0,catalogScroll);
+  const current=[...$('readyEntries').children].find(row=>row.dataset.song===song.id);
+  (current || $('songsTitle')).focus({preventScroll:true});
+}
+function returnToCatalog() {
+  if (history.state?.view==='song') history.back();
+  else showCatalog();
+}
+window.addEventListener('popstate',e=>{
+  if(location.hash.startsWith('#song=')) return;
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const entry=e.state?.view==='song' && library.songs.find(s=>s.id===e.state.id);
+  if(entry) openSong(entry,false);
+  else showCatalog();
+});
 $('songform').onsubmit = e => {
   e.preventDefault();
   if (!draft.chords.length) return;
@@ -2958,15 +2831,15 @@ $('songform').onsubmit = e => {
   $('editor').close();
   openSong(entry);
 };
-$('library').onclick = () => { $('findSong').value=''; inCatalog=false; fillLibrary(); $('libraryStatus').hidden = true; $('collection').showModal(); };
-$('add').onclick = () => { $('collection').close(); editor(true); };
+$('library').onclick = returnToCatalog;
+$('add').onclick = () => editor(true);
 function libraryNotice(text) {
   $('libraryStatus').textContent = text;
   $('libraryStatus').hidden = false;
   $('libraryStatus').scrollIntoView({block:'nearest'});
 }
 $('backup').onclick = async () => {
-  const file = new File([JSON.stringify({format:'tonality-v1',songs:library.songs,open:song.id})],
+  const file = new File([JSON.stringify({format:'tonality-v1',songs:library.songs,open:library.open})],
     'Тональность — библиотека.json',{type:'application/json'});
   if (navigator.canShare?.({files:[file]}) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
     try { await navigator.share({files:[file]}); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -3006,16 +2879,15 @@ $('backupFile').onchange = async e => {
       player:Songs.options(entry),tempo:entry.tempo,link:typeof entry.link==='string'?entry.link:undefined});
   }
   if (!added.length) { libraryNotice('Все песни из копии уже в библиотеке.'); return; }
-  const next = {...library,songs:added.concat(library.songs),open:library.songs.length ? song.id : added[0].id};
+  const next = {...library,songs:added.concat(library.songs),open:library.open || added[0].id};
   try { localStorage.setItem(storage,JSON.stringify(next)); }
   catch { libraryNotice('Недостаточно места для копии. Текущие песни сохранены.'); return; }
   library = next;
-  if (workspace.hidden) openSong(added[0]);
   inCatalog=false; $('findSong').value=''; fillLibrary();
   libraryNotice('Добавлено песен — ' + added.length + '. Прежние записи сохранены.');
 };
 
-let inCatalog=false;
+let inCatalog=true;
 const normal=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/gi,'');
 const bookHint=item=>[item.shift?shiftText(item.shift):'',item.target||''].filter(Boolean).join(' · ');
 function matchBook(title) {
@@ -3031,74 +2903,65 @@ function matchBook(title) {
 }
 const metaFor=s=>catalog.find(e=>e.id===s.book);
 function fillLibrary() {
+  const savedIds = new Set(library.songs.map(s=>s.book));
+  const pending = catalog.filter(item=>!savedIds.has(item.id));
+  const songs = library.songs;
   $('backup').disabled = library.songs.length === 0;
   $('showReady').setAttribute('aria-pressed',String(!inCatalog));
   $('showBook').setAttribute('aria-pressed',String(inCatalog));
-  $('showReady').textContent='С аккордами · '+library.songs.length;
-  $('showBook').textContent='Из PDF · '+catalog.length;
-  $('bookDescription').textContent=inCatalog ?
-    'Выберите название, чтобы добавить аккорды. Стрелка ↗ открывает ссылку из PDF через интернет.' :
-    'Эти песни и ваши настройки доступны офлайн на этом устройстве.';
-  const entries = $('entries');
-  entries.replaceChildren();
+  $('showReady').textContent='С аккордами · '+songs.length;
+  $('showBook').textContent='Все песни · '+(library.songs.length+pending.length);
+  const ready=$('readyEntries'), drafts=$('pendingEntries');
+  ready.replaceChildren();
+  drafts.replaceChildren();
   const query=normal($('findSong').value);
-  for (const item of inCatalog?catalog:library.songs) {
-    const meta=inCatalog ? item : metaFor(item);
-    const saved=inCatalog ? library.songs.find(s=>s.book===item.id) : item;
-    if (query && !normal([item.name,meta?.artist||'',saved?.name||'',meta?.name||''].join(' ')).includes(query)) continue;
-    const row=make('div','entry');
-    const choose=make('button','choose'+(saved===song?' active':''));
+  const rows=inCatalog ? songs.concat(pending) : songs;
+  for (const [index,item] of rows.entries()) {
+    const saved=index<songs.length;
+    const meta=saved ? metaFor(item) : item;
+    if (query && !normal([item.name,meta?.artist||'',meta?.name||''].join(' ')).includes(query)) continue;
+    const choose=make('button','choose');
+    if(saved) choose.dataset.song=item.id;
     const title=make('span','',item.name);
-    const details=[meta?.artist,inCatalog?bookHint(meta):'',inCatalog && meta?.id===17?'v3':'',inCatalog && meta?.lyrics?'Есть слова':'',
-      !inCatalog && item.note?'По аудио':'',saved?.capo?'Капо '+saved.capo:''].filter(Boolean).join(' · ');
+    const details=[meta?.artist,!saved && bookHint(meta),!saved && meta?.lyrics && 'Есть слова',
+      item.capo && 'Капо '+item.capo].filter(Boolean).join(' · ');
     if (details) title.append(make('small','',details));
-    choose.append(title,make('strong','',saved ? Music.transpose(saved.source,saved.shift,saved.spell).target :
-      item.raw ? 'Вернуть' : '+ Аккорды'));
+    choose.append(title);
+    if(saved) {
+      choose.append(make('strong','',Music.transpose(item.source,item.shift,item.spell).target));
+    } else if(item.raw) {
+      choose.append(make('strong','','Вернуть'));
+    } else choose.title='Добавить аккорды';
+    choose.append(icon('forward'));
     choose.onclick=()=>{
-      $('collection').close();
-      if(saved) openSong(saved);
+      if(saved) openSong(item);
       else if(item.raw) { const add=toSong(item); library.songs.unshift(add); openSong(add); }
       else editor(true,item);
     };
-    row.append(choose);
-    if(inCatalog && item.url) {
-      const link=make('a','icon','↗');
-      link.title='Ссылка из PDF — '+item.name;
-      link.setAttribute('aria-label',link.title);
-      link.href=item.url;
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      row.append(link);
-    }
-    if(!inCatalog) {
-      const del=make('button','icon');
-      del.title='Удалить песню';
-      del.setAttribute('aria-label','Удалить «'+item.name+'»');
-      del.append(icon('trash'));
-      del.onclick=()=>{
-        $('removeText').textContent='«'+item.name+'» исчезнет из библиотеки этого устройства.';
-        $('remove').showModal();
-        $('confirmRemove').onclick=()=>{
-          library.songs=library.songs.filter(x=>x!==item);
-          if (!library.songs.length) { library.open=''; render(); }
-          else if(song===item) openSong(library.songs[0]);
-          else storeSongs();
-          fillLibrary();
-          $('remove').close();
-          if(!library.songs.length) $('collection').close();
-        };
-      };
-      row.append(del);
-    }
-    entries.append(row);
+    (saved ? ready : drafts).append(choose);
   }
-  if(!entries.children.length) {
-    const other=make('button','link accent',inCatalog?'Искать в сохранённых':'Искать в списке из PDF');
-    other.onclick=()=>{inCatalog=!inCatalog;fillLibrary();};
-    entries.append(make('p','','В этом разделе совпадений нет.'),other);
-  }
-  entries.scrollTop=0;
+  $('bookDescription').hidden=!drafts.childElementCount;
+  $('bookDescription').textContent=drafts.querySelector('strong')?'Из PDF':'Без аккордов';
+  $('empty').hidden=!!(ready.childElementCount || drafts.childElementCount);
+  $('emptyHeading').textContent=query?'Ничего не найдено':'Здесь пока нет песен';
+  $('example').hidden=!!library.songs.length;
 }
+$('emptyLibrary').onclick=()=>{
+  $('findSong').value='';
+  inCatalog=true;
+  fillLibrary();
+};
+$('removeSong').onclick=()=>{
+  $('removeText').textContent='«'+song.name+'» исчезнет из библиотеки этого устройства.';
+  $('remove').showModal();
+};
+$('confirmRemove').onclick=()=>{
+  library.songs=library.songs.filter(x=>x!==song);
+  library.open='';
+  storeSongs();
+  $('remove').close();
+  returnToCatalog();
+};
 $('showReady').onclick=()=>{inCatalog=false;fillLibrary();};
 $('showBook').onclick=()=>{inCatalog=true;fillLibrary();};
 $('findSong').oninput=fillLibrary;
@@ -3148,11 +3011,10 @@ $('bulkFile').onchange=async e=>{
   }
   $('bulk').disabled=false;
   if(!added.length) {libraryNotice('Новых аккордов нет. Проверьте формат файлов и повторы. Подходят MP3, TXT и ChordPro.'); return;}
-  const next={...library,songs:added.concat(library.songs)};
+  const next={...library,songs:added.concat(library.songs),open:library.open||added[0].id};
   try {localStorage.setItem(storage,JSON.stringify(next));}
   catch { libraryNotice('Не хватило места для песен. Прежняя библиотека сохранена.'); return; }
   library=next;
-  if(workspace.hidden) openSong(added[0]);
   $('findSong').value='';
   inCatalog=false;
   fillLibrary();
@@ -3411,13 +3273,17 @@ $('replaceChord').onsubmit=e=>{
 
 // Source documents are handled locally. A URL may refer to a chart already
 // present on the device, a self-contained fragment, or the user's own text file.
-$('emptyLibrary').onclick=()=>$('library').click();
-$('more').onclick=()=>$('extra').showModal();
+$('moreHome').onclick=$('more').onclick=()=>{
+  $('extraTitle').textContent=atHome?'Меню песенника':'Меню песни';
+  $('exportSong').open=false;
+  $('extra').showModal();
+  $('extra').scrollTop=0;
+};
 $('extra').addEventListener('click',e=>{
-  if(e.target.closest('.menu-items button')) $('extra').close();
+  if(e.target.closest('.menu-items button') && !e.target.closest('.zoom-row')) $('extra').close();
 },true);
 document.addEventListener('click',e=>{
-  if(e.target.closest('#library,#edit,#more,#new,#shapes,#simplify,#playHint')) transport?.pause();
+  if(e.target.closest('#library,#edit,#more,#shapes,#simplify,#playHint')) transport?.pause();
 },true);
 function lyricsDialog({words='',readOnly=false,title='Слова песни'}={}) {
   $('lyricsTitle').textContent=title;
@@ -3472,7 +3338,6 @@ async function shareLink() {
 $('shareSong').onclick=shareLink;
 function openLink(value='',automatic=false) {
   transport?.pause();
-  $('collection').close();
   $('urlValue').value=value;
   $('urlManual').hidden=true;
   $('urlMessage').hidden=true;
@@ -3481,7 +3346,7 @@ function openLink(value='',automatic=false) {
   if(automatic) $('urlForm').requestSubmit();
   else $('urlValue').focus();
 }
-$('pasteLink').onclick=$('addByUrl').onclick=$('libraryUrl').onclick=()=>openLink();
+$('pasteLink').onclick=$('libraryUrl').onclick=()=>openLink();
 let linkRun=0,controller;
 $('urlDialog').addEventListener('close',()=>{linkRun++;controller?.abort();});
 function linkNotice(s,manual=false) {
@@ -3605,7 +3470,6 @@ transport=(()=>{
     button.disabled=!buttons.length;
     $('rewind').disabled=!running && !startBeat && active<0;
     document.body.classList.toggle('performing',running);
-    syncQuick();
   }
   function showPreferences() {
     $('bpm').textContent=prefs.tempo;
@@ -3613,6 +3477,9 @@ transport=(()=>{
     $('gain').value=prefs.volume;
     $('beats').value=prefs.beats;
     $('band').value=prefs.mode;
+    $('bandName').hidden=prefs.mode==='off';
+    $('volumeControls').hidden=prefs.mode==='off';
+    $('bandName').textContent=$('band').selectedOptions[0].textContent;
     $('tempoValue').textContent=prefs.tempo+' BPM';
     $('gainValue').textContent=prefs.volume+' %';
     $('slower').disabled=prefs.tempo<=35;
@@ -3831,7 +3698,7 @@ transport=(()=>{
     // At the start lift only the settings out of view, then glide from the
     // first beat. Resuming must keep the line where it was paused.
     if(!startBeat || Number.isInteger(index) || !focusY) {
-      focusY=Math.max(reading?147:94,Math.min(innerHeight*.40,first-(compact.matches?sheetTop:0)));
+      focusY=Math.max(94,Math.min(innerHeight*.40,first-(compact.matches?sheetTop:0)));
     }
     lastWritten=-1;
     layoutDirty=true;
@@ -3943,12 +3810,8 @@ transport=(()=>{
     $('openSite').hidden = onSite && iOS;
     if (iOS && !onSite) $('desktopIntro').textContent = 'Откройте страницу установки в Safari при включённом интернете.';
     launch.dataset.state = installed ? next : 'install';
-    launch.textContent = installed ? labels[next] : 'Установить на iPhone';
+    launch.querySelector('span').textContent = installed ? labels[next] : 'Установить на iPhone';
     hint.textContent = descriptions[next];
-    if(installed && next==='ok' && !launch.dataset.notified) {
-      toast('Доступно офлайн');
-      launch.dataset.notified='yes';
-    }
     $('retry').hidden = next !== 'error';
   }
   launch.onclick = () => {

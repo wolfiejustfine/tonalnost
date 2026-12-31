@@ -7,6 +7,9 @@ const make = (name, cls, text) => {
 };
 const paths = {
   play:'M7 4l13 8L7 20Z',pause:'M7 5v14M17 5v14',rewind:'M5 5v14M19 5L8 12l11 7z',
+  back:'M15 5l-7 7 7 7',forward:'M9 5l7 7-7 7',
+  phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18.5h2',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21',
   more:'M5 12h.2M12 12h.2M19 12h.2',
   chain:'M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M17 14l2-2a5 5 0 0 0-7-7l-2 2',
   words:'M4 5h16M4 10h12M4 15h16M4 20h9',
@@ -96,12 +99,11 @@ let song = library.songs.find(s => s.id === library.open) || library.songs[0] ||
 let chart = Music.parse(song.raw), trans, chords = new Map(), reading = false, inPrint = false;
 const mobileLayout = matchMedia('(max-width:900px)');
 const workspace = document.querySelector('.workspace');
-function placePiano() {
-  const parent = mobileLayout.matches ? workspace : document.querySelector('.tools');
-  parent.append(document.querySelector('.listen'));
-}
-placePiano();
-mobileLayout.addEventListener('change',placePiano);
+let atHome = true, catalogScroll = 0;
+try {
+  history.scrollRestoration = 'manual';
+  history.replaceState({view:'catalog'},'');
+} catch { /* Local files may lack History API support. */ }
 const shiftText = v => v < 0 ? '−' + Math.abs(v) : v > 0 ? '+' + v : '0';
 const unit = v => v === 1 ? 'полутон' : v > 1 && v < 5 ? 'полутона' : 'полутонов';
 function fillKeys(select, key, onlyTarget = false, spell = 'auto') {
@@ -139,29 +141,31 @@ $('lower').onclick = () => setShift(song.shift - 1);
 $('higher').onclick = () => setShift(song.shift + 1);
 $('qdown').onclick = $('lower').onclick;
 $('qup').onclick = $('higher').onclick;
-$('qkey').onclick = () => $('tonic').click();
-const compact = matchMedia('(max-width:900px)');
-const widePhone = matchMedia('(min-width:701px) and (max-width:900px) and (max-height:520px)');
-const adjust = document.querySelector('.adjust');
+const compact = mobileLayout;
 const knobs = document.querySelector('.knobs');
-function syncFold() {
-  knobs.classList.toggle('folded',!!library.folded);
-  $('fold').setAttribute('aria-expanded',String(!library.folded));
-  $('foldKey').textContent=library.folded && trans ? trans.target : '';
+const sidebar = document.querySelector('.tools');
+const listen = document.querySelector('.listen');
+const songHeading = document.querySelector('.song-head');
+// Reuse one form in the desktop sidebar and the phone's key dialog.
+function placeControls() {
+  const popup = compact.matches || reading;
+  if (popup) $('keySettings').querySelector('.footer').before(knobs);
+  else {
+    if ($('keySettings').open) $('keySettings').close();
+    sidebar.prepend(knobs);
+  }
+  $('quick').hidden = !popup;
+  if(compact.matches) $('transport').before(songHeading);
+  else $('transport').prepend(songHeading);
+  (compact.matches ? workspace : sidebar).append(listen);
+  transport?.refresh();
 }
+placeControls();
+compact.addEventListener('change',placeControls);
 $('fold').onclick=()=>{
-  library.folded=!library.folded;
-  syncFold();
-  syncQuick();
-  storeSongs();
+  transport?.pause();
+  $('keySettings').showModal();
 };
-function syncQuick() {
-  const control=library.folded ? knobs : adjust;
-  const pinned = !workspace.hidden && compact.matches && (reading || (!widePhone.matches && control.getBoundingClientRect().bottom < 0));
-  $('quick').hidden = !pinned || !!transport?.running;
-}
-window.addEventListener('scroll',syncQuick,{passive:true});
-window.addEventListener('resize',syncQuick);
 $('source').onchange = e => { song.source = e.target.value; setShift(0); };
 $('target').onchange = e => {
   const offset = Music.mod(Music.pitch(e.target.value) - Music.pitch(song.source));
@@ -205,13 +209,14 @@ function makeNavigable(id) {
   };
 }
 function render(save = true) {
-  $('empty').hidden = library.songs.length !== 0;
-  workspace.hidden = !$('empty').hidden;
-  syncQuick();
-  if (workspace.hidden) {
+  workspace.hidden = atHome;
+  $('collection').hidden = !atHome;
+  document.body.classList.toggle('at-home',atHome);
+  if (atHome) {
     transport?.stop(false);
     silence();
-    document.title = 'Тональность';
+    document.title = 'Песенник · Тональность';
+    fillLibrary();
     if (save) storeSongs();
     return;
   }
@@ -219,8 +224,6 @@ function render(save = true) {
   const index = group ? [...group.querySelectorAll('button')].indexOf(document.activeElement) : -1;
   silence();
   trans = Guitar.plan(song,chart,song.capo||0,!!song.reduce);
-  syncFold();
-  syncQuick();
   const hints=[];
   if(song.capo) hints.push('Капо '+song.capo+' · играйте '+trans.playKey+' · звучит '+trans.target);
   if(song.reduce) hints.push('Простые аккорды');
@@ -243,8 +246,12 @@ function render(save = true) {
   $('higher').disabled = song.shift >= 11;
   $('qdown').disabled = $('lower').disabled;
   $('qup').disabled = $('higher').disabled;
-  $('qkey').querySelector('strong').textContent = trans.target;
-  $('qkey').querySelector('span').textContent = shiftText(song.shift) + ' ' + unit(Math.abs(song.shift));
+  $('foldKey').textContent = trans.target;
+  $('fold').setAttribute('aria-label','Тональность '+trans.target+' · настройки');
+  $('tonic').setAttribute('aria-label','Послушать '+trans.target);
+  const sourceUrl = metaFor(song)?.url;
+  $('sourceLink').hidden = !sourceUrl;
+  if (sourceUrl) $('sourceLink').href = sourceUrl;
   $('reset').disabled = !song.shift && song.spell === 'auto' && !hints.length;
   document.querySelectorAll('[data-spell]').forEach(b => b.setAttribute('aria-pressed', b.dataset.spell === song.spell));
   chords = new Map([...trans.items].map(([name,item])=>[name,item.sound]));
@@ -343,8 +350,8 @@ function toggleReading() {
   const scrolled = $('score').getBoundingClientRect().top < 0;
   reading = !reading;
   document.body.classList.toggle('reading',reading);
-  syncQuick();
-  $('stage').replaceChildren(icon(reading ? 'shrink':'expand'));
+  placeControls();
+  $('stage').replaceChildren(icon(reading ? 'shrink':'expand'),reading?'Выйти из режима чтения':'Режим чтения');
   $('stage').title = reading ? 'Выйти из режима чтения (Esc)' : 'Режим чтения';
   $('stage').setAttribute('aria-label',$('stage').title);
   renderScore();
@@ -589,7 +596,6 @@ function fitEditor() {
 }
 window.visualViewport?.addEventListener('resize',fitEditor);
 window.visualViewport?.addEventListener('scroll',fitEditor);
-$('new').onclick = () => editor(true);
 $('emptyNew').onclick = () => editor(true);
 $('example').onclick = () => { library.songs.push(demo()); openSong(library.songs[0]); };
 $('edit').onclick = () => editor(false);
@@ -639,14 +645,44 @@ $('file').onchange = async e => {
     if(creating && !bookEntry) { bookEntry=matchBook($('name').value); displayShifts(); }
   } catch { $('count').textContent = 'Не удалось прочитать файл'; }
 };
-function openSong(next) {
+function openSong(next, navigate=true) {
   transport?.stop(false);
+  if (atHome) catalogScroll=window.scrollY;
+  if (navigate) {
+    const state={view:'song',id:next.id};
+    try {
+      if(atHome) history.pushState(state,'');
+      else history.replaceState(state,'');
+    } catch { /* The in-app back button works without browser history. */ }
+  }
+  atHome=false;
   song = next;
   chart = Music.parse(song.raw);
   library.open = song.id;
   render();
   window.scrollTo(0,0);
+  $('title').focus({preventScroll:true});
 }
+function showCatalog() {
+  if (reading) toggleReading();
+  atHome=true;
+  $('libraryStatus').hidden=true;
+  render(false);
+  window.scrollTo(0,catalogScroll);
+  const current=[...$('readyEntries').children].find(row=>row.dataset.song===song.id);
+  (current || $('songsTitle')).focus({preventScroll:true});
+}
+function returnToCatalog() {
+  if (history.state?.view==='song') history.back();
+  else showCatalog();
+}
+window.addEventListener('popstate',e=>{
+  if(location.hash.startsWith('#song=')) return;
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const entry=e.state?.view==='song' && library.songs.find(s=>s.id===e.state.id);
+  if(entry) openSong(entry,false);
+  else showCatalog();
+});
 $('songform').onsubmit = e => {
   e.preventDefault();
   if (!draft.chords.length) return;
@@ -671,15 +707,15 @@ $('songform').onsubmit = e => {
   $('editor').close();
   openSong(entry);
 };
-$('library').onclick = () => { $('findSong').value=''; inCatalog=false; fillLibrary(); $('libraryStatus').hidden = true; $('collection').showModal(); };
-$('add').onclick = () => { $('collection').close(); editor(true); };
+$('library').onclick = returnToCatalog;
+$('add').onclick = () => editor(true);
 function libraryNotice(text) {
   $('libraryStatus').textContent = text;
   $('libraryStatus').hidden = false;
   $('libraryStatus').scrollIntoView({block:'nearest'});
 }
 $('backup').onclick = async () => {
-  const file = new File([JSON.stringify({format:'tonality-v1',songs:library.songs,open:song.id})],
+  const file = new File([JSON.stringify({format:'tonality-v1',songs:library.songs,open:library.open})],
     'Тональность — библиотека.json',{type:'application/json'});
   if (navigator.canShare?.({files:[file]}) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
     try { await navigator.share({files:[file]}); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -719,16 +755,15 @@ $('backupFile').onchange = async e => {
       player:Songs.options(entry),tempo:entry.tempo,link:typeof entry.link==='string'?entry.link:undefined});
   }
   if (!added.length) { libraryNotice('Все песни из копии уже в библиотеке.'); return; }
-  const next = {...library,songs:added.concat(library.songs),open:library.songs.length ? song.id : added[0].id};
+  const next = {...library,songs:added.concat(library.songs),open:library.open || added[0].id};
   try { localStorage.setItem(storage,JSON.stringify(next)); }
   catch { libraryNotice('Недостаточно места для копии. Текущие песни сохранены.'); return; }
   library = next;
-  if (workspace.hidden) openSong(added[0]);
   inCatalog=false; $('findSong').value=''; fillLibrary();
   libraryNotice('Добавлено песен — ' + added.length + '. Прежние записи сохранены.');
 };
 
-let inCatalog=false;
+let inCatalog=true;
 const normal=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/gi,'');
 const bookHint=item=>[item.shift?shiftText(item.shift):'',item.target||''].filter(Boolean).join(' · ');
 function matchBook(title) {
@@ -744,74 +779,65 @@ function matchBook(title) {
 }
 const metaFor=s=>catalog.find(e=>e.id===s.book);
 function fillLibrary() {
+  const savedIds = new Set(library.songs.map(s=>s.book));
+  const pending = catalog.filter(item=>!savedIds.has(item.id));
+  const songs = library.songs;
   $('backup').disabled = library.songs.length === 0;
   $('showReady').setAttribute('aria-pressed',String(!inCatalog));
   $('showBook').setAttribute('aria-pressed',String(inCatalog));
-  $('showReady').textContent='С аккордами · '+library.songs.length;
-  $('showBook').textContent='Из PDF · '+catalog.length;
-  $('bookDescription').textContent=inCatalog ?
-    'Выберите название, чтобы добавить аккорды. Стрелка ↗ открывает ссылку из PDF через интернет.' :
-    'Эти песни и ваши настройки доступны офлайн на этом устройстве.';
-  const entries = $('entries');
-  entries.replaceChildren();
+  $('showReady').textContent='С аккордами · '+songs.length;
+  $('showBook').textContent='Все песни · '+(library.songs.length+pending.length);
+  const ready=$('readyEntries'), drafts=$('pendingEntries');
+  ready.replaceChildren();
+  drafts.replaceChildren();
   const query=normal($('findSong').value);
-  for (const item of inCatalog?catalog:library.songs) {
-    const meta=inCatalog ? item : metaFor(item);
-    const saved=inCatalog ? library.songs.find(s=>s.book===item.id) : item;
-    if (query && !normal([item.name,meta?.artist||'',saved?.name||'',meta?.name||''].join(' ')).includes(query)) continue;
-    const row=make('div','entry');
-    const choose=make('button','choose'+(saved===song?' active':''));
+  const rows=inCatalog ? songs.concat(pending) : songs;
+  for (const [index,item] of rows.entries()) {
+    const saved=index<songs.length;
+    const meta=saved ? metaFor(item) : item;
+    if (query && !normal([item.name,meta?.artist||'',meta?.name||''].join(' ')).includes(query)) continue;
+    const choose=make('button','choose');
+    if(saved) choose.dataset.song=item.id;
     const title=make('span','',item.name);
-    const details=[meta?.artist,inCatalog?bookHint(meta):'',inCatalog && meta?.id===17?'v3':'',inCatalog && meta?.lyrics?'Есть слова':'',
-      !inCatalog && item.note?'По аудио':'',saved?.capo?'Капо '+saved.capo:''].filter(Boolean).join(' · ');
+    const details=[meta?.artist,!saved && bookHint(meta),!saved && meta?.lyrics && 'Есть слова',
+      item.capo && 'Капо '+item.capo].filter(Boolean).join(' · ');
     if (details) title.append(make('small','',details));
-    choose.append(title,make('strong','',saved ? Music.transpose(saved.source,saved.shift,saved.spell).target :
-      item.raw ? 'Вернуть' : '+ Аккорды'));
+    choose.append(title);
+    if(saved) {
+      choose.append(make('strong','',Music.transpose(item.source,item.shift,item.spell).target));
+    } else if(item.raw) {
+      choose.append(make('strong','','Вернуть'));
+    } else choose.title='Добавить аккорды';
+    choose.append(icon('forward'));
     choose.onclick=()=>{
-      $('collection').close();
-      if(saved) openSong(saved);
+      if(saved) openSong(item);
       else if(item.raw) { const add=toSong(item); library.songs.unshift(add); openSong(add); }
       else editor(true,item);
     };
-    row.append(choose);
-    if(inCatalog && item.url) {
-      const link=make('a','icon','↗');
-      link.title='Ссылка из PDF — '+item.name;
-      link.setAttribute('aria-label',link.title);
-      link.href=item.url;
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      row.append(link);
-    }
-    if(!inCatalog) {
-      const del=make('button','icon');
-      del.title='Удалить песню';
-      del.setAttribute('aria-label','Удалить «'+item.name+'»');
-      del.append(icon('trash'));
-      del.onclick=()=>{
-        $('removeText').textContent='«'+item.name+'» исчезнет из библиотеки этого устройства.';
-        $('remove').showModal();
-        $('confirmRemove').onclick=()=>{
-          library.songs=library.songs.filter(x=>x!==item);
-          if (!library.songs.length) { library.open=''; render(); }
-          else if(song===item) openSong(library.songs[0]);
-          else storeSongs();
-          fillLibrary();
-          $('remove').close();
-          if(!library.songs.length) $('collection').close();
-        };
-      };
-      row.append(del);
-    }
-    entries.append(row);
+    (saved ? ready : drafts).append(choose);
   }
-  if(!entries.children.length) {
-    const other=make('button','link accent',inCatalog?'Искать в сохранённых':'Искать в списке из PDF');
-    other.onclick=()=>{inCatalog=!inCatalog;fillLibrary();};
-    entries.append(make('p','','В этом разделе совпадений нет.'),other);
-  }
-  entries.scrollTop=0;
+  $('bookDescription').hidden=!drafts.childElementCount;
+  $('bookDescription').textContent=drafts.querySelector('strong')?'Из PDF':'Без аккордов';
+  $('empty').hidden=!!(ready.childElementCount || drafts.childElementCount);
+  $('emptyHeading').textContent=query?'Ничего не найдено':'Здесь пока нет песен';
+  $('example').hidden=!!library.songs.length;
 }
+$('emptyLibrary').onclick=()=>{
+  $('findSong').value='';
+  inCatalog=true;
+  fillLibrary();
+};
+$('removeSong').onclick=()=>{
+  $('removeText').textContent='«'+song.name+'» исчезнет из библиотеки этого устройства.';
+  $('remove').showModal();
+};
+$('confirmRemove').onclick=()=>{
+  library.songs=library.songs.filter(x=>x!==song);
+  library.open='';
+  storeSongs();
+  $('remove').close();
+  returnToCatalog();
+};
 $('showReady').onclick=()=>{inCatalog=false;fillLibrary();};
 $('showBook').onclick=()=>{inCatalog=true;fillLibrary();};
 $('findSong').oninput=fillLibrary;
@@ -861,11 +887,10 @@ $('bulkFile').onchange=async e=>{
   }
   $('bulk').disabled=false;
   if(!added.length) {libraryNotice('Новых аккордов нет. Проверьте формат файлов и повторы. Подходят MP3, TXT и ChordPro.'); return;}
-  const next={...library,songs:added.concat(library.songs)};
+  const next={...library,songs:added.concat(library.songs),open:library.open||added[0].id};
   try {localStorage.setItem(storage,JSON.stringify(next));}
   catch { libraryNotice('Не хватило места для песен. Прежняя библиотека сохранена.'); return; }
   library=next;
-  if(workspace.hidden) openSong(added[0]);
   $('findSong').value='';
   inCatalog=false;
   fillLibrary();

@@ -26,12 +26,8 @@
     $('openSite').hidden = onSite && iOS;
     if (iOS && !onSite) $('desktopIntro').textContent = 'Откройте страницу установки в Safari при включённом интернете.';
     launch.dataset.state = installed ? next : 'install';
-    launch.textContent = installed ? labels[next] : 'Установить на iPhone';
+    launch.querySelector('span').textContent = installed ? labels[next] : 'Установить на iPhone';
     hint.textContent = descriptions[next];
-    if(installed && next==='ok' && !launch.dataset.notified) {
-      toast('Доступно офлайн');
-      launch.dataset.notified='yes';
-    }
     $('retry').hidden = next !== 'error';
   }
   launch.onclick = () => {
