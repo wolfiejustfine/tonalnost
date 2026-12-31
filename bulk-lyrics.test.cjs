@@ -90,6 +90,45 @@ test('a named loop repeats without creating new chords and keeps all words',()=>
   assert.deepEqual(M.parse(result.raw).chords.map(c=>c.raw),['Am','Dm','Am','Dm']);
   assert.equal(result.aligned,4);
 });
+test('single and bulk paste share repeated sections, including an unlabelled refrain',()=>{
+  const text=clean+'\n\n[Куплет 2]\nВторая строка\nИ ещё одна\n\n'+chorus.split('\n').slice(1).join('\n');
+  const result=B.align(chart,text);
+  assert.equal(S.withLyrics(chart,text),result.raw);
+  const sections=result.raw.split('\n\n');
+  assert.equal(sections.length,4);
+  assert.equal(sections[1],sections[3]);
+  assert.deepEqual(M.parse(sections[0]).chords,M.parse(sections[2]).chords);
+  const unlabeled=text.replace(/^\[.*\]\n/gm,'');
+  assert.deepEqual(M.parse(B.align(chart,unlabeled).raw).chords,M.parse(result.raw).chords);
+});
+test('a short loop restarts on a long stanza, and a bare intro stays separate',()=>{
+  const words='Строка первая\nСтрока вторая\nСтрока третья\nСтрока четвёртая\nСтрока пятая';
+  const song=M.parse(S.withLyrics('[Основной ход]\nAm Dm',words));
+  assert.equal(S.text(song),words);
+  assert.deepEqual(song.chords.map(c=>c.raw),['Am','Dm','Am','Dm','Am']);
+  const intro=M.parse(S.withLyrics('[Вступление]\nAm Dm',words));
+  assert.equal(S.text(intro),words);
+  assert.equal(intro.chords.length,2);
+  assert.ok(intro.lines.every(l=>l.kind!=='lyrics'||!l.text||!l.cells.length));
+});
+test('mixed paste keeps supplied columns, inline chords, interludes and marked repetitions',()=>{
+  const blocks=read('Первая проба\n**Am     Dm**\\\nПробная строка\nПроигрыш: C G\nПрипев:\n&#x20;Em    A\nЕщё одна строка }x2\n\n---\n\nПроба два\n[C]Строчка [Dm]из примера\n---\nFog in May\nOnly some words');
+  assert.equal(blocks.length,3);
+  assert.deepEqual(blocks.map(p=>!!p.chart),[true,true,false]);
+  assert.equal(blocks[0].title,'Первая проба');
+  const chart=M.parse(blocks[0].text);
+  assert.deepEqual(chart.chords.map(c=>c.raw),['Am','Dm','C','G','Em','A','Em','A']);
+  assert.equal(chart.lines[0].cells[1].pos,7);
+  assert.equal(S.text(chart).split('\n').length,3);
+  assert.equal(M.parse(blocks[1].text).chords.length,2);
+  assert.equal(blocks[2].item.name,'Fog in May');
+});
+test('artist and year after a linked song start a fresh song without album or font controls',()=>{
+  const input='[Verse 1](https://genius.com/111/Lynn-fog-in-may/Verse-1)\nOut by the bridge\n\nБумажный город\nТихий двор\n2000\nНазвание альбома\n\nA−\nA+\nАвто 3\nВечер за окном\nПриспiв:\nТихая река';
+  const blocks=read(input);
+  assert.deepEqual(blocks.map(p=>p.item?.name),['Fog in May','Бумажный город']);
+  assert.equal(blocks[1].text,'Вечер за окном\n\n[Приспiв]\nТихая река');
+});
 test('no music, existing words, accidental chord rows or empty sections cannot be silently saved',()=>{
   assert.equal(B.align('','Одна строка'),null);
   assert.equal(B.align('Am\nСтарый текст','Новый текст'),null);

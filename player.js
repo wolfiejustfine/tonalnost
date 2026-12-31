@@ -1,13 +1,14 @@
 // Player timing in beats. Use an absolute clock, not a series of relative timers.
 transport=(()=>{
-  let running=false, currentSong=null, prefs, buttons=[], wordRows=[], lines=[], active=-1;
+  let running=false, currentSong=null, prefs, steps=[], chordSteps=[], lines=[], active=-1;
   let startTime=0, startBeat=0, frame=0, nextBeat=0, timer=0, master, noise;
-  let focusY=0, lastWritten=-1, layoutDirty=true, wake, moving=false, resumeAfterDrag=false;
+  let lastWritten=-1, layoutDirty=true, wake, moving=false, touching=false;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const now=()=>performance.now()/1000;
   const position=()=>startBeat+(running?(now()-startTime)*prefs.tempo/60:0);
-  const steps=()=>buttons.length+wordRows.length;
-  const duration=()=>steps()*prefs.beats;
+  // Every chord or unmarked *source* line gets one interval. A visual wrap
+  // never adds beats. Audio, seeking, progress and scrolling use this same list.
+  const duration=()=>steps.length*prefs.beats;
   function showState() {
     const button=$('play');
     const label=running?'Приостановить прокрутку':startBeat?'Продолжить прокрутку':'Начать прокрутку';
@@ -15,7 +16,7 @@ transport=(()=>{
     button.title=label+' · Пробел';
     button.setAttribute('aria-label',label);
     button.setAttribute('aria-pressed',String(running));
-    button.disabled=!buttons.length;
+    button.disabled=!steps.length;
     $('rewind').disabled=!running && !startBeat && active<0;
     document.body.classList.toggle('performing',running);
   }
@@ -33,18 +34,19 @@ transport=(()=>{
     $('slower').disabled=prefs.tempo<=35;
     $('faster').disabled=prefs.tempo>=200;
     const seconds=prefs.beats*60/prefs.tempo;
-    const total=Math.round(steps()*seconds);
-    $('pace').textContent='Один аккорд ≈ '+seconds.toFixed(1).replace('.',',')+' с. Прокрутка ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')+'.'+
-      (wordRows.length?' После аккордов слова листаются в том же темпе без сопровождения.':'');
+    const total=Math.round(steps.length*seconds);
+    const time=Math.floor(total/60)+':'+String(total%60).padStart(2,'0');
+    $('pace').textContent='Прокрутка ≈ '+time+' · '+seconds.toFixed(1).replace('.',',')+' с на аккорд.'+
+      (steps.length>chordSteps.length?' Строки без аккордов идут в том же темпе без звука.':'');
   }
   function highlight(i) {
     if(active===i) return;
-    if(buttons[active]) {
-      buttons[active].classList.remove('current');
-      buttons[active].removeAttribute('aria-current');
+    if(steps[active]) {
+      steps[active].classList.remove('current');
+      steps[active].removeAttribute('aria-current');
     }
     active=i;
-    const current=buttons[active];
+    const current=steps[active];
     if(current) {
       current.classList.add('current');
       current.setAttribute('aria-current','true');
@@ -60,13 +62,12 @@ transport=(()=>{
       $('progress').style.transform='scaleX(0)';
     }
     const selected=active>=0;
-    active=-1;
-    buttons=Array.from($('score').querySelectorAll('[data-position]'));
-    // A separate [Слова] block has no chord timing. Scroll its lines without
-    // stretching the last bass note or guessing the missing arrangement.
-    const last=buttons.at(-1);
-    wordRows=Array.from($('score').querySelectorAll('.words.unaligned'))
-      .filter(el=>last && (last.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING));
+    highlight(-1);
+    steps=Array.from($('score').querySelectorAll('[data-position],.words'));
+    chordSteps=[];
+    steps.forEach((el,i)=>{
+      if(el.hasAttribute('data-position')) chordSteps[Number(el.dataset.position)]=i;
+    });
     layoutDirty=true;
     if(running || (!change && selected)) highlight(Math.floor(position()/prefs.beats));
     showPreferences();
@@ -76,17 +77,26 @@ transport=(()=>{
   function geometry() {
     lines=[];
     const scroll=window.scrollY;
-    for(const [index,b] of buttons.entries()) {
-      const row=b.parentElement;
-      const last=lines.at(-1);
-      if(last && last.row===row) continue;
-      lines.push({row,beat:index*prefs.beats,top:row.getBoundingClientRect().top+scroll});
-    }
-    for(const [index,row] of wordRows.entries()) {
-      lines.push({row,beat:(buttons.length+index)*prefs.beats,top:row.getBoundingClientRect().top+scroll});
+    for(const [index,el] of steps.entries()) {
+      // Flex rows of standalone chords can wrap. The element's own top
+      // distinguishes their rows even when the parent is the same.
+      const top=el.getBoundingClientRect().top+scroll;
+      if(lines.length && top<=lines.at(-1).top+2) continue;
+      lines.push({index,beat:index*prefs.beats,top});
     }
     const bottom=$('score').getBoundingClientRect().bottom+scroll;
-    lines.push({beat:duration(),top:Math.max(lines.at(-1)?.top||0,bottom-12)});
+    lines.push({index:steps.length,beat:duration(),top:Math.max(lines.at(-1)?.top||0,bottom-12)});
+    const bar=$('transport');
+    const inset=bar.offsetHeight+(parseFloat(getComputedStyle(bar).top)||0);
+    const focusY=Math.max(inset+36,Math.min(innerHeight*.36,330));
+    const maxY=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,bottom-innerHeight+22));
+    // Ease into the reading position. At the top, move only half a row
+    // per row until there is room above the current chord for context.
+    const first=Math.max(inset+12,lines[0].top);
+    for(const line of lines) {
+      const focus=Math.min(focusY,first+Math.max(0,line.top-first)*.5);
+      line.y=clamp(line.top-focus,0,maxY);
+    }
     layoutDirty=false;
   }
   function scrollTarget(beat) {
@@ -97,9 +107,7 @@ transport=(()=>{
       if(lines[mid].beat<=beat) a=mid; else b=mid;
     }
     const line=lines[a],next=lines[b];
-    const y=line.top+(next.top-line.top)*clamp((beat-line.beat)/Math.max(1,next.beat-line.beat),0,1);
-    const maxY=Math.max(0,lines.at(-1).top-innerHeight+(compact.matches?96:44));
-    return clamp(y-focusY,0,maxY);
+    return line.y+(next.y-line.y)*clamp((beat-line.beat)/Math.max(1,next.beat-line.beat),0,1);
   }
   function tick() {
     if(!running) return;
@@ -190,8 +198,8 @@ transport=(()=>{
     source.start(time);source.stop(time+length);
   }
   function pulse(i,t) {
-    const b=buttons[Math.floor(i/prefs.beats)];
-    if(!b) return;
+    const b=steps[Math.floor(i/prefs.beats)];
+    if(!b?.dataset.chord) return;
     const item=trans.items.get(b.dataset.chord);
     const local=i%prefs.beats, sec=60/prefs.tempo;
     if(item && prefs.mode!=='drums' && (local===0 || (prefs.beats!==3 && local%2===0))) {
@@ -208,7 +216,7 @@ transport=(()=>{
     if(!running || !master || audio.state!=='running') return;
     const beat=position(),sec=60/prefs.tempo;
     if(nextBeat<beat-.15) nextBeat=Math.ceil(beat);
-    while(nextBeat<buttons.length*prefs.beats && (nextBeat-beat)*sec<.11) {
+    while(nextBeat<duration() && (nextBeat-beat)*sec<.11) {
       pulse(nextBeat,audio.currentTime+.018+Math.max(0,(nextBeat-beat)*sec));
       nextBeat++;
     }
@@ -239,24 +247,20 @@ transport=(()=>{
     } catch { /* Optional, playback works even without a wake lock. */ }
   }
   function start(index) {
-    if(!buttons.length || workspace.hidden) return;
-    clearTimeout(dragTimer);
-    moving=resumeAfterDrag=false;
+    // "Play from here" receives a chord number, not a timeline index.
+    startStep(Number.isInteger(index)?chordSteps[index]:undefined);
+  }
+  function startStep(index) {
+    if(!steps.length || workspace.hidden) return;
+    cancelDrag();
     silence();
     if(Number.isInteger(index)) {
       if(running) pause();
-      startBeat=clamp(index,0,steps()-1)*prefs.beats;
+      startBeat=clamp(index,0,steps.length-1)*prefs.beats;
     } else if(running) return;
     if(startBeat>=duration()) startBeat=0;
     running=true;
     startTime=now();
-    const first=buttons[0].getBoundingClientRect().top+scrollY;
-    const sheetTop=document.querySelector('.sheet').getBoundingClientRect().top+scrollY;
-    // At the start lift only the settings out of view, then glide from the
-    // first beat. Resuming must keep the line where it was paused.
-    if(!startBeat || Number.isInteger(index) || !focusY) {
-      focusY=Math.max(94,Math.min(innerHeight*.40,first-(compact.matches?sheetTop:0)));
-    }
     lastWritten=-1;
     layoutDirty=true;
     showState();
@@ -265,6 +269,7 @@ transport=(()=>{
     tick();
   }
   function pause() {
+    cancelDrag();
     if(!running) return;
     startBeat=position();
     running=false;
@@ -274,8 +279,6 @@ transport=(()=>{
     showState();
   }
   function stop(scroll=true) {
-    clearTimeout(dragTimer);
-    moving=resumeAfterDrag=false;
     pause();
     startBeat=0;
     highlight(-1);
@@ -307,24 +310,36 @@ transport=(()=>{
   $('defaultTempo').onclick=()=>{const {tempo,beats}=Songs.options({tempo:song.tempo});preferences({tempo,beats});};
   // Resynchronise to the line under the reader's eye after a manual drag.
   let dragTimer;
-  function dragging() {
-    if(!running && !moving) return;
-    if(!moving) {
-      moving=true;
-      resumeAfterDrag=running;
-      pause();
-    }
+  function cancelDrag() {
     clearTimeout(dragTimer);
+    touching=moving=false;
+  }
+  function settle() {
+    if(!moving) return;
+    clearTimeout(dragTimer);
+    if(touching) return;
     dragTimer=setTimeout(()=>{
       moving=false;
-      if(!resumeAfterDrag || document.hidden || document.querySelector('dialog[open]')) return;
+      if(document.hidden || workspace.hidden || !steps.length || document.querySelector('dialog[open]')) return;
       geometry();
-      const line=lines.slice(0,-1).reduce((a,b)=>Math.abs(a.top-scrollY-focusY)<Math.abs(b.top-scrollY-focusY)?a:b);
-      start(line.beat/prefs.beats);
-    },430);
+      const distance=l=>Math.abs(l.y-scrollY);
+      const line=lines.slice(0,-1).reduce((a,b)=>distance(a)<=distance(b)?a:b);
+      startStep(line.index);
+    },350);
   }
-  addEventListener('touchmove',e=>{if(!e.target.closest('dialog,input,select')) dragging();},{passive:true});
-  addEventListener('wheel',e=>{if(!e.target.closest('dialog,input,select') && !e.ctrlKey) dragging();},{passive:true});
+  function dragging(e) {
+    if((!running && !moving) || e.ctrlKey || e.touches?.length>1 || e.target.closest?.('dialog,input,select')) return;
+    if(!moving) {pause();moving=true;}
+    touching=e.type==='touchmove';
+    settle();
+  }
+  addEventListener('touchmove',dragging,{passive:true});
+  for(const event of ['touchend','touchcancel']) {
+    addEventListener(event,()=>{touching=false;settle();},{passive:true});
+  }
+  // Safari scrolls by inertia after touchend. Wait for the last scroll.
+  addEventListener('scroll',settle,{passive:true});
+  addEventListener('wheel',dragging,{passive:true});
   addEventListener('resize',()=>{layoutDirty=true;});
   addEventListener('pagehide',pause);
   document.addEventListener('visibilitychange',()=>{if(document.hidden) pause();});

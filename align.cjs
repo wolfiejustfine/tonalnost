@@ -3,6 +3,9 @@
 // Keep the words and symbols in their original files so they can be checked separately.
 function placements(id, rows, shortText) {
   const starts = n => Array.from({length:n}, () => [1]);
+  // Timed lyrics without a supplied part. Do not assign the preceding
+  // section's last chord to a whole verse or instrumental break.
+  const wordsOnly = (label,n) => [label,[],...Array.from({length:n},()=>[])];
   switch(id) {
     case 1: { // Лететь
       const [verse, chorus] = rows;
@@ -99,6 +102,18 @@ function placements(id, rows, shortText) {
         ['Финал · По схеме куплета', [a], [1,5],[1,4]]
       ];
     }
+    case 8: { // House of the Rising Sun
+      const verse = (n,...at) => ['Куплет '+n,rows,...at];
+      const first=[[1,3,5,7],[1,3,4],[1,4,6,9],[1,3,5]];
+      return [
+        verse(1,...first),
+        verse(2,[1,2,3,5],[1,3,5],[1,2,3,5],[1,3,4]),
+        verse(3,[1,3,5,7],[1,3,5],[1,3,5,7],[1,3,5]),
+        verse(4,[1,2,3,5],[1,4,6],[1,3,5,7],[1,4,6]),
+        verse(5,[1,2,4,6],[1,3,6],[1,2,4,6],[1,3,5]),
+        verse(6,...first)
+      ];
+    }
     case 9: { // Песня друзей
       const [a,b,c,breakRow]=rows;
       const verse=[a,b,c,breakRow];
@@ -121,6 +136,32 @@ function placements(id, rows, shortText) {
         part('Куплет 2'), part('Продолжение'), refrain,
         ['Припев', [loop,loop], [1,5],[1,5],[1,2,5],[1]],
         ['Финал', [loop.slice(0,1)], [1]]
+      ];
+    }
+    case 11: { // Утекай
+      const [a,b,c,chorus]=rows;
+      const verse=n=>['Куплет '+n,[a,b,c],[1],[1],[1],[1],[1,4],[1,4],[1]];
+      const refrain=['Припев',[chorus],[1,2],[1,2],[1]];
+      return [verse(1),refrain,verse(2),refrain,wordsOnly('Финал',1)];
+    }
+    case 12: { // Rape Me
+      const [loop]=rows;
+      const part=label=>[label,[loop],...starts(4)];
+      const refrain=part('Припев');
+      return [
+        part('Куплет 1'),refrain,part('Куплет 2'),refrain,
+        part('Бридж'),part('Куплет 1 · Повтор'),refrain,
+        ['Финал',[loop,loop,loop.slice(0,1)],...starts(9)]
+      ];
+    }
+    case 13: { // Heart Shaped Box
+      const [loop]=rows;
+      const verse=label=>[label,Array(4).fill(loop),[1,4,7],[1,4,7],[1,4,7],[1,5,9]];
+      const refrain=['Припев',[loop,loop,loop],[1,3],[1],[1,3],[1],[1,3],[1],[]];
+      return [
+        verse('Куплет 1'),refrain,
+        ['Куплет 2',Array(4).fill(loop),[1,3,6],[1,4,7],[1,4,7],[1,4,8]],
+        refrain,verse('Куплет 1 · Повтор'),[...refrain,[],[]]
       ];
     }
     case 15: { // Прекрасное далёко
@@ -146,6 +187,14 @@ function placements(id, rows, shortText) {
         response, response
       ];
     }
+    case 19: { // Сид и Нэнси
+      const refrain=['Припев',rows,[1,4],[1],[1,5],[1]];
+      return [
+        ['Куплет 1',rows,[1,4],[1],[1,3],[1]],refrain,
+        ['Куплет 2',rows,[1,4],[1],[1,4],[1]],refrain,
+        ['Куплет 3',rows,[1,4],[1],[1,4],[1]],refrain
+      ];
+    }
     case 21: { // Smells Like Teen Spirit
       const [loop] = rows;
       const pre = ['Переход', [loop,loop], [1,3],[1,3],[1,3],[1,3]];
@@ -161,6 +210,52 @@ function placements(id, rows, shortText) {
         ['Финал', [loop,loop], [1,3],[1,3],[1,3],[1],[1]]
       ];
     }
+    case 22: { // I Hate Everything About You
+      const [v,pre,a,b,bridge]=rows;
+      const verse=label=>[label,[v,v],...starts(4)];
+      const lead=['Предприпев',[pre],[1,5]];
+      const at=[[1,3],[1,4],[1,3],[1,3,5]];
+      const refrain=['Припев',[a,b],...at];
+      return [
+        verse('Куплет 1'),verse('Куплет 2'),lead,refrain,
+        verse('Куплет 1 · Повтор'),lead,refrain,
+        ['Бридж',[bridge],[1,6],[1,6]],
+        ['Припев',[a,b,a,b],...at,...at]
+      ];
+    }
+    case 23: { // Чёрная луна
+      const [v,h]=rows;
+      const verse=n=>['Куплет '+n,[v,v],[1],[1],[1,4],[1],[1],[1,4]];
+      const part=[[1,3],[1],[1],[1,4]];
+      const refrain=['Припев',[h,h],...part,...part];
+      return [
+        verse(1),refrain,verse(2),
+        ['Припев',[h,h,h],...part,...part,...part],
+        refrain,refrain,wordsOnly('Финал',2)
+      ];
+    }
+    case 24: { // What I’ve Done — only the chorus is in the supplied table.
+      const refrain=['Припев',rows,[1,3,5],[1,4],[1],[1,4,7]];
+      const lead=wordsOnly('Предприпев',1);
+      return [
+        wordsOnly('Куплет 1',4),lead,refrain,
+        wordsOnly('Куплет 2',4),lead,refrain,
+        wordsOnly('Бридж',4),['Припев',rows,[1,2,4],...refrain.slice(3)],
+        wordsOnly('Финал',8)
+      ];
+    }
+    case 25: { // Frozen — Let It Go
+      const [v,h]=rows;
+      const pre=wordsOnly('Предприпев',4);
+      const refrain=['Припев',[h,h],...starts(8)];
+      return [
+        ['Куплет 1',[v,v],[1,6],[1],[1],[1],[1,6],[1]],
+        pre,refrain,
+        ['Куплет 2',[v],...starts(4)],pre,
+        ['Припев',[h,h],[1,4],...starts(6)],
+        wordsOnly('Бридж',4),refrain
+      ];
+    }
     case 28: { // Северный ветер
       const [verse,chorus]=rows;
       const ref=[[1],[1],[1,6],[1,3]];
@@ -171,6 +266,19 @@ function placements(id, rows, shortText) {
         ['Припев',[chorus,chorus],...ref],
         ['Куплет 1 · Повтор',[verse],...starts(4)],pre,
         ['Припев',[chorus,chorus,chorus,chorus],...ref,...ref]
+      ];
+    }
+    case 29: { // The Diary of Jane — retain every bar of the saved cover.
+      const [intro,first,a,second,b,end]=rows;
+      const timed=(part,...positions)=>[part.label.replace('Первая часть','Куплет 1').replace('Вторая часть','Куплет 2'),[part.symbols],...positions];
+      return [
+        timed(intro),
+        timed(first,[1,4,7,9],[1,4,6,8,10],[1,4,7,10],[1,4,6,8,11]),
+        timed(a,[1,4],[1,4],[1,5],[1,4],[1,5]),
+        timed(second,[1,5],[1,5],[1],[1,4],[1,5],[1]),
+        timed(b,[1,4],...starts(8)),
+        [end.label.replace('Финал','Бридж'),[end.symbols.slice(0,4)],...starts(4),[]],
+        ['Припев',[end.symbols.slice(4)],...starts(8)]
       ];
     }
     case 30: { // Королевна
@@ -210,6 +318,37 @@ function placements(id, rows, shortText) {
         ['Повтор', [...refrain,...refrain], pair,[1,3],pair,pair,pair,[1,3],[1,3],pair],
         ['Переход', refrain, [1,4],[1,3],[1,5],[1,3]],
         ['Финал', [...refrain,...refrain], [1,4],pair,pair,pair,pair,[1,2],[1,3],[1,3]]
+      ];
+    }
+    case 37: { // Russians
+      const [intro,v,a,b,c]=rows;
+      const refrain=['Припев',[a,b,c],[1,3,5],[1,2,3],[1,3,6],[1,4,7]];
+      return [
+        ['Вступление',[intro]],
+        ['Куплет 1',[v,v],...starts(8)],
+        ['Куплет 2',[v],...starts(4)],refrain,
+        ['Куплет 3',[v,v],...starts(8)],refrain
+      ];
+    }
+    case 39: { // I Want to Break Free
+      return [
+        ['Куплет 1',rows,...starts(6)],
+        ['Куплет 2',rows,[1],[1],[1],[1],[1,5]],
+        ['Бридж',rows,[1],[1],[],[1],[1],[1],[1]],
+        ['Куплет 3',rows,[1],[1],[],[1],[1],[1],[1]],
+        ['Финал',rows,[1,4],[1,4],[1,8]]
+      ];
+    }
+    case 41: { // Той день
+      const [v,a,b,h]=rows;
+      const pair=[[1,3],[1]];
+      const pre=['Переход',[a,b],[1,3],[1],[1,3],[1]];
+      const refrain=['Припев',[h,h],[1,4],[1],[1],[1,4],[1],[1]];
+      return [
+        ['Куплет 1',[v,v,v,v],...pair,...pair,[1,2],[1],[1],[1,4]],
+        pre,[...refrain,[]],
+        ['Куплет 2',[v,v],...pair,...pair],
+        pre,refrain,[...refrain,[]]
       ];
     }
     case 43: { // Искала
@@ -282,7 +421,7 @@ module.exports=function align(entry, rows) {
   const output=blocks.map(([label,parts,...anchors])=>{
     const symbols=parts.flat();
     const lines=['['+label+']'];
-    if(!parts.length) return lines[0];
+    if(!parts.length && !anchors.length) return lines[0];
     if(!anchors.length) return [...lines,symbols.join('    ')].join('\n');
     const words=stanzas.shift()?.split('\n');
     if(words?.length!==anchors.length) fail(label);
@@ -294,7 +433,8 @@ module.exports=function align(entry, rows) {
         if(pos===undefined || (row && pos<=row.length) || !symbols.length) fail(label+' / '+(i+1));
         row=row.padEnd(pos)+symbols.shift();
       }
-      lines.push(row,text);
+      if(row) lines.push(row);
+      lines.push(text);
     });
     if(symbols.length) fail(label);
     return lines.join('\n');

@@ -180,6 +180,9 @@ const Music = (() => {
     const useH = chords.some(c => c.root === 'H' || c.bass === 'H');
     return { lines, chords, useH, title, key: key || (chords.length ? keyOf(chords[0]) : 'Am') };
   }
+  function lyricText(chart) {
+    return chart.lines.filter(l=>l.kind==='lyrics' && l.text.trim()).map(l=>l.text.trim()).join('\n');
+  }
   function mapCells(cells, format) {
     return cells.map(c => {
       const name = c.chord && format(c.chord);
@@ -216,6 +219,6 @@ const Music = (() => {
     const bass = c.bass ? root - (mod(pitch(c.root) - pitch(c.bass)) || 12) : root - 12;
     return [...new Set([bass, ...intervals.map(i => root + i)])];
   }
-  return { parseChord, parse, mod, pitch, nameOf, ru, transpose, mapCells, plain, voicing };
+  return { parseChord, parse, lyricText, isChordRow:s=>!!readRow(s), mod, pitch, nameOf, ru, transpose, mapCells, plain, voicing };
 })();
 if (typeof module !== 'undefined') module.exports = Music;

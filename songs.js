@@ -1,11 +1,16 @@
 // File and link helpers. A shared chart lives in a URL fragment, not a server database.
-const Songs=((M)=>{
-  function text(chart) {
-    return chart.lines.filter(l=>l.kind==='lyrics' && l.text.trim()).map(l=>l.text.trim()).join('\n');
-  }
-  // Existing lyrics are never overwritten by automatic alignment. Spread words
-  // across the chord groups in order and retain section/time marks.
+const Songs=((M,B)=>{
+  const text=M.lyricText;
   function withLyrics(raw,lyrics) {
+    if(!lyrics?.trim()) return raw;
+    // Keep timing marks on full, time-coded charts without section cues in
+    // the pasted text. Short charts and both paste dialogs share alignment.
+    if(/^\[\d+:\d+\s*·/m.test(raw) && !lyrics.split(/\r?\n/).some(s=>B.heading(s.trim())))
+      return linearLayout(raw,lyrics);
+    return B.align(raw,lyrics)?.raw ?? raw;
+  }
+  // v6's exact layout also identifies untouched single-paste charts on upgrade.
+  function linearLayout(raw,lyrics) {
     if(!lyrics?.trim()) return raw;
     const chart=M.parse(raw);
     if(!chart.chords.length || text(chart)) return raw;
@@ -107,7 +112,7 @@ const Songs=((M)=>{
     return {id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
       shift:entry.defaultShift??entry.shift??entry.trial??0,raw:entry.raw,note:entry.note,tempo:entry.tempo};
   }
-  const bookVersion=6;
+  const bookVersion=7;
   // Used both on device upgrades and when importing a backup without a version.
   // Match the old chart byte for byte. Keep all personal settings and edits.
   function updateBuiltin(song,builtins,from=0) {
@@ -115,7 +120,8 @@ const Songs=((M)=>{
     if(!entry || from>=(entry.lyricsVersion || (entry.lyrics ? 4 : 2))) return;
     for(const settings of [song,song.otherSettings]) {
       if(typeof settings?.raw!=='string') continue;
-      const version=[entry,entry.alternate].find(v=>v && settings.raw===v.previous);
+      const version=[entry,entry.alternate].find(v=>v && (settings.raw===v.previous ||
+        (v.lyricsVersion===7 && settings.raw===linearLayout(v.previous,v.lyrics))));
       if(version) {
         settings.raw=version.raw;
         settings.note=version.note;
@@ -147,5 +153,5 @@ const Songs=((M)=>{
     return null;
   }
   return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup,fromBook,bookVersion,updateBuiltin,upgradeBook,arrangement};
-})(typeof module!=='undefined'?require('./music.js'):Music);
+})(typeof module!=='undefined'?require('./music.js'):Music,typeof module!=='undefined'?require('./bulk-lyrics.js'):BulkLyrics);
 if(typeof module!=='undefined') module.exports=Songs;

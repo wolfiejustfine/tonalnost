@@ -1,5 +1,5 @@
 // Bulk paste is deliberately local. Links are hints about a title, never requests.
-const BulkLyrics = ((M,S)=>{
+const BulkLyrics = ((M)=>{
   const norm=s=>s.toLowerCase().normalize('NFKC').replace(/ё/g,'е')
     .replace(/[’'ʼ\`]/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
     .replace(/[а-яіїєґ]+[iа-яіїєґ]*|i[а-яіїєґ]+/gu,w=>w.replace(/i/g,'і'));
@@ -9,10 +9,10 @@ const BulkLyrics = ((M,S)=>{
   const recommendation=/^(?:you might also like|вам также (?:может понравиться|могут понравиться)|смотрите также|рекомендуем также|похожие песни)\s*:?$/i;
   const labels=[
     ['pre','предприпев|передприспів|pre[ -]?chorus'],
-    ['chorus','припев|приспів|chorus|refrain|рефрен'],
+    ['chorus','припев|присп[іi]в|chorus|refrain|рефрен'],
     ['verse','куплет|verse|строфа'],
     ['bridge','бридж|мост|bridge|переход'],
-    ['intro','интро|вступление|вступ|intro'],
+    ['intro','интро|вступление|вступ|intro|начало'],
     ['outro','аутро|финал|концовка|кода|outro|ending'],
     ['solo','проигрыш|програш|соло|(?:guitar )?solo|instrumental(?: break| outro)?|interlude'],
     ['loop','основной ход|вся песня|аккорды|основная часть|loop']
@@ -92,7 +92,7 @@ const BulkLyrics = ((M,S)=>{
     return {exact,fromLink,fromWords,artists};
   }
 
-  function read(input,items) {
+  function readWords(input,items) {
     const {exact,fromLink,fromWords,artists}=indexOf(items);
     const rows=input.replace(/\r\n?|\u2028|\u2029|<br\s*\/?>|<\/p>/ig,'\n').split('\n').map(raw=>
       divide.test(raw.trim().replaceAll('\\',''))?{end:true,text:'',links:[]}:unpack(raw));
@@ -148,6 +148,9 @@ const BulkLyrics = ((M,S)=>{
         }
         continue;
       }
+      // Some song sheets put an album line between the year and font controls.
+      if(!lyrics && target && /^[12]\d{3}$/.test(s) && rows[i+1]?.text &&
+        rows.slice(i+2,i+5).find(r=>r.text)?.text.match(/^[AА][−-]$/i)) {i++;continue}
       if(/^(?:\d+\s+(?:contributors?|translations?)|contributors?|translations?|embed|\d*embed|advertisement|реклама|скачать (?:ноты|песню|текст)|аккорды|авто\s*\d*|[AА][+−-]|[+−-]|→)$/i.test(s)
         || (!lyrics && /^[12]\d{3}$/.test(s)) || /^[-—#]?\s*(?:музыка|слова|lyrics by|исполнитель|альбом)\s*:/i.test(s)) continue;
       const name=trimTitle(explicit?.[1]||explicit?.[2]||plain);
@@ -160,7 +163,8 @@ const BulkLyrics = ((M,S)=>{
       const after=next || (!rows[i+1]?.end && rows[i+2]?.text) || '';
       const nextHeading=heading(after);
       const isTitle=!h && (explicit || /^#{1,6}\s/.test(s) ||
-        (match && (!body.length || (gap && after && (nextHeading || target)) ||
+        (match && (!body.length || (gap && after && (nextHeading || target ||
+          (match.artist && compact(after)===compact(match.artist)))) ||
           (target && lyrics && match!==target && nextHeading) || (compact(name)!==compact(match.name) && name.length>match.name.length+2))));
       if(isTitle && !(!explicit && !/^#/.test(s) && match && (target===match || links.has(match)) && body.length)) {
         if(lyrics) finish();
@@ -187,11 +191,63 @@ const BulkLyrics = ((M,S)=>{
     return result;
   }
 
+  // Ready-to-play charts retain their original columns. Never run these
+  // rows through the text-only cleaner, which collapses spaces.
+  function chartBlock(block,find) {
+    const lines=block.replace(/\r\n?/g,'\n').split('\n').map(l=>l
+      .replace(/\\+\s*$/,'').replace(/&(?:nbsp|#32|#x20);/gi,' ')
+      .replace(/\u00a0/g,' ').replace(/\*\*/g,'').trimEnd()).filter((l,i,a)=>l || a[i-1]);
+    while(!lines[0] && lines.length) lines.shift();
+    const title=trimTitle(lines.shift()||'').replace(/^(?:песня|название)\s*:\s*/i,'');
+    if(!title || title.length>160 || heading(title) || M.parse(title).chords.length ||
+       /https?:\/\/|you might also like|<[^>]+>/i.test(block)) return null;
+    const out=[];
+    let pairs=0;
+    for(const line of lines) {
+      const t=line.trim();
+      if(!t) {out.push('');continue}
+      const instrumental=t.match(/^(проигрыш|вступление|соло|intro|solo):\s*(.+)$/i);
+      if(instrumental && M.isChordRow(instrumental[2])) {
+        out.push('['+instrumental[1]+']',instrumental[2]);
+      } else if(heading(t)) {
+        out.push('['+t.replace(/^\[|\]$|:$/g,'')+']');
+      } else if(M.isChordRow(t)) {
+        out.push(line);
+      } else {
+        const above=out.at(-1),inline=/\[[A-H][^\]\n]*\]/.test(t) && M.parse(t).chords.length;
+        if(inline || (above && M.isChordRow(above))) {
+          pairs++;
+          const twice=t.match(/^(.+?)\s*\}\s*[xх×]2$/i);
+          if(twice) {
+            out.push(twice[1]);
+            if(!inline)out.push(above);
+            out.push(twice[1]);
+            continue;
+          }
+        }
+        out.push(line);
+      }
+    }
+    if(!pairs)return null;
+    const text=out.join('\n').replace(/^\n+/,'').trimEnd();
+    const chart=M.parse(text);
+    if(!chart.chords.length || !M.lyricText(chart))return null;
+    return {title,text,item:find(title),via:'title',chart:true};
+  }
+  function read(input,items) {
+    const {exact}=indexOf(items);
+    const blocks=input.replace(/\r\n?/g,'\n').split(/\n[ \t]*\\?[-=_~—–─•·]{3,}[ \t]*(?:\n|$)/);
+    return blocks.flatMap(block=>{
+      const chart=chartBlock(block,exact);
+      return chart ? [chart] : readWords(block,items);
+    });
+  }
+
   // Work in the saved source key. The regular reader handles the player's shift,
   // accidental preferences, capo and substitutions after import.
   function align(raw,text) {
     const original=M.parse(raw);
-    if(!original.chords.length || S.text(original)) return null;
+    if(!original.chords.length || M.lyricText(original)) return null;
     const groups=[];
     let current={kind:'',label:'',symbols:[]};
     for(const l of original.lines) {
@@ -242,15 +298,43 @@ const BulkLyrics = ((M,S)=>{
         aligned++;
       }
     }
+    // Match an unlabelled repeat to a known stanza. Infer alternating sections
+    // only when the chart names them and the same refrain actually recurs.
+    const form=st=>st.lines.map(norm).join('\n');
+    const namedParts=new Map();
+    for(const st of stanzas) {
+      if(!st.kind || !st.lines.length) continue;
+      const key=form(st);
+      if(!namedParts.has(key)) namedParts.set(key,st);
+      else if(namedParts.get(key)?.kind!==st.kind) namedParts.set(key,null);
+    }
+    for(const st of stanzas) {
+      if(st.label) continue;
+      const copy=namedParts.get(form(st));
+      if(copy) {st.kind=copy.kind;st.label=copy.label;}
+    }
+    const parts=groups.filter(g=>g.kind!=='intro' && g.kind!=='outro');
+    if(stanzas.length>=4 && stanzas.every(st=>!st.label) &&
+      parts.length===2 && parts[0].kind==='verse' && parts[1].kind==='chorus') {
+      const repeated=form(stanzas[1]);
+      if(repeated && stanzas.every((st,i)=>(form(st)===repeated)===(i%2===1))) {
+        stanzas.forEach((st,i)=>{st.kind=parts[i%2].kind;st.label=parts[i%2].label;});
+      }
+    }
+    // Use the entire supplied phrase once, then start a fresh copy for each
+    // additional group of lines. Never loop a timed chart or an instrumental.
+    function repeat(group,lines) {
+      const {symbols,label,kind}=group;
+      if(!['loop','verse','chorus'].includes(kind) || /^\d+:\d+/.test(label) || lines.length<=symbols.length)
+        return symbols;
+      return lines.map((_,i)=>symbols[i%symbols.length]);
+    }
     const named=stanzas.some(st=>st.kind && groups.some(g=>g.kind===st.kind));
     if(groups.length===1 && groups[0].kind==='loop') {
-      // Only a chart explicitly marked as a common loop repeats per stanza.
-      const loop=groups[0].symbols;
       for(const st of stanzas) {
-        const n=st.lines.length && st.lines.length%loop.length===0 ? st.lines.length/loop.length : 1;
-        write(st.label,st.lines,st.lines.length?Array(n).fill(loop).flat():[]);
+        write(st.label,st.lines,st.lines.length?repeat(groups[0],st.lines):[]);
       }
-    } else if(named || (stanzas.some(st=>st.kind) && groups.every(g=>['intro','outro','solo'].includes(g.kind)))) {
+    } else if(named || groups.every(g=>['intro','outro','solo'].includes(g.kind))) {
       let cursor=0;
       const used=new Map();
       if(groups[0].kind==='intro' && stanzas[0].kind!=='intro'){
@@ -269,7 +353,7 @@ const BulkLyrics = ((M,S)=>{
           used.set(st.kind,group);
         }
         const src=group||used.get(st.kind);
-        write(st.label,st.lines,src?.symbols||[]);
+        write(st.label,st.lines,src?repeat(src,st.lines):[]);
       }
       for(const g of groups.slice(cursor))write(g.label,[],g.symbols);
     } else {
@@ -285,10 +369,10 @@ const BulkLyrics = ((M,S)=>{
     const result=output.join('\n'),parsed=M.parse(result);
     // A standalone lyric can also look like a chord or directive. Never
     // silently change the music or drop a line in that case.
-    if(S.text(parsed)!==words.join('\n') || parsed.chords.length!==expected.length ||
+    if(M.lyricText(parsed)!==words.join('\n') || parsed.chords.length!==expected.length ||
       parsed.chords.some((c,i)=>c.raw!==expected[i]))return null;
     return {raw:result,lines:words.length,aligned};
   }
-  return {read,align};
-})(typeof module!=='undefined'?require('./music.js'):Music,typeof module!=='undefined'?require('./songs.js'):Songs);
+  return {read,align,heading};
+})(typeof module!=='undefined'?require('./music.js'):Music);
 if(typeof module!=='undefined') module.exports=BulkLyrics;

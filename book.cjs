@@ -32,11 +32,12 @@ function brief(entry, row, parts) {
   const raw=groups.join('\n\n');
   const settings={source,defaultShift:shift,brief:true};
   if(entry.lyrics) {
-    if(parts.length===1 && parts[0][0]==='Вступление') {
-      return {...settings,raw:raw+'\n\n[Слова]\n'+entry.lyrics.trim(),previous:raw,note:'Аккорды только для вступления.'};
+    if(parts.length===1 && ['Вступление','Начало'].includes(parts[0][0])) {
+      const note=[row.note,'Аккорды только для вступления.'].filter(Boolean).join(' ');
+      return {...settings,raw:raw+'\n\n[Слова]\n'+entry.lyrics.trim(),previous:raw,note};
     }
     // Keep the original text to distinguish stock charts from personal edits.
-    const note=[row.note,'Расстановка аккордов примерная.'].filter(Boolean).join(' ');
+    const note=[row.note,entry.id===24?'Аккорды только для припевов.':'','Расстановка аккордов примерная.'].filter(Boolean).join(' ');
     return {...settings,raw:align(entry,rows),previous:raw,note};
   }
   const note=[row.note,lyrics && 'Слова без разметки.'].filter(Boolean).join(' ');
@@ -59,6 +60,16 @@ function buildBook() {
     const fragment=brief(entry,row,row.parts);
     if(row.url) entry.tableUrl=row.url;
     if(entry.raw) {
+      if(entry.id===29) {
+        const sections=[];
+        for(const line of Music.parse(entry.raw).lines) {
+          if(line.kind==='label') sections.push({label:line.text,symbols:[]});
+          for(const cell of line.cells||[]) if(cell.chord) sections.at(-1).symbols.push(cell.chord.raw);
+        }
+        entry.previous=entry.raw;
+        entry.raw=align(entry,sections);
+        entry.note+=' · Расстановка аккордов примерная.';
+      }
       // Preserve the more detailed chart and its source key. The recording
       // may have a different starting pitch from the supplied chord shapes.
       const distance=Music.mod(Music.pitch(row.key)-Music.pitch(entry.source));
@@ -69,6 +80,14 @@ function buildBook() {
       if(entry.otherLyrics) entry.alternate=brief({...entry,lyrics:entry.otherLyrics},row,row.parts);
       if(row.other) entry.alternate=brief(entry,{...row,key:row.otherKey||row.key,note:row.otherNote||row.note},row.other);
     }
+  }
+  // The first three extra songs were lyrics-only entries in v6. Keep their
+  // ids when installing the supplied charts so a personal version still wins.
+  for(const {sections,...entry} of require('./extras.json')) {
+    const inline=sections.map(([title,...lines])=>['['+title+']',...lines].join('\n')).join('\n\n');
+    const chart=Music.parse(inline);
+    const raw=Music.plain(chart,c=>c.raw).trimEnd();
+    book.push({...entry,raw,lyrics:Songs.text(chart),introduced:7});
   }
   return book;
 }

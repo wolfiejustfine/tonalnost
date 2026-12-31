@@ -50,19 +50,24 @@
   }
   const describe=item=>[item.name,item.artist].filter(Boolean).join(' · ');
   function update(row) {
-    const item=items[Number(row.select.value)];
+    const item=row.select.value==='new' ? row.fresh : items[Number(row.select.value)];
     const original=row.part.item;
-    const value=row.field.value.trim();
+    const value=row.field.value.trimEnd();
     row.item=item;
     row.part.text=value;
-    const firstLine=value.split('\n').find(l=>l.trim() && !/^\[.*\]$/.test(l));
+    const chart=row.fresh ? Music.parse(value) : null;
+    const firstLine=chart ? Songs.text(chart).split('\n')[0] : value.split('\n').find(l=>l.trim() && !/^\[.*\]$/.test(l));
     row.summary.replaceChildren(make('span','',firstLine||'Нет строк'),make('span','review-caption',item?'Текст и аккорды':'Проверить текст'));
-    row.result=item && value ? BulkLyrics.align(item.song.raw,value) : null;
+    if(chart) {
+      row.fresh.song={name:row.fresh.name,raw:value,source:chart.key,shift:0,spell:'auto',book:original?.id};
+      row.result=item && chart.chords.length && firstLine && validSong(item.song) ?
+        {raw:value,aligned:chart.lines.some(l=>l.text && l.cells?.length)} : null;
+    }else row.result=item && value ? BulkLyrics.align(item.song.raw,value) : null;
     const detected={title:'По названию',link:'По ссылке',words:'По словам'};
-    const label=item===original && item ? detected[row.part.via] : item ? 'Выбрано вручную' :
+    const label=row.fresh ? row.fresh.name : item===original && item ? detected[row.part.via] : item ? 'Выбрано вручную' :
       row.select.value==='-2' ? 'Пропустить' : row.part.title || original?.name || 'Без названия';
     row.heading.textContent=(row.i+1)+'. '+(item ? describe(item) : label);
-    row.action.textContent=item?'Изменить':'Выбрать песню';
+    row.action.textContent=row.fresh ? (item?'Добавить':'Пропустить') : item?'Изменить':'Выбрать песню';
     row.select.setAttribute('aria-label','Песня № '+(row.i+1)+'. '+label);
     row.preview.replaceChildren();
     if(row.result) {
@@ -85,12 +90,15 @@
     const seen=new Set();
     for(const row of rows) {
       let warning='';
-      if(!row.item){
+      const key=row.fresh ? normal(row.fresh.name) : row.item;
+      if(row.part.chart && !row.fresh) warning='Такая песня уже есть. Сохраним прежний вариант.';
+      else if(!row.item){
         if(row.select.value!=='-2')warning=row.part.item?.reason||'Не удалось определить песню. Выберите её из списка.';
-      } else if(!row.result) warning='Проверьте текст. Оставьте слова и заголовки частей, уберите аккорды и пометки.';
-      else if(seen.has(row.item))warning='Песня уже выбрана выше. Этот текст пропустим.';
+      } else if(row.fresh && !row.result) warning='Укажите аккорды и слова песни.';
+      else if(!row.result) warning='Проверьте текст. Оставьте слова и заголовки частей, уберите аккорды и пометки.';
+      else if(seen.has(key))warning='Песня уже выбрана выше. Этот текст пропустим.';
       row.include=!!row.result && !warning;
-      if(row.include)seen.add(row.item);
+      if(row.include)seen.add(key);
       if(row.include && !row.result.aligned)warning='Аккорды есть только в инструментальной части.';
       else if(row.include && row.part.via==='words' && row.part.item===row.item)warning='Совпадение по словам. Проверьте название.';
       row.warning.textContent=warning;
@@ -117,9 +125,11 @@
     label.className='batch-song';
     const heading=make('span'),action=make('span','accent');
     label.append(heading,action,select);
-    select.add(new Option('Выбрать песню…','-1'));
+    const fresh=part.chart && !part.item?.song && !part.item?.raw ? {name:part.item?.name||part.title} : null;
+    if(fresh)select.add(new Option('Добавить песню · '+fresh.name,'new'));
+    else if(!part.chart)select.add(new Option('Выбрать песню…','-1'));
     select.add(new Option('Пропустить','-2'));
-    for(const [j,item] of items.entries()){
+    if(!part.chart)for(const [j,item] of items.entries()){
       if(item.reason)continue;
       const opt=new Option(describe(item),String(j));
       select.add(opt);
@@ -128,7 +138,7 @@
     const warning=make('p','batch-warning');
     select.setAttribute('aria-describedby',warning.id='warning-'+i);
     const details=make('details'),summary=make('summary'),field=make('textarea');
-    const edit=make('label','','Исправить слова');
+    const edit=make('label','',part.chart?'Слова и аккорды':'Исправить слова');
     edit.htmlFor=field.id='words-'+i;
     field.value=part.text;
     field.spellcheck=false;
@@ -136,7 +146,7 @@
     details.append(summary,edit,field,previewTitle,preview);
     box.append(label,warning,details);
     list.append(box);
-    const row={part,i,heading,action,select,warning,summary,details,field,preview,previewTitle};
+    const row={part,i,heading,action,select,warning,summary,details,field,preview,previewTitle,fresh};
     rows.push(row);
     select.onchange=field.oninput=()=>update(row);
     update(row);
@@ -170,9 +180,17 @@
     const chosen=rows.filter(r=>r.include);
     if(!chosen.length)return;
     const before=library, draft=input.value;
-    const changes=new Map();
+    const changes=new Map(),additions=[];
     for(const row of chosen) {
       const old=row.item.song;
+      if(row.fresh) {
+        if(before.songs.some(s=>normal(s.name)===normal(old.name))) {
+          message('Такая песня уже есть. Вернитесь назад и проверьте название.');
+          return;
+        }
+        additions.push({...old,id:Date.now()+'-'+additions.length});
+        continue;
+      }
       if(!before.songs.includes(old)||hasLyrics(old)) {
         message('Список песен изменился. Вернитесь назад и разберите тексты ещё раз.');
         return;
@@ -183,7 +201,7 @@
       next.note=[old.note,'Авторасстановка аккордов. Проверьте на слух.'].filter(Boolean).join(' ');
       changes.set(old,next);
     }
-    if(!commit({...before,songs:before.songs.map(s=>changes.get(s)||s)})) {
+    if(!commit({...before,songs:additions.concat(before.songs.map(s=>changes.get(s)||s))})) {
       message('Не удалось записать библиотеку на устройство. Освободите место и повторите сохранение.');
       return;
     }
@@ -191,7 +209,7 @@
     input.value=rows.filter(r=>!r.include && r.select.value!=='-2')
       .map(r=>[r.part.title,r.part.text].filter(Boolean).join('\n')).join('\n\n---\n\n');
     dialog.close();
-    libraryNotice('Тексты добавлены · '+changes.size+'. '+(input.value?'Пропущенные тексты остались в окне вставки. ':''));
+    libraryNotice('Сохранено песен · '+chosen.length+'. '+(input.value?'Пропущенные тексты остались в окне вставки. ':''));
     const undo=make('button','btn plain accent','Отменить');
     const snapshot=JSON.stringify(library);
     undo.onclick=()=>{

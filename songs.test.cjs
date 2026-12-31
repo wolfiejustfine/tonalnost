@@ -67,13 +67,14 @@ test('playback options are constrained, muted by default, tempo is per song',()=
 
 const book=require('./book.cjs')();
 const progressions=require('./progressions.json');
-const available=book.filter(e=>e.raw);
+const ready=book.filter(e=>e.raw);
+const available=ready.filter(e=>e.id<100);
 test('book distinguishes supplied fragments from hints and preserves older lyrics',()=>{
   assert.equal(available.length,36);
   assert.deepEqual(book.filter(e=>e.alternate).map(e=>e.id),[2,6,10,17,29]);
   assert.deepEqual(book.filter(e=>!e.raw).map(e=>e.id),[14,18,20,26,33,34,35,38,40,42]);
   assert.match(book.find(e=>e.id===38).hint,/нота A/);
-  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,23);
+  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,36);
   for(const entry of book.filter(e=>e.lyrics)) {
     assert.equal(S.text(M.parse(entry.raw)),entry.lyrics.trim().replace(/\n+/g,'\n'));
   }
@@ -112,18 +113,52 @@ test('all supplied sections, chords and bass notes appear exactly at the request
     assert.ok(M.parse(full.raw).chords.length>50);
   }
   const h=book.find(e=>e.id===13);
-  assert.deepEqual(M.parse(h.raw).chords.map(c=>c.raw),['A','F','D']);
+  const loop=M.parse(h.previous).chords.map(c=>c.raw);
+  assert.deepEqual(loop,['A','F','D']);
+  assert.deepEqual(M.parse(h.raw).chords.map(c=>c.raw),Array(21).fill(loop).flat());
 });
-test('extra texts open without made-up chords and can be joined to user input',()=>{
-  const extras=require('./extras.json');
-  assert.equal(new Set([...book,...extras].map(e=>e.id)).size,49);
-  assert.deepEqual(extras.map(e=>e.lyrics.split(/\n+/).length),[20,12,31]);
+test('all three screenshot charts use existing ids and retain supplied cues',()=>{
+  const extras=ready.filter(e=>e.id>100 && e.id<=103);
+  assert.equal(new Set(book.map(e=>e.id)).size,53);
+  assert.equal(ready.length,43);
+  assert.deepEqual(extras.map(e=>e.source),['Am','C','Em']);
+  assert.deepEqual(extras.map(e=>e.lyrics.split(/\n+/).length),[20,12,28]);
+  assert.deepEqual(extras.map(e=>M.parse(e.raw).chords.length),[56,42,61]);
   for(const entry of extras) {
-    assert.ok(!entry.raw && !entry.source && !entry.url);
-    const parsed=M.parse(S.withLyrics('Am    Dm',entry.lyrics));
-    assert.equal(S.text(parsed),entry.lyrics.trim().replace(/\n+/g,'\n'));
-    assert.equal(parsed.chords.length,2);
+    const parsed=M.parse(entry.raw);
+    assert.ok(parsed.lines.filter(l=>l.kind==='lyrics').every(l=>l.cells.length && l.text.trim()));
+    assert.equal(M.plain(parsed,c=>c.raw),entry.raw);
+    assert.equal(S.fromBook(entry).shift,0);
+    assert.equal(S.withLyrics(entry.raw,'Не заменять'),entry.raw);
   }
+  const personal={...S.fromBook(extras[1]),raw:'[C]Личный вариант'};
+  const lib={bookVersion:6,songs:[personal]};
+  assert.ok(S.upgradeBook(lib,ready));
+  assert.deepEqual(lib.songs.map(s=>s.book),[102,101,103,106,108,109,110]);
+  assert.equal(personal.raw,'[C]Личный вариант');
+  assert.equal(S.upgradeBook(lib,ready),false);
+  const removed={bookVersion:7,songs:[]};
+  assert.equal(S.upgradeBook(removed,ready),false);
+  assert.deepEqual(removed.songs,[]);
+});
+test('new charts preserve interludes, stated repeats and the key change after transposition',()=>{
+  const extra=ready.filter(e=>e.id>103).map(e=>M.parse(e.raw));
+  assert.deepEqual(extra.map(s=>s.chords.length),[68,78,88,54]);
+  assert.deepEqual(extra.map(s=>S.text(s).split('\n').length),[15,18,22,24]);
+  assert.equal(extra[0].lines.filter(l=>l.kind==='lyrics' && !l.text).length,2);
+  const parts=ready.find(e=>e.id===108).raw.split('\n\n');
+  assert.equal(parts.length,6);
+  for(const i of [1,3,5]) {
+    const [a,b]=M.parse(parts[i]).lines.filter(l=>l.kind==='lyrics');
+    assert.deepEqual(a,b);
+  }
+  for(let shift=-6;shift<6;shift++){
+    const t=M.transpose('Am',shift);
+    const roots=parts.filter((_,i)=>!(i%2)).map(p=>M.pitch(t.format(M.parse(p).chords[0])));
+    assert.equal(roots[0],roots[1]);
+    assert.equal(M.mod(roots[2]-roots[1]),2);
+  }
+  assert.equal(extra[3].lines.filter(l=>l.kind==='label' && l.text==='Припев').length,3);
 });
 test('an intro-only chart keeps the remaining lyrics separate',()=>{
   const entry=book.find(e=>e.id===27);
@@ -132,12 +167,12 @@ test('an intro-only chart keeps the remaining lyrics separate',()=>{
   assert.equal(song.lines.filter(l=>l.kind==='lyrics' && l.text && !l.cells.length).length,34);
   assert.match(entry.note,/только для вступления/);
 });
-test('aligned texts have chords on word boundaries, in the same stanza order',()=>{
+test('aligned table excerpts keep word boundaries, stanza order and intentional gaps',()=>{
   const aligned=available.filter(e=>e.lyrics && e.id!==27);
   assert.deepEqual(aligned.filter(e=>!e.lyricsVersion).map(e=>e.id),[1,3,16,21,43,45,47]);
   let count=0;
   for(const entry of aligned) {
-    for (const version of [entry,entry.alternate].filter(Boolean)) {
+    for (const version of [entry,entry.id!==29 && entry.alternate].filter(Boolean)) {
       const parsed=M.parse(version.raw);
       const lyrics=parsed.lines.filter(line=>line.kind==='lyrics' && line.text);
       const sections=parsed.lines.filter(line=>line.kind==='label');
@@ -148,8 +183,11 @@ test('aligned texts have chords on word boundaries, in the same stanza order',()
       assert.deepEqual(lyrics.map(l=>l.text),words.trim().split(/\n+/));
       assert.match(version.note,/примерная/);
       assert.equal(M.plain(parsed,c=>c.raw),version.raw);
+      const gaps={11:1,13:5,23:2,24:22,25:12,29:1,39:2,41:2};
+      assert.equal(lyrics.filter(line=>!line.cells.length).length,gaps[entry.id]||0,entry.name);
       for(const line of lyrics) {
         if(!entry.lyricsVersion) count++;
+        if(!line.cells.length) continue;
         assert.equal(line.cells[0]?.pos,0,entry.name);
         for(const cell of line.cells) {
           assert.ok(cell.chord && line.text[cell.pos] && /\S/.test(line.text[cell.pos]));
@@ -159,6 +197,59 @@ test('aligned texts have chords on word boundaries, in the same stanza order',()
     }
   }
   assert.equal(count,230);
+});
+test('v7 replaces the old one-pass layout, never a personal change or a deleted chart',()=>{
+  const updated=available.filter(e=>e.lyricsVersion===7);
+  assert.deepEqual(updated.map(e=>e.id),[8,11,12,13,19,22,23,24,25,29,37,39,41]);
+  const e=updated.find(e=>e.id===13);
+  const lyrics=e.lyrics.split(/\n+/);
+  const old=lyrics.slice();
+  // The v6 single-paste importer spread three changes over all 35 lines.
+  const notes=M.parse(e.previous).chords;
+  for(const [i,n] of [5,17,29].entries()) old[n]=notes[i].raw+'\n'+old[n];
+  const raw='[Основной ход]\n'+old.join('\n');
+  const saved={...S.fromBook(e),raw,shift:2,capo:1,player:{tempo:95,beats:2}};
+  const edit={...saved,raw:raw.replace('\n','\nМоя строка\n')};
+  const untouched=structuredClone(edit);
+  const lib={bookVersion:6,songs:[saved,edit]};
+  assert.equal(S.upgradeBook(lib,available),true);
+  assert.equal(lib.songs.length,2);
+  assert.equal(saved.raw,e.raw);
+  assert.equal(saved.shift,2);
+  assert.equal(saved.capo,1);
+  assert.equal(saved.player.tempo,95);
+  assert.deepEqual(edit,untouched);
+  const backup={...saved,raw};
+  S.updateBuiltin(backup,available);
+  assert.equal(backup.raw,e.raw);
+  assert.equal(S.upgradeBook(lib,available),false);
+});
+test('the cover keeps all bars, timestamps and words in both editions',()=>{
+  const e=book.find(x=>x.id===29);
+  const after=M.parse(e.raw),before=M.parse(e.previous);
+  assert.equal(after.chords.length,62);
+  assert.deepEqual(after.chords,before.chords);
+  const times=p=>p.lines.filter(l=>l.kind==='label' && /^\d+:/.test(l.text)).map(l=>l.text.split(' ')[0]);
+  assert.deepEqual(times(after),times(before));
+  assert.equal(S.text(after).split('\n').length,37);
+  assert.equal(S.text(M.parse(e.alternate.raw)),S.text(after));
+  assert.equal(M.parse(e.alternate.raw).chords.length,2);
+  const saved={...S.fromBook(e),raw:e.previous,otherSettings:{raw:e.alternate.previous}};
+  S.updateBuiltin(saved,ready,6);
+  assert.equal(saved.raw,e.raw);
+  assert.equal(saved.otherSettings.raw,e.alternate.raw);
+});
+test('each matching stanza restarts its own supplied chart',()=>{
+  for(const [id,count] of [[11,2],[12,3],[13,3],[19,3],[22,3],[23,4],[24,3],[25,3],[37,2],[41,3]]) {
+    const song=ready.find(e=>e.id===id);
+    const blocks=song.raw.split('\n\n').filter(t=>t.startsWith('[Припев]'));
+    assert.equal(blocks.length,count,song.name);
+    const symbols=blocks.map(raw=>M.parse(raw).chords.map(c=>c.raw));
+    for(const row of symbols) {
+      assert.ok(row.length>=symbols[0].length);
+      assert.deepEqual(row.slice(0,symbols[0].length),symbols[0],song.name);
+    }
+  }
 });
 test('upgrading v5 charts keeps personal keys, changes and every supplied line',()=>{
   const updated=available.filter(e=>e.lyricsVersion===6);
