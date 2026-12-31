@@ -32,6 +32,9 @@ function brief(entry, row, parts) {
   const raw=groups.join('\n\n');
   const settings={source,defaultShift:shift,brief:true};
   if(entry.lyrics) {
+    if(parts.length===1 && parts[0][0]==='Вступление') {
+      return {...settings,raw:raw+'\n\n[Слова]\n'+entry.lyrics.trim(),previous:raw,note:'Аккорды только для вступления.'};
+    }
     // Keep the original text to distinguish stock charts from personal edits.
     const note=[row.note,'Расстановка аккордов примерная.'].filter(Boolean).join(' ');
     return {...settings,raw:align(entry,rows),previous:raw,note};
@@ -63,6 +66,7 @@ function buildBook() {
       entry.alternate=fragment;
     } else {
       Object.assign(entry,fragment,{introduced:3});
+      if(entry.otherLyrics) entry.alternate=brief({...entry,lyrics:entry.otherLyrics},row,row.parts);
       if(row.other) entry.alternate=brief(entry,{...row,key:row.otherKey||row.key,note:row.otherNote||row.note},row.other);
     }
   }

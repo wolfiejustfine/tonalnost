@@ -12,14 +12,17 @@ $('extra').addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   if(e.target.closest('#library,#edit,#more,#shapes,#simplify,#playHint')) transport?.pause();
 },true);
-function lyricsDialog({words='',readOnly=false,title='Слова песни'}={}) {
+let pendingWords=null;
+function lyricsDialog({words='',readOnly=false,title='Слова песни',pending=null}={}) {
+  pendingWords=pending;
   $('lyricsTitle').textContent=title;
-  $('lyricsInfo').textContent=readOnly ?
+  $('lyricsInfo').textContent=pending ? 'Пока есть только слова.' : readOnly ?
     'Слова уже сохранены. Изменить их вместе с аккордами можно в редакторе.' :
     'Вставьте слова по строкам. Проверьте автоматическую расстановку перед игрой.';
   $('lyricsText').readOnly=readOnly;
   $('lyricsText').value=words;
-  $('lyricsSave').hidden=readOnly;
+  $('lyricsSave').hidden=readOnly && !pending;
+  $('lyricsSave').textContent=pending?'Добавить аккорды':'Добавить слова';
   $('lyricStatus').hidden=true;
   $('lyricsDialog').showModal();
   $('lyricsText').scrollTop=0;
@@ -31,6 +34,11 @@ $('lyricsOpen').onclick=$('attachWords').onclick=()=>{
 };
 $('bookWords').onclick=()=>lyricsDialog({words:draftLyrics,readOnly:true,title:bookEntry.name});
 $('lyricsSave').onclick=()=>{
+  if(pendingWords) {
+    $('lyricsDialog').close();
+    editor(true,pendingWords);
+    return;
+  }
   const combined=Songs.withLyrics(song.raw,$('lyricsText').value);
   if(combined===song.raw) {
     $('lyricStatus').textContent='Добавьте слова в поле выше или отредактируйте исходный текст.';

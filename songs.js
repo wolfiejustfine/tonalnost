@@ -107,7 +107,7 @@ const Songs=((M)=>{
     return {id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
       shift:entry.defaultShift??entry.shift??entry.trial??0,raw:entry.raw,note:entry.note,tempo:entry.tempo};
   }
-  const bookVersion=5;
+  const bookVersion=6;
   // Used both on device upgrades and when importing a backup without a version.
   // Match the old chart byte for byte. Keep all personal settings and edits.
   function updateBuiltin(song,builtins,from=0) {

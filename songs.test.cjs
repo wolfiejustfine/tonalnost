@@ -70,10 +70,10 @@ const progressions=require('./progressions.json');
 const available=book.filter(e=>e.raw);
 test('book distinguishes supplied fragments from hints and preserves older lyrics',()=>{
   assert.equal(available.length,36);
-  assert.deepEqual(book.filter(e=>e.alternate).map(e=>e.id),[2,6,17,29]);
+  assert.deepEqual(book.filter(e=>e.alternate).map(e=>e.id),[2,6,10,17,29]);
   assert.deepEqual(book.filter(e=>!e.raw).map(e=>e.id),[14,18,20,26,33,34,35,38,40,42]);
   assert.match(book.find(e=>e.id===38).hint,/нота A/);
-  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,15);
+  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,23);
   for(const entry of book.filter(e=>e.lyrics)) {
     assert.equal(S.text(M.parse(entry.raw)),entry.lyrics.trim().replace(/\n+/g,'\n'));
   }
@@ -114,8 +114,26 @@ test('all supplied sections, chords and bass notes appear exactly at the request
   const h=book.find(e=>e.id===13);
   assert.deepEqual(M.parse(h.raw).chords.map(c=>c.raw),['A','F','D']);
 });
-test('all songbook texts have chords on word boundaries, in the same stanza order',()=>{
-  const aligned=available.filter(e=>e.lyrics);
+test('extra texts open without made-up chords and can be joined to user input',()=>{
+  const extras=require('./extras.json');
+  assert.equal(new Set([...book,...extras].map(e=>e.id)).size,49);
+  assert.deepEqual(extras.map(e=>e.lyrics.split(/\n+/).length),[20,12,31]);
+  for(const entry of extras) {
+    assert.ok(!entry.raw && !entry.source && !entry.url);
+    const parsed=M.parse(S.withLyrics('Am    Dm',entry.lyrics));
+    assert.equal(S.text(parsed),entry.lyrics.trim().replace(/\n+/g,'\n'));
+    assert.equal(parsed.chords.length,2);
+  }
+});
+test('an intro-only chart keeps the remaining lyrics separate',()=>{
+  const entry=book.find(e=>e.id===27);
+  const song=M.parse(entry.raw);
+  assert.equal(song.chords.length,6);
+  assert.equal(song.lines.filter(l=>l.kind==='lyrics' && l.text && !l.cells.length).length,34);
+  assert.match(entry.note,/только для вступления/);
+});
+test('aligned texts have chords on word boundaries, in the same stanza order',()=>{
+  const aligned=available.filter(e=>e.lyrics && e.id!==27);
   assert.deepEqual(aligned.filter(e=>!e.lyricsVersion).map(e=>e.id),[1,3,16,21,43,45,47]);
   let count=0;
   for(const entry of aligned) {
@@ -125,8 +143,9 @@ test('all songbook texts have chords on word boundaries, in the same stanza orde
       const sections=parsed.lines.filter(line=>line.kind==='label');
       assert.ok(!sections.some(line=>line.text==='Слова'));
       const instrumental=parsed.lines.filter(l=>l.kind==='lyrics' && !l.text).length;
-      assert.equal(sections.length,entry.lyrics.trim().split(/\n\s*\n/).length+instrumental);
-      assert.deepEqual(lyrics.map(l=>l.text),entry.lyrics.trim().split(/\n+/));
+      const words=version===entry.alternate && entry.otherLyrics || entry.lyrics;
+      assert.equal(sections.length,words.trim().split(/\n\s*\n/).length+instrumental+(entry.id===28?1:0));
+      assert.deepEqual(lyrics.map(l=>l.text),words.trim().split(/\n+/));
       assert.match(version.note,/примерная/);
       assert.equal(M.plain(parsed,c=>c.raw),version.raw);
       for(const line of lyrics) {
@@ -140,6 +159,25 @@ test('all songbook texts have chords on word boundaries, in the same stanza orde
     }
   }
   assert.equal(count,230);
+});
+test('upgrading v5 charts keeps personal keys, changes and every supplied line',()=>{
+  const updated=available.filter(e=>e.lyricsVersion===6);
+  assert.deepEqual(updated.map(e=>e.id),[15,27,28,30,31,32,44,46]);
+  const changes={id:'copy',book:44,raw:'[C]Моя строка',shift:-2};
+  const songs=updated.map(e=>({...S.fromBook(e),raw:e.previous,shift:-3,player:{tempo:95}}));
+  const library={bookVersion:5,songs:[...songs,{...changes}]};
+  assert.ok(S.upgradeBook(library,available));
+  assert.equal(library.songs.length,updated.length+1);
+  assert.deepEqual(library.songs.at(-1),changes);
+  for(const [i,entry] of updated.entries()) {
+    assert.equal(songs[i].raw,entry.raw);
+    assert.equal(songs[i].shift,-3);
+    assert.equal(songs[i].player.tempo,95);
+    assert.ok(!/https?:|You might also like|[\\*]/.test(entry.lyrics));
+    if(entry.lyricsUrl) assert.equal(S.lookup(entry.lyricsUrl,book,[]).entry.id,entry.id);
+  }
+  assert.deepEqual(songs.map(s=>S.text(M.parse(s.raw)).split('\n').length),[28,34,32,36,32,44,30,44]);
+  assert.equal(S.upgradeBook(library,available),false);
 });
 test('new lyrics replace only stock charts in both stored versions, including backups',()=>{
   const updated=available.filter(e=>e.lyricsVersion===5);

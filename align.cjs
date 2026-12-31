@@ -1,7 +1,7 @@
 // Word numbers are 1-based. Each block pairs a stanza from the user's songbook
 // with whole rows from the user's chord table. These are reading cues, not timings.
 // Keep the words and symbols in their original files so they can be checked separately.
-function placements(id, rows) {
+function placements(id, rows, shortText) {
   const starts = n => Array.from({length:n}, () => [1]);
   switch(id) {
     case 1: { // Лететь
@@ -111,12 +111,27 @@ function placements(id, rows) {
     case 10: { // Медведица
       const [loop]=rows;
       const part=title=>[title,[loop],...starts(4)];
+      if(shortText) {
+        const short=['Припев', [loop], [1],[1,4],[1]];
+        return [part('Куплет 1'),short,part('Куплет 2'),short];
+      }
       const refrain=['Припев', [loop,loop], [1,2,5],[1],[1,2,5],[1]];
       return [
         part('Куплет 1'), part('Продолжение'), refrain,
         part('Куплет 2'), part('Продолжение'), refrain,
         ['Припев', [loop,loop], [1,5],[1,5],[1,2,5],[1]],
         ['Финал', [loop.slice(0,1)], [1]]
+      ];
+    }
+    case 15: { // Прекрасное далёко
+      const [a,b,c,d,e]=rows;
+      const verse=[a,b,c], h=[[1,3],[1,6],[1,4],[1,4]];
+      const refrain=['Припев',[d,e],...h];
+      return [
+        ['Куплет 1',verse,[1,4],[1,4],[1,3,5],[1,4]],refrain,
+        ['Куплет 2',verse,[1,4],[1,4],[1,3,5],[1,4]],refrain,
+        ['Куплет 3',verse,[1,4],[1,5],[1,3,5],[1,4]],
+        ['Припев',[d,e,d,e],...h,...h]
       ];
     }
     case 16: { // Как жизнь без весны
@@ -146,6 +161,57 @@ function placements(id, rows) {
         ['Финал', [loop,loop], [1,3],[1,3],[1,3],[1],[1]]
       ];
     }
+    case 28: { // Северный ветер
+      const [verse,chorus]=rows;
+      const ref=[[1],[1],[1,6],[1,3]];
+      const pre=['Предприпев',[verse],...starts(4)];
+      return [
+        ['Куплет 1',[verse],...starts(4)],['Проигрыш',[]],
+        ['Куплет 2',[verse],...starts(4)],pre,
+        ['Припев',[chorus,chorus],...ref],
+        ['Куплет 1 · Повтор',[verse],...starts(4)],pre,
+        ['Припев',[chorus,chorus,chorus,chorus],...ref,...ref]
+      ];
+    }
+    case 30: { // Королевна
+      const [a,b,c,d]=rows;
+      const verse=[a,b],refrain=[c,d];
+      return [
+        ['Куплет 1', verse, [1,9],[1,7],[1,9],[1,5]],
+        ['Куплет 2', verse, [1,9],[1,6],[1,7],[1,6]],
+        ['Припев', refrain, [1,5],[1,7,9],[1,6],[1,8]],
+        ['Куплет 3', verse, [1,6],[1,6],[1,7],[1,6]],
+        ['Припев', refrain, [1,3],[1,5,7],[1,6],[1,7]],
+        ['Припев', refrain, [1,5],[1,6,8],[1,6],[1,6]],
+        ['Куплет 4', verse, [1,7],[1,4],[1,8],[1,7]],
+        ['Переход', verse, [1,5],[1,5],[1,5],[1,3]],
+        ['Финал', verse, [1,8],[1,5],[1,7],[1,9]]
+      ];
+    }
+    case 31: { // Дракон
+      return [
+        ['Куплет 1', rows, [1,2,3],[1,4],[1,4,6],[1,3,4],[1,3]],
+        ['Куплет 2', rows, [1,3,4],[1,3],[1,3,4],[1,2,3],[1,4]],
+        ['Куплет 3', rows, [1,2,3],[1,3],[1,3,5],[1,2,4],[1,3]],
+        ['Припев', rows, ...starts(11),[1,4]],
+        ['Куплет 4', rows, [1,3,5],[1,3],[1,3,4],[1,3,4],[1,4]]
+      ];
+    }
+    case 32: { // Двери Тамерлана
+      const verse=rows.slice(0,4),refrain=rows.slice(4);
+      const pair=[1,2];
+      return [
+        ['Куплет 1', verse, [1,2,3],[1,2,3],[1,3,5],[1,2,3]],
+        ['Припев', refrain, pair,pair,pair,[1,3]],
+        ['Куплет 2', verse, [1,3,4],[1,3,4],[1,3,4],[1,2,3]],
+        ['Припев', refrain, pair,pair,pair,[1,4]],
+        ['Куплет 3', verse, [1,3,4],[1,2,3],[1,3,5],[1,3,5]],
+        ['Припев', refrain, [1,3],[1,3],pair,pair],
+        ['Повтор', [...refrain,...refrain], pair,[1,3],pair,pair,pair,[1,3],[1,3],pair],
+        ['Переход', refrain, [1,4],[1,3],[1,5],[1,3]],
+        ['Финал', [...refrain,...refrain], [1,4],pair,pair,pair,pair,[1,2],[1,3],[1,3]]
+      ];
+    }
     case 43: { // Искала
       const [verse, a, b] = rows;
       const refrain = ['Припев', [a,b], [1,3,5],[1,3],[1,3,5]];
@@ -159,6 +225,17 @@ function placements(id, rows) {
         ['Финал', [verse,verse], [1,4],[1,3],[1,5],[1,3]]
       ];
     }
+    case 44: { // Gone Forever
+      const [loop]=rows;
+      const refrain=['Припев', [loop], ...starts(4)];
+      return [
+        ['Куплет 1', [loop], ...starts(4)], refrain,
+        ['Куплет 2', [loop], ...starts(4)], refrain,
+        ['Бридж', [loop,loop], [1],[1],[1,6],[1],[1],[1,3]],
+        ['Куплет 2 · Повтор', [loop], [1,6],[1,7]], refrain,
+        ['Финал', [loop], [1,4],[1,4]]
+      ];
+    }
     case 45: { // Бобр
       const [loop] = rows;
       const refrain = ['Припев', [loop], ...starts(4)];
@@ -169,6 +246,15 @@ function placements(id, rows) {
         ['Куплет 3', [loop], ...starts(4)],
         refrain,
         ['Куплет 4', [loop], ...starts(4)]
+      ];
+    }
+    case 46: { // Солнце Монако
+      const [loop]=rows;
+      const refrain=['Припев', [loop,loop], ...starts(8)];
+      const pre=['Предприпев', [loop], ...starts(4)];
+      return [
+        refrain, ['Куплет 1', [loop], ...starts(4)], pre,
+        refrain, ['Куплет 2', [loop,loop], ...starts(8)], pre, refrain
       ];
     }
     case 47: { // Валет и дама
@@ -191,11 +277,12 @@ function placements(id, rows) {
 // Reject stale positions rather than dropping a lyric or shifting the next stanza.
 module.exports=function align(entry, rows) {
   const stanzas=entry.lyrics.trim().split(/\n\s*\n/);
-  const blocks=placements(entry.id,rows);
+  const blocks=placements(entry.id,rows,entry.lyrics===entry.otherLyrics);
   const fail=label=>{throw Error('Check word positions for '+entry.name+' · '+label);};
   const output=blocks.map(([label,parts,...anchors])=>{
     const symbols=parts.flat();
     const lines=['['+label+']'];
+    if(!parts.length) return lines[0];
     if(!anchors.length) return [...lines,symbols.join('    ')].join('\n');
     const words=stanzas.shift()?.split('\n');
     if(words?.length!==anchors.length) fail(label);

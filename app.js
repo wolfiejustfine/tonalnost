@@ -220,7 +220,9 @@ function render(save = true) {
   $('lyricsOpen').hidden=!$('missingWords').hidden;
   $('switchChart').hidden=!variant || !entry?.alternate;
   if(!$('switchChart').hidden) {
-    const switchText=variant===entry
+    const switchText=entry.otherLyrics
+      ? (variant===entry?'Короткий текст':'Полный текст')
+      : variant===entry
       ? (entry.brief?'Другой подбор':'Короткий вариант из таблицы')
       : (entry.brief?'Основной подбор':'Вернуться к подбору по записи');
     $('switchChart').replaceChildren(icon('swap'),switchText);
@@ -593,11 +595,12 @@ function editor(isNew,entry=null) {
   $('fromBook').hidden=!entry;
   $('origin').hidden=!entry?.url;
   $('origin').href=entry?.url||'';
-  $('songNote').textContent=entry ? entry.hint || bookHint(entry) : '';
+  const lyricsOnly=entry?.lyrics && !entry.raw;
+  $('songNote').textContent=lyricsOnly ? 'Вставьте аккорды ниже. Слова добавятся автоматически.' : entry ? entry.hint || bookHint(entry) : '';
   silence();
   creating = isNew;
   manualKey = !isNew;
-  $('editTitle').textContent = isNew ? 'Новая песня' : 'Изменить песню';
+  $('editTitle').textContent = lyricsOnly ? 'Добавить аккорды' : isNew ? 'Новая песня' : 'Изменить песню';
   $('save').textContent = isNew ? 'Добавить песню' : 'Сохранить';
   $('name').value = isNew ? entry?.name||'' : song.name;
   $('raw').value = isNew ? '' : song.raw;
@@ -857,17 +860,18 @@ function fillLibrary() {
       choose.append(make('strong','',Music.transpose(item.source,item.shift,item.spell).target));
     } else if(item.raw) {
       choose.append(make('strong','','Вернуть'));
-    } else choose.title='Добавить аккорды';
+    } else choose.title=item.lyrics?'Читать слова':'Добавить аккорды';
     choose.append(icon('forward'));
     choose.onclick=()=>{
       if(saved) openSong(item);
       else if(item.raw) { const add=toSong(item); library.songs.unshift(add); openSong(add); }
+      else if(item.lyrics) lyricsDialog({words:item.lyrics,readOnly:true,title:item.name,pending:item});
       else editor(true,item);
     };
     (saved ? ready : drafts).append(choose);
   }
   $('bookDescription').hidden=!drafts.childElementCount;
-  $('bookDescription').textContent=drafts.querySelector('strong')?'Из PDF':'Без аккордов';
+  $('bookDescription').textContent=drafts.querySelector('strong')?'Другие песни':'Без аккордов';
   $('empty').hidden=!!(ready.childElementCount || drafts.childElementCount);
   $('emptyHeading').textContent=query?'Ничего не найдено':'Здесь пока нет песен';
   $('example').hidden=!!library.songs.length;
