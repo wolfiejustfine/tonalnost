@@ -19,6 +19,7 @@ const vars = {
   LICENSES: licenses.join('\n'), FONTS: fonts.join('\n'), CSS: read('style.css'),
   ENGINE: read('music.js'), EXAMPLE: JSON.stringify(read('song.txt').trim()), APP: read('app.js'),
   GUITAR: read('guitar.js'), SHAPES:read('shapes.js'), DETECT:read('detect-audio.js'),
+  SONGS:read('songs.js'), PLAYER:read('player.js'), IMPORTS:read('imports.js'),
   CATALOG:JSON.stringify(JSON.parse(read('catalog.json'))).replaceAll('<','\\u003c'),
   OFFLINE: read('offline.js'), QR:read('install-qr.svg'), SITE:read('install.url.txt').trim()
 };

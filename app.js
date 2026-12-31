@@ -6,6 +6,10 @@ const make = (name, cls, text) => {
   return el;
 };
 const paths = {
+  play:'M7 4l13 8L7 20Z',pause:'M7 5v14M17 5v14',rewind:'M5 5v14M19 5L8 12l11 7z',
+  more:'M5 12h.2M12 12h.2M19 12h.2',
+  chain:'M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M17 14l2-2a5 5 0 0 0-7-7l-2 2',
+  words:'M4 5h16M4 10h12M4 15h16M4 20h9',
   grid: 'M4 3v18M9.3 3v18M14.7 3v18M20 3v18M4 5h16M4 12h16M4 19h16M8 8.5h2.5m3 7h2.5',
   guitar:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
   plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
@@ -48,10 +52,10 @@ const storage = 'tonality.songs.v1';
 const demo = () => ({ id:'sample', name:'Мне нравится', raw:initialText, source:'Am', shift:-2, spell:'auto' });
 const toSong = entry => ({
   id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
-  shift:entry.shift??entry.trial??-2,raw:entry.raw,note:entry.note
+  shift:entry.shift??entry.trial??-2,raw:entry.raw,note:entry.note,tempo:entry.tempo
 });
 const builtins = catalog.filter(x=>x.raw);
-let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:1, open:'sample', zoom:0 };
+let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:2, open:'sample', zoom:0 };
 const validSong = s => s && typeof s.raw === 'string' && typeof s.name === 'string' &&
   typeof s.source === 'string' && /^[A-H][#b]?m?$/.test(s.source) && Number.isInteger(s.shift) &&
   Math.abs(s.shift) <= 11 && ['auto','sharp','flat'].includes(s.spell) &&
@@ -73,6 +77,21 @@ function storeSongs() {
   try { localStorage.setItem(storage, JSON.stringify(library)); }
   catch { toast('Не удалось сохранить в браузере. Скачайте песню в TXT.'); }
 }
+function updateBuiltins(s) {
+  const entry=builtins.find(b=>b.id===s.book);
+  if(!entry) return;
+  if(s.raw===entry.previous || (s.raw===entry.raw && s.id==='book-'+entry.id)) {
+    s.raw=entry.raw;
+    s.note=entry.note;
+    s.tempo??=entry.tempo;
+  }
+}
+if(library.bookVersion<2) {
+  library.songs.forEach(updateBuiltins);
+  library.bookVersion=2;
+  storeSongs();
+}
+let transport;
 let song = library.songs.find(s => s.id === library.open) || library.songs[0] || demo();
 let chart = Music.parse(song.raw), trans, chords = new Map(), reading = false, inPrint = false;
 const mobileLayout = matchMedia('(max-width:900px)');
@@ -139,7 +158,7 @@ $('fold').onclick=()=>{
 function syncQuick() {
   const control=library.folded ? knobs : adjust;
   const pinned = !workspace.hidden && compact.matches && (reading || (!widePhone.matches && control.getBoundingClientRect().bottom < 0));
-  $('quick').hidden = !pinned;
+  $('quick').hidden = !pinned || !!transport?.running;
 }
 window.addEventListener('scroll',syncQuick,{passive:true});
 window.addEventListener('resize',syncQuick);
@@ -158,7 +177,11 @@ function chordButton(name, text = name) {
   b.title = 'Аппликатура и звук — ' + name;
   b.setAttribute('aria-haspopup','dialog');
   b.dataset.chord = name;
-  b.onclick = () => showFinger(name);
+  b.onclick = () => {
+    const index=Number(b.dataset.position);
+    transport?.pause();
+    showFinger(name,false,Number.isInteger(index)?index:null);
+  };
   return b;
 }
 // A single Tab stop per instrument, with arrows for nearby keys and chords.
@@ -186,6 +209,7 @@ function render(save = true) {
   workspace.hidden = !$('empty').hidden;
   syncQuick();
   if (workspace.hidden) {
+    transport?.stop(false);
     silence();
     document.title = 'Тональность';
     if (save) storeSongs();
@@ -206,6 +230,7 @@ function render(save = true) {
   $('playHint').textContent=hints.join(' · ');
   $('chartNote').hidden=!song.note;
   $('chartNote').textContent=song.note||'';
+  $('missingWords').hidden=!!Songs.text(chart);
   $('title').textContent = song.name;
   document.title = song.name + ' · ' + trans.target + ' — Тональность';
   $('tonicName').textContent = trans.target;
@@ -250,6 +275,7 @@ function renderScore() {
   const lyricFont = '400 ' + size + 'px ' + font;
   const chordFont = '700 ' + (.92*size) + 'px ' + font;
   const output = document.createDocumentFragment();
+  let chordIndex=0;
   for (const line of chart.lines) {
     if (line.kind !== 'lyrics') { output.append(make('div', line.kind === 'space' ? 'rest' : 'label',line.text)); continue; }
     if (!line.cells.length) { output.append(make('div','words',line.text)); continue; }
@@ -284,6 +310,7 @@ function renderScore() {
           origin = item.pos; x = 0;
         }
         const el = item.name ? chordButton(item.name,item.text) : make('span','',item.text);
+        if(item.name) el.dataset.position=chordIndex++;
         el.style.left = x+'px';
         if (itemWidth > width) el.style.fontSize = width/itemWidth+'em';
         row.append(el);
@@ -297,6 +324,7 @@ function renderScore() {
   }
   box.replaceChildren(output);
   makeNavigable('score');
+  transport?.refresh();
 }
 function resize() {
   if (!inPrint && (lastWidth !== $('score').clientWidth || lastSize !== (reading ? 24 : innerWidth <= 650 ? 16 : 20))) renderScore();
@@ -491,7 +519,7 @@ $('download').onclick = () => {
 
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick = () => b.closest('dialog').close());
 $('help').onclick = () => $('guide').showModal();
-let creating, manualKey, draft, bookEntry, userShift=false, audioDraft=false, analysisId=0;
+let creating, manualKey, draft, bookEntry, userShift=false, audioDraft=false, analysisId=0, draftLyrics='', draftLink='';
 function preferred(entry,key) {
   if(entry?.target) {
     const delta=Music.mod(Music.pitch(entry.target)-Music.pitch(key));
@@ -521,10 +549,15 @@ function inspect() {
   $('name').placeholder = draft.title || 'Можно оставить пустым';
 }
 function editor(isNew,entry=null) {
+  transport?.pause();
+  draftLyrics=entry?.lyrics||'';
+  draftLink=entry?.url||'';
+  $('bookWords').hidden=!draftLyrics;
   analysisId++;
   audioDraft=false;
   userShift=false;
   bookEntry=entry;
+  $('pasteLink').hidden=!isNew;
   $('audioStatus').hidden=true;
   $('audioImport').disabled=false;
   document.querySelector('.new-shift').hidden=!isNew;
@@ -563,6 +596,12 @@ $('edit').onclick = () => editor(false);
 $('editkey').onchange = () => { manualKey=true; displayShifts(); };
 $('raw').oninput = inspect;
 $('raw').onpaste = e => {
+  const plain=e.clipboardData?.getData('text/plain')?.trim()||'';
+  if(creating && !$('raw').value.trim() && /^https?:\/\/\S+$/i.test(plain)) {
+    e.preventDefault();
+    openLink(plain,true);
+    return;
+  }
   const html = e.clipboardData?.getData('text/html');
   // Restore chord groups that would otherwise be flattened by rich-text paste.
   if (!html || !/<(?:strong|b)\b/i.test(html) || e.clipboardData.getData('text/plain').includes('**')) return;
@@ -601,6 +640,7 @@ $('file').onchange = async e => {
   } catch { $('count').textContent = 'Не удалось прочитать файл'; }
 };
 function openSong(next) {
+  transport?.stop(false);
   song = next;
   chart = Music.parse(song.raw);
   library.open = song.id;
@@ -623,7 +663,10 @@ $('songform').onsubmit = e => {
     delete entry.note;
   }
   if(audioDraft) entry.note='Автоподбор по аудио · проверьте на слух';
-  Object.assign(entry,{ name,source,raw:$('raw').value });
+  if(creating && draftLink) entry.link=draftLink;
+  const attach=draftLyrics||metaFor(entry)?.lyrics;
+  Object.assign(entry,{ name,source,raw:Songs.withLyrics($('raw').value,attach) });
+  if(creating && bookEntry?.tempo) entry.tempo=bookEntry.tempo;
   if (creating) library.songs.unshift(entry);
   $('editor').close();
   openSong(entry);
@@ -663,15 +706,17 @@ $('backupFile').onchange = async e => {
     libraryNotice('Выберите файл .json, созданный кнопкой «Скачать библиотеку».');
     return;
   }
-  const signature = s => JSON.stringify([s.name,s.raw,s.source,s.shift,s.spell,s.capo||0,!!s.reduce,s.edits||[]]);
+  const signature = s => JSON.stringify([s.name,s.raw,s.source,s.shift,s.spell,s.capo||0,!!s.reduce,s.edits||[],Songs.options(s)]);
   const existing = new Set(library.songs.map(signature));
   const added = [];
   for (const entry of data.songs) {
+    updateBuiltins(entry);
     const key = signature(entry);
     if (existing.has(key)) continue;
     existing.add(key);
     const {name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy} = entry;
-    added.push({id:Date.now()+'-'+added.length,name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy});
+    added.push({id:Date.now()+'-'+added.length,name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy,
+      player:Songs.options(entry),tempo:entry.tempo,link:typeof entry.link==='string'?entry.link:undefined});
   }
   if (!added.length) { libraryNotice('Все песни из копии уже в библиотеке.'); return; }
   const next = {...library,songs:added.concat(library.songs),open:library.songs.length ? song.id : added[0].id};
@@ -717,7 +762,7 @@ function fillLibrary() {
     const row=make('div','entry');
     const choose=make('button','choose'+(saved===song?' active':''));
     const title=make('span','',item.name);
-    const details=[meta?.artist,inCatalog?bookHint(meta):'',inCatalog && meta?.id===17?'v3':'',
+    const details=[meta?.artist,inCatalog?bookHint(meta):'',inCatalog && meta?.id===17?'v3':'',inCatalog && meta?.lyrics?'Есть слова':'',
       !inCatalog && item.note?'По аудио':'',saved?.capo?'Капо '+saved.capo:''].filter(Boolean).join(' · ');
     if (details) title.append(make('small','',details));
     choose.append(title,make('strong','',saved ? Music.transpose(saved.source,saved.shift,saved.spell).target :
@@ -798,13 +843,15 @@ $('bulkFile').onchange=async e=>{
           report(percent);
           await new Promise(resolve=>setTimeout(resolve,0));
         })).raw;
-      } else text=await readTextFile(file);
+    } else text=await readTextFile(file);
+      const embedded=isAudio ? await Songs.fileLyrics(file) : '';
       for(const raw of text.split(/^\s*\{(?:new_song|ns)\}\s*$/im)) {
         const parsed=Music.parse(raw);
         if (!parsed.chords.length || known.has(raw.trim())) continue;
         const name=parsed.title||file.name.replace(/\.[^.]+$/,'');
         const entry=matchBook(name);
-        added.push({id:stamp+'-'+added.length,book:entry?.id,name:isAudio&&entry?entry.name:name,raw,
+        added.push({id:stamp+'-'+added.length,book:entry?.id,name:isAudio&&entry?entry.name:name,
+          raw:Songs.withLyrics(raw,embedded||entry?.lyrics),tempo:entry?.tempo,
           shift:preferred(entry,parsed.key),spell:'auto',source:parsed.key,note:isAudio?'Автоподбор по аудио · проверьте на слух':undefined});
         if(isAudio) audioCount++;
         known.add(raw.trim());
@@ -852,9 +899,11 @@ $('audioFile').onchange=async e=>{
       return;
     }
     if($('raw').value!==initial) {status.textContent='Вы изменили текст во время разбора. Изменения сохранены в редакторе.';return;}
-    $('raw').value=(initial.trim()?initial.trimEnd()+'\n\n':'')+result.raw;
     if(!$('name').value.trim()) $('name').value=file.name.replace(/\.[^.]+$/,'');
     if(!bookEntry && creating) bookEntry=matchBook($('name').value);
+    const words=await Songs.fileLyrics(file)||draftLyrics||bookEntry?.lyrics;
+    if(id!==analysisId || $('raw').value!==initial) return;
+    $('raw').value=(initial.trim()?initial.trimEnd()+'\n\n':'')+Songs.withLyrics(result.raw,words);
     manualKey=!!initial.trim();
     audioDraft=true;
     inspect();

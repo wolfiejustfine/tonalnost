@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="tonality-version" content="27f611f544af779d">
+<meta name="tonality-version" content="689aa08a40dae276">
 <link rel="manifest" href="./app.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Тональность</title>
@@ -787,44 +787,27 @@ svg { display:block; flex:none }
 svg.ico { width:20px; height:20px }
 i[data-icon] { display:inline-flex; align-items:center; justify-content:center; pointer-events:none }
 .frame { width:min(1160px,93%); margin:auto }
-.mast { background:#fff; border-bottom:1px solid var(--edge) }
-.bar,nav,.brand,.heading,.actions,.keys,.adjust,.signs,.segments,.footer,.analysis,.entry { display:flex; align-items:center }
-.bar,.heading,.adjust,.signs,.analysis { justify-content:space-between }
-.bar { height:80px }
-.brand { gap:12px; font-weight:700; font-size:25px; letter-spacing:-1.1px; color:#202023 }
-.brand svg { width:37px }
-.brand>div { line-height:1.04 }
-#install { display:flex; min-height:24px; color:var(--muted); font-size:14px; font-weight:500; text-align:left; line-height:1.25; border-radius:4px; white-space:nowrap; gap:4px }
-#install:hover { color:var(--warm); text-decoration:underline; text-underline-offset:3px }
-#install[data-state="ok"]:before { content:'✓'; color:var(--warm); font-weight:700 }
-#install[data-state="error"] { color:var(--warm) }
+.heading,.actions,.keys,.adjust,.signs,.segments,.footer,.analysis,.entry { display:flex; align-items:center }
+.heading,.adjust,.signs,.analysis { justify-content:space-between }
 #installation ol { padding-left:1.35em; margin:18px 0 0 }
 #installation li { padding-left:4px; margin-bottom:10px }
 #installation li::marker { color:var(--warm); font-weight:700 }
 #installation p:last-child { margin-bottom:0 }
 #qrCode { margin:16px auto; max-width:192px; background:white }
 #qrCode svg { width:100%; height:auto; fill:#101010 }
-#openSite { color:var(--warm); text-underline-offset:3px; font-weight:600 }
+#openSite { color:var(--warm); text-underline-offset:3px; font-weight:600; display:inline-flex; align-items:center; min-height:44px }
 .backup-tools { display:flex; gap:6px 12px; flex-wrap:wrap; justify-content:space-between; margin-top:18px; border-top:1px solid var(--edge); padding-top:8px }
 .backup-tools .link { min-height:44px }
 #libraryStatus { margin:4px 0 0; color:var(--ink) }
 @media (max-width:650px) {
-  #install { font-size:12px; min-height:24px; margin-bottom:-3px; letter-spacing:-.15px }
-  .brand { white-space:nowrap }
   #installation li { font-size:15px }
 }
-@media (max-width:390px) {
-  #install { font-size:11.5px; letter-spacing:-.2px }
-}
-nav { gap:18px }
-#library .phone-label { display:none }
 .btn { padding:0 18px; min-height:44px; font-size:15px; border-radius:12px; font-weight:600 }
 .btn.primary { color:#fff; background:var(--action) }
 .btn.primary:hover:not(:disabled),.step:hover:not(:disabled) { background:#434346 }
 .btn.plain:hover,.icon:hover,.actions button:not(:disabled):hover { background:#f5f5f5; color:var(--action) }
 .icon { height:36px; width:36px; color:#656568; flex:none }
-#help .ico { width:23px; height:23px }
-.workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(366px,31vw,380px); gap:26px; align-items:start; padding:32px 0 64px }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(366px,31vw,380px); gap:26px; align-items:start; padding:16px 0 64px }
 .tools { grid-column:2; grid-row:1; position:sticky; top:20px; display:grid; gap:20px; min-width:0 }
 .panel { background:#fff; border:1px solid var(--edge); border-radius:20px }
 .sheet { grid-column:1; grid-row:1; min-width:0; --pad:38px }
@@ -842,7 +825,6 @@ h1 { flex:1; min-width:0; overflow-wrap:anywhere; font:600 clamp(25px,2.4vw,32px
 .actions:after { content:''; position:absolute; left:8px; right:8px; bottom:0; border-bottom:1px solid var(--edge) }
 .actions button { font-size:14px; height:36px; padding:0 8px; flex:none; position:relative }
 .actions .ico { height:18px; width:18px }
-#copy { margin-right:3px }
 #smaller,#bigger { font-weight:600; font-size:16px; letter-spacing:-.6px }
 .flex { flex:1 }
 .sep { width:1px; background:var(--edge); height:22px; margin:0 6px }
@@ -935,7 +917,7 @@ textarea { resize:vertical; height:clamp(150px,33dvh,410px); min-height:120px; w
 .choose.active,.choose:hover { background:var(--selection) }
 #confirmRemove { background:#a43b1d }
 #toast { position:fixed; z-index:10; bottom:22px; left:50%; transform:translateX(-50%); padding:12px 22px; background:#232325; color:white; border-radius:12px; text-align:center; width:max-content; max-width:93vw; font-size:15px; box-shadow:0 4px 20px #0002 }
-body.reading .mast,body.reading .tools,body.reading .listen,body.reading .actions> :is(#edit,#print,#copy,#download) { display:none }
+body.reading .tools,body.reading .listen,body.reading .actions> :is(#edit,#more,#new,#library) { display:none }
 body.reading .workspace { display:block; padding:12px 0; max-width:910px }
 body.reading .actions { position:sticky; top:0; z-index:2; background:white; min-height:54px }
 body.reading #score { font-size:24px }
@@ -947,11 +929,10 @@ body.reading #score { font-size:24px }
   .tools .panel { padding:22px }
   .sheet { --pad:27px }
   .actions { gap:2px }
-  #copy span { display:none }
   .keys { gap:10px }
 }
 @media (max-width:900px) {
-  .workspace { display:flex; flex-direction:column; padding:20px 0 32px; max-width:740px; gap:16px }
+  .workspace { display:flex; flex-direction:column; padding:10px 0 32px; max-width:740px; gap:16px }
   .sheet,.tools { width:100% }
   .tools { display:contents }
   .knobs,.listen { width:100% }
@@ -961,25 +942,11 @@ body.reading #score { font-size:24px }
   .signs { grid-column:1/-1; margin:0; padding-top:10px }
   .keys { margin:7px 0 14px }
   .adjust { padding-top:20px }
-  .bar { height:70px }
-  nav { gap:6px }
-  .brand { font-size:22px; gap:9px }
-  .brand svg { width:32px }
   .actions { gap:5px }
   #piano { max-width:480px; height:94px; margin-inline:0 }
 }
 @media (max-width:650px) {
-  .brand { font-size:19px; letter-spacing:-.85px; gap:6px }
-  .brand svg { width:26px }
-  .bar { height:62px }
-  #library span,#copy span { display:none }
-  #library { padding:0; width:34px }
-  #help { width:30px }
-  #help .ico { width:20px; height:20px }
-  nav { gap:4px }
-  #new { min-height:44px; padding:0 11px; font-size:13px; gap:4px; border-radius:12px }
-  #new .ico { width:17px; height:17px }
-  .workspace { padding-top:13px; gap:12px }
+  .workspace { padding-top:8px; gap:8px }
   .panel { border-radius:16px }
   .tools .panel { padding:14px 17px }
   .knobs { grid-template-columns:1fr 1fr; column-gap:14px; row-gap:8px }
@@ -1004,7 +971,7 @@ body.reading #score { font-size:24px }
   .actions { min-height:48px; gap:2px; margin-inline:calc(var(--pad) - 6px) }
   .actions button { padding:0 8px; min-height:40px; font-size:13px }
   .actions #smaller,.actions #bigger,.actions #stage { min-width:40px }
-  .actions button:first-child { gap:5px }
+
   .sep { margin:0 3px }
   #score { padding:20px 0; font-size:16px }
   .label { font-size:14px }
@@ -1019,21 +986,16 @@ body.reading #score { font-size:24px }
   .frame { width:95% }
   .sheet { --pad:14px }
   .actions { gap:0 }
-  #new { padding:0 8px }
-  .brand { font-size:17px }
-  nav { gap:1px }
-  #library { width:30px }
   .sep { margin:0 1px }
 }
 @media (max-width:370px) {
-  #edit span { display:none }
+
 }
 @media (max-width:374px) {
   #piano { flex-direction:column; height:150px; margin-inline:0 }
   .octave+.octave { border-top:3px solid #202023 }
 }
 @media (max-width:350px) {
-  .brand svg,#new .ico { display:none }
   .actions button { padding:0 8px }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -1042,8 +1004,8 @@ body.reading #score { font-size:24px }
 }
 @media screen and (prefers-color-scheme:dark) {
   :root { color-scheme:dark; --paper:#121213; --ink:#f6f6f6; --muted:#bdbdbf; --edge:#38383a; --warm:#ff9e74; --action:#ffab78; --selection:#37312e }
-  .mast,.panel,dialog,body.reading .actions { background:#202022 }
-  .brand,.link,.actions,.icon,dialog p { color:#dedee0 }
+  .panel,dialog,body.reading .actions { background:#202022 }
+  .link,.actions,.icon,dialog p { color:#dedee0 }
   .btn.primary,.step { background:#ffa56e; color:#1b1816 }
   .btn.primary:hover:not(:disabled),.step:hover:not(:disabled) { background:#ffbc94 }
   .btn.plain:hover,.icon:hover,.actions button:not(:disabled):hover,.segments button[aria-pressed=true] { background:#363638; color:var(--ink) }
@@ -1061,8 +1023,7 @@ body.reading #score { font-size:24px }
 @media screen and (max-width:900px) {
   html { -webkit-text-size-adjust:100%; scroll-padding-block:60px 100px }
   body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right); padding-bottom:calc(76px + env(safe-area-inset-bottom)) }
-  .mast { padding-top:env(safe-area-inset-top) }
-  body.reading .workspace { padding-top:env(safe-area-inset-top) }
+  .workspace,body.reading .workspace { padding-top:calc(8px + env(safe-area-inset-top)) }
   body.reading .actions { top:env(safe-area-inset-top) }
   #quick { position:fixed; z-index:5; bottom:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; margin:auto; max-width:540px; padding:9px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); background:white; border-top:1px solid var(--edge); box-shadow:0 -4px 12px #0000000a }
   #quick .step { height:46px; width:60px }
@@ -1097,19 +1058,15 @@ body.reading #score { font-size:24px }
   #quick { background:#202022 }
 }
 @media screen and (min-width:391px) and (max-width:650px) {
-  #library,#help { width:40px }
-  #library { flex-direction:column; gap:2px; width:44px }
-  #library .phone-label { display:block; font-size:11px; font-weight:500 }
-  .actions button:not(#edit) { min-width:42px }
+  .actions button:not(#edit) { min-width:40px }
   .actions { gap:0 }
-  .actions #copy { margin-right:0 }
+
   .actions .sep { margin:0 2px }
   .knobs .heading { height:26px }
   .segments button { height:34px }
   #score { padding-top:12px }
 }
 @media screen and (max-width:350px) {
-  .bar .icon { min-width:26px }
   #quick { padding-inline:10px }
   #quick .step { width:44px }
   #qkey { gap:6px }
@@ -1117,7 +1074,6 @@ body.reading #score { font-size:24px }
   .rawhead label,.rawhead button { font-size:13px }
 }
 @media screen and (min-width:701px) and (max-width:900px) and (max-height:520px) {
-  .bar { height:54px }
   .frame { width:97%; max-width:100% }
   .workspace { display:grid; grid-template-columns:minmax(0,1fr) 248px; align-items:start; gap:12px; padding:10px 0 }
   .sheet { grid-column:1; grid-row:1; --pad:18px }
@@ -1134,13 +1090,12 @@ body.reading #score { font-size:24px }
   h1 { font-size:25px }
   #tonic { min-height:36px }
   .actions { min-height:48px; gap:0 }
-  #copy span { display:none }
   #score { padding-top:10px }
 }
 @media print {
   @page { margin:14mm }
   :root { background:#fff; color:#000 }
-  .mast,.tools,.listen,.actions,#shapes,#tonic .ico,#toast,dialog { display:none!important }
+  .tools,.listen,.actions,#shapes,#tonic .ico,#toast,dialog { display:none!important }
   .workspace,.sheet { width:100%; display:block; padding:0; margin:0; border:none; box-shadow:none; --pad:0 }
   h1 { font-size:23pt }
   #tonic { margin:5px 0; padding:0 }
@@ -1310,24 +1265,141 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
   .workspace:has(.folded) .knobs { position:static }
 }
 
+
+/* Playback sits inside the score. Only this narrow row follows the music. */
+#transport {
+  display:flex; align-items:center; gap:9px; position:sticky; top:env(safe-area-inset-top,0px);
+  z-index:3; padding:7px var(--pad) 8px; background:var(--surface); isolation:isolate;
+}
+#transport button,.band-field { min-height:42px; border-radius:10px; font-size:15px; font-weight:600 }
+#transport button { padding:0 10px }
+#transport button:not(#play):not(:disabled):hover,.band-field:hover { background:var(--selection) }
+#transport #play { color:var(--surface); background:var(--action); min-width:105px; padding:0 13px }
+#play .ico,#playHere .ico { fill:currentColor; stroke-width:1.6 }
+#play[aria-pressed=true] .ico { stroke-width:5 }
+#rewind .ico { width:18px; height:18px }
+#more .ico { stroke-width:4 }
+#tempoOpen { font-variant-numeric:tabular-nums; gap:5px }
+#tempoOpen span { color:var(--muted); font-size:13px }
+#tempoOpen .ico,.band-field .ico { width:16px; height:16px }
+.band-field { position:relative; margin-left:auto; display:flex; align-items:center; color:var(--ink) }
+#band { font-size:16px; line-height:1.35; appearance:none; padding:0 28px 0 10px; min-height:44px; border-radius:9px; width:145px; color:inherit; font-weight:500; text-align:right; text-align-last:right }
+.band-field i { position:absolute; right:6px; top:50%; transform:translateY(-50%) }
+.progress-track { height:2px; position:absolute; bottom:0; left:var(--pad); right:var(--pad); background:var(--edge); overflow:hidden }
+#progress { width:100%; height:100%; background:var(--warm); transform:scaleX(0); transform-origin:0 50% }
+#score .harmony .current { background:var(--action); color:var(--surface); box-shadow:0 0 0 3px var(--action) }
+#score .harmony button { scroll-margin-block:145px }
+#missingWords { margin:8px var(--pad) 0 }
+#attachWords,#playHere { min-height:44px }
+#missingWords+#chartNote { margin-top:5px }
+#playHere { margin:8px 0 -7px }
+body.reading #transport { top:calc(54px + env(safe-area-inset-top,0px)) }
+body.reading #missingWords,body.reading #chartNote { display:none }
+body.performing { overflow-anchor:none }
+body.performing #toast { bottom:max(22px,env(safe-area-inset-bottom)) }
+#extra { width:min(92%,414px) }
+.menu-items { display:grid; margin:14px 0 0 }
+.menu-items button { justify-content:flex-start; min-height:47px; font-size:16px; font-weight:500; padding:0 10px; gap:12px; text-align:left }
+.menu-items button:hover { background:var(--selection); color:var(--warm) }
+.menu-items #install { color:var(--warm); border-top:1px solid var(--edge); border-radius:0; margin-top:6px; padding-left:10px }
+.menu-items #install[data-state="ok"]:before { content:'✓'; font-weight:700 }
+.speed-head { gap:12px; margin:20px 0 7px }
+#speed strong { font-variant-numeric:tabular-nums; color:var(--warm) }
+#speed input { width:100%; min-width:0; min-height:44px; accent-color:var(--warm); cursor:pointer }
+.speed-controller { gap:12px }
+.speed-controller button { min-width:44px; height:44px; color:var(--action); background:var(--selection) }
+#speed select { min-width:88px; min-height:44px }
+#speed p { margin:6px 0 12px; font-size:14px }
+#speed .footer { margin-top:18px; justify-content:space-between }
+#defaultTempo { padding-inline:4px }
+#lyricsInfo { display:block; margin-top:13px; font-weight:400; color:var(--muted) }
+#lyricsText { white-space:pre-wrap; font:16px/1.5 var(--ui); overflow-wrap:anywhere; min-height:140px; height:42dvh }
+#urlValue { width:100%; display:block; margin-top:8px; border:1px solid var(--edge); border-radius:9px; min-height:46px; padding-inline:12px; font-weight:400; font-size:16px; background:var(--paper) }
+#urlMessage,#lyricStatus { color:var(--warm) }
+#pasteLink { min-height:40px; align-self:flex-start }
+#pasteLink+.field { margin-top:4px }
+#bookWords { min-height:36px }
+#libraryUrl { order:1; color:var(--warm); min-width:44px; height:44px }
+#bulk { order:2 }
+#extra #help { width:100% }
+.actions #library { color:var(--warm) }
+.actions .sep { margin-inline:4px }
+.actions .ico { flex:none }
+#transport:before { content:''; position:absolute; bottom:100%; left:0; right:0; height:env(safe-area-inset-top); background:var(--surface) }
+@media screen and (max-width:1080px) {
+  #edit span,#more span { display:none }
+  .actions { gap:0 }
+  #transport { gap:5px }
+  #transport #play { min-width:44px }
+}
+@media screen and (max-width:650px),screen and (min-width:701px) and (max-width:900px) and (max-height:520px) {
+  .actions button { padding:0 7px; min-width:38px; gap:5px; font-size:14px }
+  #new span,#play span { display:none }
+  #transport { padding-block:5px 6px; gap:4px; justify-content:space-between }
+  #transport button { padding:0 7px; min-height:44px }
+  #transport #play { padding:0; width:50px; min-width:44px }
+  #transport #rewind { min-width:40px; padding:0 5px }
+  #band { width:124px; padding:0 23px 0 3px; font-size:16px; letter-spacing:-.4px }
+  #tempoOpen { gap:4px }
+  #tempoOpen span { font-size:12px }
+  #extra { padding-bottom:12px }
+  .bottom-tools .btn { padding-inline:8px }
+  #bulk { gap:4px }
+}
+@media screen and (max-width:390px) {
+  .actions button { min-width:33px; padding-inline:5px; font-size:13px }
+  #transport { gap:0 }
+  #tempoOpen .ico,.actions .sep,#bulk .ico { display:none }
+  #transport #play { width:45px }
+  #band { width:116px; padding-right:21px; font-size:15px }
+  #libraryUrl { min-width:36px }
+  #add { font-size:13px; padding-inline:9px; gap:3px }
+}
+@media screen and (max-width:350px) {
+  #transport #tempoOpen { padding-inline:3px }
+  #tempoOpen span { font-size:11px }
+  #transport #rewind { min-width:32px }
+  .actions button { padding-inline:4px; min-width:31px }
+  #library { font-size:12px; gap:3px }
+  #band { font-size:14px; width:111px }
+  #editor .rawhead { line-height:1.15 }
+  #speed .footer { gap:5px }
+  #speed .btn { font-size:13px }
+  #lyricsDialog .btn { padding-inline:8px }
+}
+@media print {
+  #transport,#missingWords { display:none!important }
+  #score .harmony .current { color:inherit; background:none; box-shadow:none }
+}
+
+
+body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden }
+#extra #install { font-size:16px; min-height:46px; gap:12px }
+#speed .speed-head strong { white-space:nowrap }
+#collection #add { gap:5px }
+#collection #libraryUrl { min-width:max-content; padding:0 2px }
+@media (max-width:520px) {
+  #collection #add span { display:none }
+  #collection .bottom-tools { gap:5px }
+}
+@media (max-width:375px) {
+  #collection #libraryUrl .ico,#collection #bulk .ico { display:none }
+  #collection #add { padding-inline:7px }
+}
+@media (max-width:350px) {
+  #collection #add .ico { display:none }
+  #collection #libraryUrl { padding:0 }
+  #speed .speed-head { gap:5px }
+  #speed .speed-head label { font-size:14px }
+}
+
 </style>
 </head>
 <body>
-<header class="mast"><div class="frame bar">
-  <div class="brand">
-    <svg viewBox="0 0 42 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round">
-      <path d="M4 16v8M12.5 9v20M29.5 12v15M38 16v5"/><path d="M21 4v30" stroke="#e26537"/>
-    </svg><div>Тональность<button id="install" aria-haspopup="dialog">Установить на iPhone</button></div>
-  </div>
-  <nav aria-label="Песни">
-    <button id="library" class="btn plain" title="Песенник" aria-label="Песенник" data-icon="books"><span>Песенник</span><span class="phone-label">Песни</span></button>
-    <button id="new" class="btn primary" data-icon="plus">Новая песня</button>
-    <button id="help" class="icon" data-icon="help" title="Как пользоваться" aria-label="Как пользоваться"></button>
-  </nav>
-</div></header>
 <section id="empty" class="frame panel" hidden>
   <h2>Добавьте первую песню</h2>
   <p>Вставьте текст с аккордами или откройте файл.</p>
+  <button id="emptyLibrary" class="btn plain" data-icon="books">Песенник</button>
   <button id="emptyNew" class="btn primary" data-icon="plus">Новая песня</button>
   <button id="example" class="btn plain">Открыть пример</button>
 </section>
@@ -1378,15 +1450,35 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
     </div>
     <button id="playHint" class="link" hidden></button>
     <div class="actions">
+      <button id="library" title="Песенник" aria-label="Песенник" data-icon="books">Песни</button>
+      <button id="new" title="Новая песня" aria-label="Новая песня" data-icon="plus"><span>Новая</span></button>
       <button id="edit" title="Изменить исходный текст" aria-label="Изменить" data-icon="edit"><span>Изменить</span></button>
-      <button id="copy" title="Скопировать текст с аккордами" aria-label="Копировать" data-icon="copy"><span>Копировать</span></button>
-      <button id="download" data-icon="download" title="Скачать TXT" aria-label="Скачать TXT"></button>
-      <button id="print" data-icon="print" title="Печать или сохранение в PDF" aria-label="Печать"></button>
+      <button id="more" title="Действия с песней и установка" aria-label="Ещё" data-icon="more"><span>Ещё</span></button>
       <div class="flex"></div>
       <button id="smaller" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
       <button id="bigger" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
       <span class="sep"></span>
       <button id="stage" data-icon="expand" title="Режим чтения" aria-label="Режим чтения"></button>
+    </div>
+    <div id="transport" role="group" aria-label="Прокрутка и сопровождение">
+      <button id="play" aria-label="Начать прокрутку" title="Play · Начать прокрутку" data-icon="play"><span>Играть</span></button>
+      <button id="rewind" data-icon="rewind" title="К началу песни" aria-label="К началу песни"></button>
+      <button id="tempoOpen" aria-haspopup="dialog" title="Скорость прокрутки, темп и громкость">
+        <strong id="bpm"></strong><span>BPM</span><i data-icon="down"></i>
+      </button>
+      <label class="band-field" title="Сопровождение">
+        <select id="band" aria-label="Сопровождение">
+          <option value="off">Без звука</option>
+          <option value="bass">Бас</option>
+          <option value="drums">Ритм</option>
+          <option value="both">Бас и ритм</option>
+        </select>
+        <i data-icon="down"></i>
+      </label>
+      <div class="progress-track"><div id="progress"></div></div>
+    </div>
+    <div id="missingWords" hidden>
+      <button id="attachWords" class="link accent" data-icon="plus">Добавить слова</button>
     </div>
     <p id="chartNote" hidden></p>
     <div id="score" role="group" aria-label="Текст с аккордами"></div>
@@ -1397,12 +1489,59 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
   <button id="qkey" data-icon="sound" title="Послушать тональность"><strong></strong><span></span></button>
   <button id="qup" class="step" data-icon="plus" aria-label="Выше на полтона"></button>
 </div>
+<dialog id="extra" aria-labelledby="extraTitle">
+  <div class="heading"><h2 id="extraTitle">Ещё</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <div class="menu-items">
+    <button id="addByUrl" data-icon="chain">Добавить по ссылке</button>
+    <button id="shareSong" data-icon="upload">Ссылка на эту песню</button>
+    <button id="lyricsOpen" data-icon="words">Слова песни</button>
+    <button id="copy" data-icon="copy">Копировать с аккордами</button>
+    <button id="download" data-icon="download">Скачать TXT</button>
+    <button id="print" data-icon="print">Печать или PDF</button>
+    <button id="help" data-icon="help">Как пользоваться</button>
+    <button id="install" data-icon="download" aria-haspopup="dialog">Установить на iPhone</button>
+  </div>
+</dialog>
+<dialog id="speed" aria-labelledby="speedTitle">
+  <div class="heading"><h2 id="speedTitle">Прокрутка и звук</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <div class="heading speed-head"><label for="tempo">Скорость прокрутки</label><strong id="tempoValue"></strong></div>
+  <div class="heading speed-controller">
+    <button id="slower" data-icon="minus" aria-label="Медленнее"></button>
+    <input id="tempo" type="range" min="35" max="200" step="1">
+    <button id="faster" data-icon="plus" aria-label="Быстрее"></button>
+  </div>
+  <div class="heading speed-head"><label for="beats">Долей на аккорд</label>
+    <select id="beats"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select>
+  </div>
+  <p id="pace"></p>
+  <div class="heading speed-head"><label for="gain">Громкость сопровождения</label><strong id="gainValue"></strong></div>
+  <input id="gain" type="range" min="0" max="100">
+  <p>Прокрутка следует за аккордами. Уменьшите темп, чтобы замедлить её. Если нужно начать с другой строки, нажмите на её аккорд.</p>
+  <div class="footer"><button id="defaultTempo" class="btn plain">Сбросить темп</button><button class="btn primary" data-close>Готово</button></div>
+</dialog>
+<dialog id="urlDialog" aria-labelledby="urlTitle">
+  <form id="urlForm">
+    <div class="heading"><h2 id="urlTitle">Добавить по ссылке</h2><button type="button" class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+    <label class="field">Ссылка на песню<input id="urlValue" type="url" required inputmode="url" placeholder="https://…" autocapitalize="off" autocomplete="off"></label>
+    <p>Подойдёт ссылка из «Тональности», ссылка из PDF или прямая ссылка на ваш файл TXT или ChordPro. Из PDF откроется сохранённый подбор, если он уже есть на устройстве.</p>
+    <p id="urlMessage" role="status" hidden></p>
+    <div class="footer"><button class="btn plain" type="button" id="urlManual" hidden>Вставить текст</button><button id="urlSave" class="btn primary">Добавить</button></div>
+  </form>
+</dialog>
+<dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
+  <div class="heading"><h2 id="lyricsTitle">Слова песни</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <label for="lyricsText" id="lyricsInfo"></label>
+  <textarea id="lyricsText" placeholder="Вставьте слова по строкам" aria-labelledby="lyricsTitle"></textarea>
+  <p id="lyricStatus" role="status" hidden></p>
+  <div class="footer"><button class="btn plain" type="button" data-close>Закрыть</button><button class="btn primary" id="lyricsSave">Добавить слова</button></div>
+</dialog>
 <dialog id="editor" aria-labelledby="editTitle">
   <form id="songform">
     <div class="heading"><h2 id="editTitle"></h2><button class="icon" type="button" data-close data-icon="close" aria-label="Закрыть"></button></div>
     <div class="edit-body">
+    <button id="pasteLink" class="link accent" data-icon="chain" type="button">Добавить по ссылке</button>
     <label class="field">Название песни<input id="name" type="text" maxlength="160" placeholder="Можно оставить пустым" autocomplete="off"></label>
-    <div id="fromBook" hidden><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Ссылка из PDF ↗</a></div>
+    <div id="fromBook" hidden><button class="link accent" type="button" id="bookWords" hidden>Слова песни</button><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Ссылка из PDF ↗</a></div>
     <div class="heading rawhead"><label for="raw">Текст с аккордами</label>
       <div><button class="link" type="button" data-icon="sound" id="audioImport">Из аудио</button>
       <button class="link" type="button" data-icon="upload" id="import">Из файла</button></div>
@@ -1411,7 +1550,7 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
     </div>
     <p id="audioStatus" role="status" hidden></p>
     <textarea id="raw" aria-describedby="hint" wrap="off" spellcheck="false" placeholder="Вставьте сюда песню…"></textarea>
-    <p id="hint">Аккорды можно поставить над словами или вписать в текст в квадратных скобках, например [Am]слово. Подходит и запись **Am Dm E** перед строкой.</p>
+    <p id="hint">Поставьте аккорды над словами или впишите их в текст, например [Am]слово. Можно вставить ссылку из «Тональности».</p>
     <div class="analysis">
       <span id="count" aria-live="polite"></span>
       <label>Исходная тональность <select id="editkey"></select></label>
@@ -1431,7 +1570,7 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
     <ol>
       <li>В Safari нажмите «Поделиться» и выберите «На экран Домой».</li>
       <li>Если есть переключатель «Открыть как веб-приложение», включите его. Нажмите «Добавить».</li>
-      <li>Откройте «Тональность» с экрана «Домой» при включённом интернете. Дождитесь надписи «Доступно офлайн» под названием.</li>
+      <li>Запустите приложение с экрана «Домой» при включённом интернете. Загляните в меню «…» и дождитесь надписи «Доступно офлайн».</li>
     </ol>
     <p>Добавляйте песни уже в установленном приложении. У него своя библиотека.</p>
   </div>
@@ -1451,7 +1590,8 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
   <p id="bookDescription"></p>
   <div id="entries" aria-label="Список песен"></div>
   <div class="heading bottom-tools">
-    <button id="add" class="btn primary" data-icon="plus">Новая песня</button>
+    <button id="libraryUrl" aria-label="Добавить по ссылке" title="Добавить по ссылке" class="link accent" data-icon="chain">По ссылке</button>
+    <button id="add" class="btn primary" data-icon="plus" aria-label="Новая песня">Новая<span>песня</span></button>
     <button id="bulk" class="link" data-icon="upload">Аудио и TXT</button>
     <input id="bulkFile" hidden multiple type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.txt,.cho,.chopro,.pro,.crd,.md,.chordpro,text/plain">
   </div>
@@ -1495,6 +1635,7 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
     </div>
   </div>
   <p class="legend">Слева толстая струна. × — пропустить, ○ — открытая. Пальцы от 1 (указательный) до 4 (мизинец).</p>
+  <button class="link accent" id="playHere" data-icon="play">Играть отсюда</button>
   <details id="substitution">
     <summary>Заменить аккорд в песне</summary>
     <form id="replaceChord">
@@ -1506,6 +1647,9 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="heading"><h2 id="guideTitle">Как подобрать тональность</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <h3>Как играть под прокрутку</h3>
+  <p>Нажмите ▶ для запуска. Эта же кнопка ставит песню на паузу. Нажмите на BPM для выбора темпа, количества долей на аккорд и громкости. Настройки и тональность запоминаются для каждой песни на этом устройстве.</p>
+  <p>Вместо «Без звука» выберите «Бас», «Ритм» или «Бас и ритм». Аккомпанемент идёт в заданном темпе по аккордам песни. Микрофон не нужен. Если сбились, нажмите на аккорд в тексте и выберите «Играть отсюда».</p>
   <h3>Если петь высоко</h3>
   <p>Нажмите «−», послушайте первый аккорд и спойте самую высокую фразу. Каждое нажатие опускает песню на полтона. Если петь низко, нажмите «+». Можно использовать и клавиши − и +.</p>
   <h3>Если уже знаете свою тональность</h3>
@@ -1516,7 +1660,7 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
   <h3>Как играть проще</h3>
   <p>«Упростить» подберёт лад каподастра, чтобы сохранить высоту голоса. Без каподастра можно перенести всю песню ниже. «Схемы» показывают аппликатуры от каподастра или верхнего порожка.</p>
   <p>Нажмите на аккорд в тексте или списке, чтобы услышать его, посмотреть, как зажать струны, или заменить аккорд во всей песне. С клавиатуры выбирайте аккорды и клавиши пианино стрелками и нажимайте пробел. Динамик у названия играет основной аккорд тональности.</p>
-  <p>В режиме чтения оставлены только текст, аккорды и настройки размера. Нажмите Esc для выхода.</p>
+  <p>В режиме чтения доступны прокрутка, аккорды и размер текста. Нажмите Esc для выхода.</p>
 </dialog>
 <dialog id="remove" aria-labelledby="removeTitle">
   <h2 id="removeTitle">Удалить песню?</h2><p id="removeText"></p>
@@ -2030,7 +2174,116 @@ const DetectAudio=(()=>{
 })();
 if (typeof module!=='undefined') module.exports=DetectAudio;
 
-const catalog = [{"id":1,"name":"Лететь"},{"id":2,"name":"От заката до рассвета","artist":"Место встречи","url":"https://amdm.ru/akkordi/mesto_vstrechi/5040/ot_zakata_do_rassveta/"},{"id":3,"name":"Выхода нет","artist":"Сплин","url":"https://amdm.ru/akkordi/splin/121655/vyhoda_net/"},{"id":4,"name":"Сансара","artist":"Баста","url":"https://amdm.ru/akkordi/basta/159636/sansara/"},{"id":5,"name":"Люби меня люби","artist":"Гречка","url":"https://amdm.ru/akkordi/grechka/163159/lyubi_menya_lyubi/"},{"id":6,"name":"Дорога в облака","artist":"Браво","url":"https://amdm.ru/akkordi/bravo/97301/doroga_v_oblaka/"},{"id":7,"name":"Проклятый старый дом","artist":"Король и Шут","url":"https://amdm.ru/akkordi/korol_i_shut/1034/proklyatyy_staryy_dom/"},{"id":8,"name":"House of the Rising Sun"},{"id":9,"name":"Песня друзей","artist":"Бременские музыканты","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/23138/bremenskie_muzykanty_pesnya_druzey/"},{"id":10,"name":"Медведица","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/24025/medvedica/"},{"id":11,"name":"Утекай","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/3106/utekay/"},{"id":12,"name":"Rape Me"},{"id":13,"name":"Heart Shaped Box","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/heart-shaped-box-chords-53240","shift":-5,"target":"B"},{"id":14,"name":"Duck Tales","artist":"Darren Criss","url":"https://tabs.ultimate-guitar.com/tab/darren-criss/duck-tales-chords-1102216"},{"id":15,"name":"Прекрасное далёко","artist":"Гостья из будущего","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/3018/gostya_iz_budushchego_prekrasnoe_dalyoko/","shift":-4,"target":"Gm"},{"id":16,"name":"Как жизнь без весны","artist":"Гардемарины, вперёд!","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/"},{"id":17,"name":"In the End","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/in-the-end-chords-906380","shift":-2,"source":"Ebm","note":"Подбор по записи · версия из PDF может отличаться","raw":"[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |"},{"id":18,"name":"Why Don’t You Get a Job?","artist":"The Offspring","url":"https://tabs.ultimate-guitar.com/tab/the-offspring/why-dont-you-get-a-job-chords-716585"},{"id":19,"name":"Сид и Ненси"},{"id":20,"name":"Omen","artist":"The Prodigy","url":"https://tabs.ultimate-guitar.com/tab/the-prodigy/omen-tabs-803638"},{"id":21,"name":"Smells Like Teen Spirit","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883"},{"id":22,"name":"I Hate Everything About You","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/i-hate-everything-about-you-chords-1049444","shift":-4,"target":"Cm"},{"id":23,"name":"Чёрная луна","url":"https://tabs.ultimate-guitar.com/tab/2415803","shift":-6,"target":"C#m"},{"id":24,"name":"What I’ve Done","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/what-ive-done-chords-746410","shift":-7,"target":"Am"},{"id":25,"name":"Frozen — Let It Go","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/frozen-let-it-go-chords-1445224","shift":5,"target":"Am"},{"id":26,"name":"Further on Up the Road","artist":"Johnny Cash","url":"https://tabs.ultimate-guitar.com/tab/johnny-cash/further-on-up-the-road-chords-409706"},{"id":27,"name":"Кончится лето","url":"https://tabs.ultimate-guitar.com/tab/2411825"},{"id":28,"name":"Северный ветер","artist":"Линда","url":"https://ukula.ru/singer/99394-linda-severnyy-veter.html","target":"Cm"},{"id":29,"name":"The Diary of Jane","trial":-1,"artist":"Breaking Benjamin","url":"https://tabs.ultimate-guitar.com/tab/breaking-benjamin/the-diary-of-jane-chords-730091","source":"Bbm","note":"Подбор по записи · лоу-фай кавер","raw":"[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |"},{"id":30,"name":"Королевна"},{"id":31,"name":"Дракон"},{"id":32,"name":"Двери Тамерлана","artist":"Мельница","url":"https://akkords.pro/songs/melnitsa/dveri-tamerlana/"},{"id":33,"name":"Around the World (La La La La La)","artist":"ATC","url":"https://tabs.ultimate-guitar.com/tab/atc-a-touch-of-class/around-the-world-la-la-la-la-la-chords-1751493"},{"id":34,"name":"Roulette","artist":"System of a Down","url":"https://tabs.ultimate-guitar.com/tab/system-of-a-down/roulette-chords-948592"},{"id":35,"name":"Fine Again","artist":"Seether","url":"https://tabs.ultimate-guitar.com/tab/seether/fine-again-chords-35763"},{"id":37,"name":"Russians","artist":"Sting","url":"https://tabs.ultimate-guitar.com/tab/sting/russians-chords-1498283","shift":-1,"target":"Bm"},{"id":38,"name":"We Will Rock You","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/we-will-rock-you-chords-1022937"},{"id":39,"name":"I Want to Break Free","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/i-want-to-break-free-chords-100919"},{"id":40,"name":"Jango","artist":"Django Unchained","url":"https://tabs.ultimate-guitar.com/tab/misc-soundtrack/django-unchained-theme-chords-1753358"},{"id":41,"name":"Той ден","artist":"Океан Ельзи","url":"https://187.amdm.ru/akkordi/okean_elzi/5614/toy_den/"},{"id":42,"name":"Moana — You’re Welcome","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/moana-youre-welcome-chords-1904336"},{"id":43,"name":"Искала","artist":"Земфира","url":"https://akkords.pro/songs/zemfira/iskala/"},{"id":44,"name":"Gone Forever","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/gone-forever-chords-977541","shift":5},{"id":45,"name":"Бобр","artist":"Слава Скрипка","url":"https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/"},{"id":46,"name":"Солнце Монако","artist":"Люся Чеботина","url":"https://86.amdm.ru/akkordi/lyusya_chebotina/187840/solnce_monako/"},{"id":47,"name":"Валет и дама","artist":"Король и Шут","url":"https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/"}];
+// File and link helpers. A shared chart lives in a URL fragment, not a server database.
+const Songs=((M)=>{
+  function text(chart) {
+    return chart.lines.filter(l=>l.kind==='lyrics' && l.text.trim()).map(l=>l.text.trim()).join('\n');
+  }
+  // Existing lyrics are never overwritten by automatic alignment. Spread words
+  // across the chord groups in order and retain section/time marks.
+  function withLyrics(raw,lyrics) {
+    if(!lyrics?.trim()) return raw;
+    const chart=M.parse(raw);
+    if(!chart.chords.length || text(chart)) return raw;
+    const words=lyrics.split(/\r?\n/).map(s=>s.trim()).filter(s=>s && !/^\[.*\]$/.test(s));
+    if(!words.length) return raw;
+    const lines=chart.lines.filter(l=>l.cells?.length);
+    const out=[];
+    let i=0;
+    for(const line of chart.lines) {
+      if(!line.cells?.length) {
+        if(line.kind==='label') out.push('['+line.text+']');
+        if(line.kind==='space') out.push('');
+        continue;
+      }
+      const from=Math.floor(i*words.length/lines.length);
+      const to=Math.floor(++i*words.length/lines.length);
+      const group=words.slice(from,to);
+      const symbols=line.cells.filter(c=>c.chord).map(c=>c.chord.raw);
+      if(!group.length || !symbols.length) {
+        out.push(M.plain({lines:[line]},c=>c.raw));
+        continue;
+      }
+      for(let j=0;j<group.length;j++) {
+        const a=Math.round(j*symbols.length/group.length),b=Math.round((j+1)*symbols.length/group.length);
+        const row=symbols.slice(a,b);
+        if(row.length) {
+          const step=Math.max(4,Math.floor(group[j].length/row.length));
+          out.push(row.map(c=>c.padEnd(Math.max(step,c.length+1))).join('').trimEnd());
+        }
+        out.push(group[j]);
+      }
+    }
+    const result=out.join('\n');
+    return M.parse(result).chords.length===chart.chords.length ? result : raw;
+  }
+  const cleanLyrics=s=>s.replace(/\0/g,'').replace(/\r\n?/g,'\n').replace(/^\s*\d+\.\s+/gm,'').replace(/^\[\d+:\d+(?:\.\d+)?\]\s*/gm,'').trim();
+  function id3(data) {
+    const bytes=new Uint8Array(data);
+    const str=(i,n)=>String.fromCharCode(...bytes.slice(i,i+n));
+    if(str(0,3)!=='ID3' || ![3,4].includes(bytes[3])) return '';
+    const read=(i,sync)=>bytes.slice(i,i+4).reduce((n,b)=>n*(sync?128:256)+b,0);
+    const end=Math.min(bytes.length,10+read(6,true));
+    for(let i=10;i+10<=end;) {
+      const tag=str(i,4), size=read(i+4,bytes[3]===4);
+      i+=10;
+      if(size<1 || i+size>end) break;
+      if(tag==='USLT' && size>6) {
+        const code=bytes[i], wide=code===1||code===2;
+        let pos=i+4;
+        for(;pos<i+size;pos+=wide?2:1) if(bytes[pos]===0 && (!wide||!bytes[pos+1])) {pos+=wide?2:1;break;}
+        const encoding=['windows-1252',bytes[pos]===254?'utf-16be':'utf-16le','utf-16be','utf-8'][code];
+        if(!encoding) return '';
+        const value=cleanLyrics(new TextDecoder(encoding).decode(bytes.slice(pos,i+size)));
+        if(value.split('\n').filter(l=>l.trim() && !/^\s*[\[(]/.test(l)).length>=2) return value;
+      }
+      i+=size;
+    }
+    return '';
+  }
+  async function fileLyrics(file) {
+    try{return id3(await file.slice(0,2097152).arrayBuffer());}catch{return '';}
+  }
+  function options(s) {
+    const prefs=s?.player||{};
+    const clip=(v,min,max,base)=>Number.isInteger(v)&&v>=min&&v<=max?v:base;
+    return {tempo:clip(prefs.tempo,35,200,clip(s?.tempo,35,200,78)),
+      beats:[1,2,3,4,6,8].includes(prefs.beats)?prefs.beats:4,
+      mode:['bass','both','drums'].includes(prefs.mode)?prefs.mode:'off',
+      volume:clip(prefs.volume,0,100,55)};
+  }
+  function encode(s) {
+    const {name,raw,source,shift,spell,capo,reduce,edits,tempo}=s;
+    const bytes=new TextEncoder().encode(JSON.stringify({name,raw,source,shift,spell,capo,reduce,edits,tempo,player:options(s)}));
+    if(bytes.length>80000) throw Error('size');
+    let body='';
+    for(const b of bytes) body+=String.fromCharCode(b);
+    return btoa(body).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  }
+  function decode(value) {
+    if(!/^[a-zA-Z0-9_-]{1,110000}$/.test(value)) throw Error('invalid');
+    const raw=atob(value.replaceAll('-','+').replaceAll('_','/'));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,ch=>ch.charCodeAt(0))));
+  }
+  function address(link) {
+    try {
+      const url=new URL(link);
+      if(!/^https?:$/.test(url.protocol) || url.username || url.password) return '';
+      return url.hostname.toLowerCase().replace(/^(?:www|\d+)\./,'')+decodeURIComponent(url.pathname).replace(/\/+$/,'').toLowerCase();
+    } catch { return ''; }
+  }
+  function lookup(link,list,library) {
+    const path=address(link);
+    if(!path) return {};
+    const entry=list.find(x=>x.url && address(x.url)===path);
+    const found=library.find(s=>(entry && s.book===entry.id) || (s.link && address(s.link)===path));
+    return {entry,found};
+  }
+  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup};
+})(typeof module!=='undefined'?require('./music.js'):Music);
+if(typeof module!=='undefined') module.exports=Songs;
+
+const catalog = [{"id":1,"name":"Лететь","lyrics":"Однажды он сказал\nТвой полет всего лишь сон!\nИ ты летать не стал\nСтал таким, как он\nИ по земле ходить\nНаучился, как ребенок ты\nНо все не мог забыть\nТой прозрачной высоты\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, все то, что жаль\n\nОднажды ты привык\nИ почти не стал мечтать\nНо только чей-то крик\nВдруг позвал летать\nИ поднял ты глаза\nВ высоту, где голоса плывут\nТам люди в не-, в небесах\nИ тебя с собой зовут\n\nПолететь по белому свету\nСтать одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставить все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, оставив все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь, лететь, лететь, лететь\nИ не думать, как приземлиться\nА у птиц свободе учиться\nЛететь, лететь, лететь, лететь\n\nНа-на-на-на-на-на-на-на\nЛететь куда-то вдаль\nНа-на-на-на-на-на-на-на\nОставив, все то, что жаль\n\nОднажды он сказал","artist":"Амега"},{"id":2,"name":"От заката до рассвета","artist":"Место встречи","url":"https://amdm.ru/akkordi/mesto_vstrechi/5040/ot_zakata_do_rassveta/"},{"id":3,"name":"Выхода нет","artist":"Сплин","url":"https://amdm.ru/akkordi/splin/121655/vyhoda_net/","lyrics":"Сколько лет прошло, всё о том же гудят провода\nВсё того же ждут самолёты\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nДолжен же растаять хоть кто-то\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nГде-то мы расстались, не помню в каких городах\nСловно это было в похмелье\nЧерез мои песни идут и идут поезда\nИсчезая в тёмном тоннеле\nЛишь бы мы проснулись в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nСколько лет пройдёт, всё о том же гудеть проводам\nВсё того же ждать самолётам\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nЛишь бы мы проснулись с тобой в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\nВыхода нет\nВыхода нет"},{"id":4,"name":"Сансара","artist":"Баста","url":"https://amdm.ru/akkordi/basta/159636/sansara/"},{"id":5,"name":"Люби меня люби","artist":"Гречка","url":"https://amdm.ru/akkordi/grechka/163159/lyubi_menya_lyubi/"},{"id":6,"name":"Дорога в облака","artist":"Браво","url":"https://amdm.ru/akkordi/bravo/97301/doroga_v_oblaka/"},{"id":7,"name":"Проклятый старый дом","artist":"Король и Шут","url":"https://amdm.ru/akkordi/korol_i_shut/1034/proklyatyy_staryy_dom/"},{"id":8,"name":"House of the Rising Sun"},{"id":9,"name":"Песня друзей","artist":"Бременские музыканты","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/23138/bremenskie_muzykanty_pesnya_druzey/"},{"id":10,"name":"Медведица","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/24025/medvedica/"},{"id":11,"name":"Утекай","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/3106/utekay/"},{"id":12,"name":"Rape Me"},{"id":13,"name":"Heart Shaped Box","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/heart-shaped-box-chords-53240","shift":-5,"target":"B"},{"id":14,"name":"Duck Tales","artist":"Darren Criss","url":"https://tabs.ultimate-guitar.com/tab/darren-criss/duck-tales-chords-1102216"},{"id":15,"name":"Прекрасное далёко","artist":"Гостья из будущего","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/3018/gostya_iz_budushchego_prekrasnoe_dalyoko/","shift":-4,"target":"Gm"},{"id":16,"name":"Как жизнь без весны","artist":"Гардемарины, вперёд!","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/","lyrics":"Как жизнь без весны, весна без листвы,\nЛиства без грозы и гроза без молнии,\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\n\nУвы, не предскажешь беду,\nЗови, я удар отведу.\nПусть голову сам за это отдам,\nГадать о цене не по мне, любимая.\n\nДороги любви у нас нелегки,\nЗато к нам добры белый мох и клевер.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой."},{"id":17,"name":"In the End","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/in-the-end-chords-906380","shift":-2,"source":"Ebm","note":"Слова из MP3 · расстановка аккордов примерная","raw":"[0:00 · Вступление]\n| Ebm | Db | B | Db |\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет]\nEbm\nIt starts with one One thing I don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo explain in due time All I know.\nEbm\nTime is a valuable thing\nDb\nWatch it fly by as the pendulum swings\nB\nWatch it count down ’till the end of the day\nDb\nThe clock ticks life away It’s so unreal\nEbm\nYou didn’t look out below\nDb\nWatch the time go right out the window\nB\nTrying to hold on. Didn’t even know, I wasted it all\nDb\nJust to watch you go\nEbm\nI kept everything inside\nDb\nAnd even know I tried It all fell apart\nB\nWhat it meant to be Will eventually be\nDb\nA memory of a time, when.\n\n[0:55 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[1:13 · Куплет]\nEbm\nOne thing, i don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo remind myself How I tried so hard.\nEbm\nIn spite the way you were mocking me\nDb\nActing like i was part of your property\nB\nRemembering all the times you fought with me\nDb\nI’m surprised it got so far\nEbm\nThings aren’t the way they were before\nDb\nYou wouldn’t even recognize me anymore\nB\nNot that you knew me back then\nDb\nBut it all comes back to me In the end.\nEbm\nYou kept everything inside\nDb\nAnd even know i tried it all fell apart\nB\nWhat it meant to me, will\nDb\nEventually, be a memory of a time when.\n\n[1:50 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[2:10 · Переход]\nEbm         Db\nI’ve put my trust in you\nB             Db\nPushed as far as I can go\nEbm     Db\nFor all this\nB                      Db\nThere’s only one thing you should know.\n\n[2:29 · Нарастание]\nEbm         Gb\nI’ve put my trust in you\nDb            B\nPushed as far as I can go\nEbm     Gb\nFor all this\nDb                     B\nThere’s only one thing you should know.\n\n[2:47 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[3:05 · Финал]\n| Ebm |","previous":"[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |","tempo":105},{"id":18,"name":"Why Don’t You Get a Job?","artist":"The Offspring","url":"https://tabs.ultimate-guitar.com/tab/the-offspring/why-dont-you-get-a-job-chords-716585"},{"id":19,"name":"Сид и Ненси"},{"id":20,"name":"Omen","artist":"The Prodigy","url":"https://tabs.ultimate-guitar.com/tab/the-prodigy/omen-tabs-803638"},{"id":21,"name":"Smells Like Teen Spirit","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883","lyrics":"Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's over-bored, and self-assured\nOh no, I know a dirty word\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nI'm worse at what I do best\nAnd for this gift, I feel blessed\nOur little group has always been\nAnd always will until the end\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nAnd I forget just why I taste\nOh yeah, I guess it makes me smile\nI found it hard, it's hard to find\nOh well, whatever, never mind\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido\n\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial"},{"id":22,"name":"I Hate Everything About You","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/i-hate-everything-about-you-chords-1049444","shift":-4,"target":"Cm"},{"id":23,"name":"Чёрная луна","url":"https://tabs.ultimate-guitar.com/tab/2415803","shift":-6,"target":"C#m"},{"id":24,"name":"What I’ve Done","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/what-ive-done-chords-746410","shift":-7,"target":"Am"},{"id":25,"name":"Frozen — Let It Go","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/frozen-let-it-go-chords-1445224","shift":5,"target":"Am"},{"id":26,"name":"Further on Up the Road","artist":"Johnny Cash","url":"https://tabs.ultimate-guitar.com/tab/johnny-cash/further-on-up-the-road-chords-409706"},{"id":27,"name":"Кончится лето","url":"https://tabs.ultimate-guitar.com/tab/2411825"},{"id":28,"name":"Северный ветер","artist":"Линда","url":"https://ukula.ru/singer/99394-linda-severnyy-veter.html","target":"Cm"},{"id":29,"name":"The Diary of Jane","trial":-1,"artist":"Breaking Benjamin","url":"https://tabs.ultimate-guitar.com/tab/breaking-benjamin/the-diary-of-jane-chords-730091","source":"Bbm","note":"Инструментальный кавер · подбор по аудио","raw":"[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |","tempo":86},{"id":30,"name":"Королевна"},{"id":31,"name":"Дракон"},{"id":32,"name":"Двери Тамерлана","artist":"Мельница","url":"https://akkords.pro/songs/melnitsa/dveri-tamerlana/"},{"id":33,"name":"Around the World (La La La La La)","artist":"ATC","url":"https://tabs.ultimate-guitar.com/tab/atc-a-touch-of-class/around-the-world-la-la-la-la-la-chords-1751493"},{"id":34,"name":"Roulette","artist":"System of a Down","url":"https://tabs.ultimate-guitar.com/tab/system-of-a-down/roulette-chords-948592"},{"id":35,"name":"Fine Again","artist":"Seether","url":"https://tabs.ultimate-guitar.com/tab/seether/fine-again-chords-35763"},{"id":37,"name":"Russians","artist":"Sting","url":"https://tabs.ultimate-guitar.com/tab/sting/russians-chords-1498283","shift":-1,"target":"Bm"},{"id":38,"name":"We Will Rock You","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/we-will-rock-you-chords-1022937"},{"id":39,"name":"I Want to Break Free","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/i-want-to-break-free-chords-100919"},{"id":40,"name":"Jango","artist":"Django Unchained","url":"https://tabs.ultimate-guitar.com/tab/misc-soundtrack/django-unchained-theme-chords-1753358"},{"id":41,"name":"Той ден","artist":"Океан Ельзи","url":"https://187.amdm.ru/akkordi/okean_elzi/5614/toy_den/"},{"id":42,"name":"Moana — You’re Welcome","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/moana-youre-welcome-chords-1904336"},{"id":43,"name":"Искала","artist":"Земфира","url":"https://akkords.pro/songs/zemfira/iskala/","lyrics":"Я  искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, среди друзей\nИ в день, когда нашла, с ума сошла\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nДальше были звонки, ночные больше\nСлезы, нервы, любовь и стрелки в Польше\nДети, но не мои, и старые зазнобы\nКуришь каждые пять\nмы устали оба\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nГодами долгими\nНочами темными\nГодами долгими\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nЯ искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, годами долгими\nИскала тебя, ночами-чами-чами"},{"id":44,"name":"Gone Forever","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/gone-forever-chords-977541","shift":5},{"id":45,"name":"Бобр","artist":"Слава Скрипка","url":"https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/","lyrics":"Сидим с бобром за столом\nВдвоём, на ужин готовим полено\nДавай поговорим, бобёр\nО том, что наболело\nСкажи, зачем же между нами плотина?\nСкажи, зачем между нами обрыв?\nЯ обниму твоё пушистое тело\nНу почему бобры так добры?\n\nСидим с бобром за столом\nЯ и он, текила, ром, точим полено\nСкажи мне честно, бобёр\nПочему, бобёр, мне так офигенно?\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nИдём с бобром мы в лесу\nНа руках его несу (Болтает хвост на весу)\nИдём вдвоём и поём\nС бобром хиты Алсу (Алсу)\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nПришли мы к дому бобра (Бобра)\nОн мне дал (Дал) с собой добра четыре ведра\nИ произнёс мне бобёр:\n«Ну всё, давай, а-а, я попёр!» (Ej!)"},{"id":46,"name":"Солнце Монако","artist":"Люся Чеботина","url":"https://86.amdm.ru/akkordi/lyusya_chebotina/187840/solnce_monako/"},{"id":47,"name":"Валет и дама","artist":"Король и Шут","url":"https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/","lyrics":"Шёл с улыбкой здоровяк по ночному парку\nИ у тихого пруда повстречал гадалку\nОбратился парень к ней: \"Вот что знать хочу я\nСколько мне осталось дней? Как, скажи, умру я?\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nИ воскликнул здоровяк, руки потирая\n\"Что ты хочешь мне сказать, я не понимаю\"\nИ блеснул во мраке нож, и раздался хохот\n\"Прямо щас и прямо здесь будет тебе плохо!\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nHа тело ведьма покосилась\nИ в неизвестном направленьи\nСкрылась!\n\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\""}];
 const initialText = "[Куплет 1]\nAm           Dm           E\nМне нравится, что Вы больны не мной,\nAm         Dm            E\nМне нравится, что я больна не Вами,\nA               Dm\nЧто никогда тяжелый шар земной,\nF                E7\nНе уплывет под нашими ногами.\nAm           Dm             E\nМне нравится, что можно быть смешной,\nDm     G7               C\nРаспущенной и не играть словами.\nA7               Dm\nИ не краснеть удушливой волной,\nA7               Dm\nСлегка соприкоснувшись рукавами.\n\n[Куплет 2]\nAm           Dm         E\nМне нравится еще, что вы при мне\nAm         Dm       E\nСпокойно обнимаете другую,\nA               Dm\nНе прочите мне в адовом огне\nF                E7\nГореть за то, что я не вас целую.\nAm           Dm           E\nЧто имя нежное мое, мой нежный, не\nDm     G7               C\nУпоминаете ни днем, ни ночью — всуе…\nA7               Dm\nЧто никогда в церковной тишине\nA7               Dm\nНе пропоют над нами: аллилуйя!\n\n[Финал]\nC             C/G          Gm\nСпасибо вам и сердцем и рукой\n             A7       Dm\nЗа то, что вы меня — не зная сами! —\nF\nТак любите: за мой ночной покой,\nBb\nЗа редкость встреч закатными часами,\nDm\nЗа наши негулянья под луной,\nE7\nЗа солнце, не у нас над головами, —\nAm           Dm             E\nЗа то, что вы больны — увы! — не мной,\nAm           Dm             E\nЗа то, что я — увы! — больна не вами.";
 const $ = id => document.getElementById(id);
 const make = (name, cls, text) => {
@@ -2040,6 +2293,10 @@ const make = (name, cls, text) => {
   return el;
 };
 const paths = {
+  play:'M7 4l13 8L7 20Z',pause:'M7 5v14M17 5v14',rewind:'M5 5v14M19 5L8 12l11 7z',
+  more:'M5 12h.2M12 12h.2M19 12h.2',
+  chain:'M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M17 14l2-2a5 5 0 0 0-7-7l-2 2',
+  words:'M4 5h16M4 10h12M4 15h16M4 20h9',
   grid: 'M4 3v18M9.3 3v18M14.7 3v18M20 3v18M4 5h16M4 12h16M4 19h16M8 8.5h2.5m3 7h2.5',
   guitar:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
   plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
@@ -2082,10 +2339,10 @@ const storage = 'tonality.songs.v1';
 const demo = () => ({ id:'sample', name:'Мне нравится', raw:initialText, source:'Am', shift:-2, spell:'auto' });
 const toSong = entry => ({
   id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
-  shift:entry.shift??entry.trial??-2,raw:entry.raw,note:entry.note
+  shift:entry.shift??entry.trial??-2,raw:entry.raw,note:entry.note,tempo:entry.tempo
 });
 const builtins = catalog.filter(x=>x.raw);
-let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:1, open:'sample', zoom:0 };
+let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:2, open:'sample', zoom:0 };
 const validSong = s => s && typeof s.raw === 'string' && typeof s.name === 'string' &&
   typeof s.source === 'string' && /^[A-H][#b]?m?$/.test(s.source) && Number.isInteger(s.shift) &&
   Math.abs(s.shift) <= 11 && ['auto','sharp','flat'].includes(s.spell) &&
@@ -2107,6 +2364,21 @@ function storeSongs() {
   try { localStorage.setItem(storage, JSON.stringify(library)); }
   catch { toast('Не удалось сохранить в браузере. Скачайте песню в TXT.'); }
 }
+function updateBuiltins(s) {
+  const entry=builtins.find(b=>b.id===s.book);
+  if(!entry) return;
+  if(s.raw===entry.previous || (s.raw===entry.raw && s.id==='book-'+entry.id)) {
+    s.raw=entry.raw;
+    s.note=entry.note;
+    s.tempo??=entry.tempo;
+  }
+}
+if(library.bookVersion<2) {
+  library.songs.forEach(updateBuiltins);
+  library.bookVersion=2;
+  storeSongs();
+}
+let transport;
 let song = library.songs.find(s => s.id === library.open) || library.songs[0] || demo();
 let chart = Music.parse(song.raw), trans, chords = new Map(), reading = false, inPrint = false;
 const mobileLayout = matchMedia('(max-width:900px)');
@@ -2173,7 +2445,7 @@ $('fold').onclick=()=>{
 function syncQuick() {
   const control=library.folded ? knobs : adjust;
   const pinned = !workspace.hidden && compact.matches && (reading || (!widePhone.matches && control.getBoundingClientRect().bottom < 0));
-  $('quick').hidden = !pinned;
+  $('quick').hidden = !pinned || !!transport?.running;
 }
 window.addEventListener('scroll',syncQuick,{passive:true});
 window.addEventListener('resize',syncQuick);
@@ -2192,7 +2464,11 @@ function chordButton(name, text = name) {
   b.title = 'Аппликатура и звук — ' + name;
   b.setAttribute('aria-haspopup','dialog');
   b.dataset.chord = name;
-  b.onclick = () => showFinger(name);
+  b.onclick = () => {
+    const index=Number(b.dataset.position);
+    transport?.pause();
+    showFinger(name,false,Number.isInteger(index)?index:null);
+  };
   return b;
 }
 // A single Tab stop per instrument, with arrows for nearby keys and chords.
@@ -2220,6 +2496,7 @@ function render(save = true) {
   workspace.hidden = !$('empty').hidden;
   syncQuick();
   if (workspace.hidden) {
+    transport?.stop(false);
     silence();
     document.title = 'Тональность';
     if (save) storeSongs();
@@ -2240,6 +2517,7 @@ function render(save = true) {
   $('playHint').textContent=hints.join(' · ');
   $('chartNote').hidden=!song.note;
   $('chartNote').textContent=song.note||'';
+  $('missingWords').hidden=!!Songs.text(chart);
   $('title').textContent = song.name;
   document.title = song.name + ' · ' + trans.target + ' — Тональность';
   $('tonicName').textContent = trans.target;
@@ -2284,6 +2562,7 @@ function renderScore() {
   const lyricFont = '400 ' + size + 'px ' + font;
   const chordFont = '700 ' + (.92*size) + 'px ' + font;
   const output = document.createDocumentFragment();
+  let chordIndex=0;
   for (const line of chart.lines) {
     if (line.kind !== 'lyrics') { output.append(make('div', line.kind === 'space' ? 'rest' : 'label',line.text)); continue; }
     if (!line.cells.length) { output.append(make('div','words',line.text)); continue; }
@@ -2318,6 +2597,7 @@ function renderScore() {
           origin = item.pos; x = 0;
         }
         const el = item.name ? chordButton(item.name,item.text) : make('span','',item.text);
+        if(item.name) el.dataset.position=chordIndex++;
         el.style.left = x+'px';
         if (itemWidth > width) el.style.fontSize = width/itemWidth+'em';
         row.append(el);
@@ -2331,6 +2611,7 @@ function renderScore() {
   }
   box.replaceChildren(output);
   makeNavigable('score');
+  transport?.refresh();
 }
 function resize() {
   if (!inPrint && (lastWidth !== $('score').clientWidth || lastSize !== (reading ? 24 : innerWidth <= 650 ? 16 : 20))) renderScore();
@@ -2525,7 +2806,7 @@ $('download').onclick = () => {
 
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick = () => b.closest('dialog').close());
 $('help').onclick = () => $('guide').showModal();
-let creating, manualKey, draft, bookEntry, userShift=false, audioDraft=false, analysisId=0;
+let creating, manualKey, draft, bookEntry, userShift=false, audioDraft=false, analysisId=0, draftLyrics='', draftLink='';
 function preferred(entry,key) {
   if(entry?.target) {
     const delta=Music.mod(Music.pitch(entry.target)-Music.pitch(key));
@@ -2555,10 +2836,15 @@ function inspect() {
   $('name').placeholder = draft.title || 'Можно оставить пустым';
 }
 function editor(isNew,entry=null) {
+  transport?.pause();
+  draftLyrics=entry?.lyrics||'';
+  draftLink=entry?.url||'';
+  $('bookWords').hidden=!draftLyrics;
   analysisId++;
   audioDraft=false;
   userShift=false;
   bookEntry=entry;
+  $('pasteLink').hidden=!isNew;
   $('audioStatus').hidden=true;
   $('audioImport').disabled=false;
   document.querySelector('.new-shift').hidden=!isNew;
@@ -2597,6 +2883,12 @@ $('edit').onclick = () => editor(false);
 $('editkey').onchange = () => { manualKey=true; displayShifts(); };
 $('raw').oninput = inspect;
 $('raw').onpaste = e => {
+  const plain=e.clipboardData?.getData('text/plain')?.trim()||'';
+  if(creating && !$('raw').value.trim() && /^https?:\/\/\S+$/i.test(plain)) {
+    e.preventDefault();
+    openLink(plain,true);
+    return;
+  }
   const html = e.clipboardData?.getData('text/html');
   // Restore chord groups that would otherwise be flattened by rich-text paste.
   if (!html || !/<(?:strong|b)\b/i.test(html) || e.clipboardData.getData('text/plain').includes('**')) return;
@@ -2635,6 +2927,7 @@ $('file').onchange = async e => {
   } catch { $('count').textContent = 'Не удалось прочитать файл'; }
 };
 function openSong(next) {
+  transport?.stop(false);
   song = next;
   chart = Music.parse(song.raw);
   library.open = song.id;
@@ -2657,7 +2950,10 @@ $('songform').onsubmit = e => {
     delete entry.note;
   }
   if(audioDraft) entry.note='Автоподбор по аудио · проверьте на слух';
-  Object.assign(entry,{ name,source,raw:$('raw').value });
+  if(creating && draftLink) entry.link=draftLink;
+  const attach=draftLyrics||metaFor(entry)?.lyrics;
+  Object.assign(entry,{ name,source,raw:Songs.withLyrics($('raw').value,attach) });
+  if(creating && bookEntry?.tempo) entry.tempo=bookEntry.tempo;
   if (creating) library.songs.unshift(entry);
   $('editor').close();
   openSong(entry);
@@ -2697,15 +2993,17 @@ $('backupFile').onchange = async e => {
     libraryNotice('Выберите файл .json, созданный кнопкой «Скачать библиотеку».');
     return;
   }
-  const signature = s => JSON.stringify([s.name,s.raw,s.source,s.shift,s.spell,s.capo||0,!!s.reduce,s.edits||[]]);
+  const signature = s => JSON.stringify([s.name,s.raw,s.source,s.shift,s.spell,s.capo||0,!!s.reduce,s.edits||[],Songs.options(s)]);
   const existing = new Set(library.songs.map(signature));
   const added = [];
   for (const entry of data.songs) {
+    updateBuiltins(entry);
     const key = signature(entry);
     if (existing.has(key)) continue;
     existing.add(key);
     const {name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy} = entry;
-    added.push({id:Date.now()+'-'+added.length,name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy});
+    added.push({id:Date.now()+'-'+added.length,name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy,
+      player:Songs.options(entry),tempo:entry.tempo,link:typeof entry.link==='string'?entry.link:undefined});
   }
   if (!added.length) { libraryNotice('Все песни из копии уже в библиотеке.'); return; }
   const next = {...library,songs:added.concat(library.songs),open:library.songs.length ? song.id : added[0].id};
@@ -2751,7 +3049,7 @@ function fillLibrary() {
     const row=make('div','entry');
     const choose=make('button','choose'+(saved===song?' active':''));
     const title=make('span','',item.name);
-    const details=[meta?.artist,inCatalog?bookHint(meta):'',inCatalog && meta?.id===17?'v3':'',
+    const details=[meta?.artist,inCatalog?bookHint(meta):'',inCatalog && meta?.id===17?'v3':'',inCatalog && meta?.lyrics?'Есть слова':'',
       !inCatalog && item.note?'По аудио':'',saved?.capo?'Капо '+saved.capo:''].filter(Boolean).join(' · ');
     if (details) title.append(make('small','',details));
     choose.append(title,make('strong','',saved ? Music.transpose(saved.source,saved.shift,saved.spell).target :
@@ -2832,13 +3130,15 @@ $('bulkFile').onchange=async e=>{
           report(percent);
           await new Promise(resolve=>setTimeout(resolve,0));
         })).raw;
-      } else text=await readTextFile(file);
+    } else text=await readTextFile(file);
+      const embedded=isAudio ? await Songs.fileLyrics(file) : '';
       for(const raw of text.split(/^\s*\{(?:new_song|ns)\}\s*$/im)) {
         const parsed=Music.parse(raw);
         if (!parsed.chords.length || known.has(raw.trim())) continue;
         const name=parsed.title||file.name.replace(/\.[^.]+$/,'');
         const entry=matchBook(name);
-        added.push({id:stamp+'-'+added.length,book:entry?.id,name:isAudio&&entry?entry.name:name,raw,
+        added.push({id:stamp+'-'+added.length,book:entry?.id,name:isAudio&&entry?entry.name:name,
+          raw:Songs.withLyrics(raw,embedded||entry?.lyrics),tempo:entry?.tempo,
           shift:preferred(entry,parsed.key),spell:'auto',source:parsed.key,note:isAudio?'Автоподбор по аудио · проверьте на слух':undefined});
         if(isAudio) audioCount++;
         known.add(raw.trim());
@@ -2886,9 +3186,11 @@ $('audioFile').onchange=async e=>{
       return;
     }
     if($('raw').value!==initial) {status.textContent='Вы изменили текст во время разбора. Изменения сохранены в редакторе.';return;}
-    $('raw').value=(initial.trim()?initial.trimEnd()+'\n\n':'')+result.raw;
     if(!$('name').value.trim()) $('name').value=file.name.replace(/\.[^.]+$/,'');
     if(!bookEntry && creating) bookEntry=matchBook($('name').value);
+    const words=await Songs.fileLyrics(file)||draftLyrics||bookEntry?.lyrics;
+    if(id!==analysisId || $('raw').value!==initial) return;
+    $('raw').value=(initial.trim()?initial.trimEnd()+'\n\n':'')+Songs.withLyrics(result.raw,words);
     manualKey=!!initial.trim();
     audioDraft=true;
     inspect();
@@ -3041,7 +3343,13 @@ $('backShapes').onclick=()=>{
   $('shapeGrid').children[previousGrid.index]?.focus({preventScroll:true});
   $('diagrams').scrollTop=previousGrid.scroll;
 };
-function showFinger(name,fromGrid=false) {
+function showFinger(name,fromGrid=false,position=null) {
+  $('playHere').hidden=position===null;
+  $('playHere').onclick=()=>{
+    $('finger').close();
+    silence();
+    transport?.start(position);
+  };
   $('backShapes').hidden=!fromGrid;
   selectedChord=name;
   useLight=false;
@@ -3101,6 +3409,512 @@ $('replaceChord').onsubmit=e=>{
   toast(selectedChord+' → '+next+' во всей песне');
 };
 
+// Source documents are handled locally. A URL may refer to a chart already
+// present on the device, a self-contained fragment, or the user's own text file.
+$('emptyLibrary').onclick=()=>$('library').click();
+$('more').onclick=()=>$('extra').showModal();
+$('extra').addEventListener('click',e=>{
+  if(e.target.closest('.menu-items button')) $('extra').close();
+},true);
+document.addEventListener('click',e=>{
+  if(e.target.closest('#library,#edit,#more,#new,#shapes,#simplify,#playHint')) transport?.pause();
+},true);
+function lyricsDialog({words='',readOnly=false,title='Слова песни'}={}) {
+  $('lyricsTitle').textContent=title;
+  $('lyricsInfo').textContent=readOnly ?
+    'Слова уже сохранены. Изменить их вместе с аккордами можно в редакторе.' :
+    'Вставьте слова по строкам. Проверьте автоматическую расстановку перед игрой.';
+  $('lyricsText').readOnly=readOnly;
+  $('lyricsText').value=words;
+  $('lyricsSave').hidden=readOnly;
+  $('lyricStatus').hidden=true;
+  $('lyricsDialog').showModal();
+  $('lyricsText').scrollTop=0;
+}
+$('lyricsOpen').onclick=$('attachWords').onclick=()=>{
+  transport?.pause();
+  const words=Songs.text(chart);
+  lyricsDialog({words,readOnly:!!words});
+};
+$('bookWords').onclick=()=>lyricsDialog({words:draftLyrics,readOnly:true,title:bookEntry.name});
+$('lyricsSave').onclick=()=>{
+  const combined=Songs.withLyrics(song.raw,$('lyricsText').value);
+  if(combined===song.raw) {
+    $('lyricStatus').textContent='Добавьте слова в поле выше или отредактируйте исходный текст.';
+    $('lyricStatus').hidden=false;
+    return;
+  }
+  $('lyricsDialog').close();
+  editor(false);
+  $('raw').value=combined;
+  inspect();
+  $('raw').focus();
+  $('raw').setSelectionRange(0,0);
+  $('raw').scrollTop=0;
+};
+async function shareLink() {
+  let link;
+  try { link=$('openSite').href.split('#')[0]+'#song='+Songs.encode(song); }
+  catch {toast('Слишком длинная песня для ссылки. Скачайте TXT.');return;}
+  if(navigator.share && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    try {await navigator.share({title:song.name,url:link});return;}
+    catch(e){ if(e.name==='AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(link);
+    toast('Ссылка со словами, аккордами и тональностью скопирована');
+  } catch {
+    $('manualText').value=link;
+    $('manual').showModal();
+    $('manualText').select();
+  }
+}
+$('shareSong').onclick=shareLink;
+function openLink(value='',automatic=false) {
+  transport?.pause();
+  $('collection').close();
+  $('urlValue').value=value;
+  $('urlManual').hidden=true;
+  $('urlMessage').hidden=true;
+  $('urlSave').disabled=false;
+  $('urlDialog').showModal();
+  if(automatic) $('urlForm').requestSubmit();
+  else $('urlValue').focus();
+}
+$('pasteLink').onclick=$('addByUrl').onclick=$('libraryUrl').onclick=()=>openLink();
+let linkRun=0,controller;
+$('urlDialog').addEventListener('close',()=>{linkRun++;controller?.abort();});
+function linkNotice(s,manual=false) {
+  $('urlMessage').textContent=s;
+  $('urlMessage').hidden=false;
+  $('urlManual').hidden=!manual;
+}
+function acceptLink(result) {
+  const prior=library.songs.find(s=>s.id===result.id || (s.name===result.name && s.raw===result.raw));
+  if(!prior) library.songs.unshift(result);
+  $('editor').close();
+  $('urlDialog').close();
+  openSong(prior||result);
+  toast(prior?'Песня уже есть в библиотеке':'Песня добавлена на устройство');
+}
+function openLinkedDraft(entry,url) {
+  $('urlDialog').close();
+  if($('editor').open) {
+    draftLink=url;
+    if(entry) {
+      bookEntry=entry;
+      draftLyrics=entry.lyrics||'';
+      $('name').value=entry.name;
+      $('bookWords').hidden=!draftLyrics;
+      $('fromBook').hidden=false;
+      $('origin').hidden=!entry.url;
+      $('origin').href=entry.url||'';
+      $('songNote').textContent=bookHint(entry);
+      inspect();
+    }
+  } else {editor(true,entry||null);draftLink=url;}
+  $('audioStatus').hidden=false;
+  $('audioStatus').textContent='Подбора пока нет. Вставьте свои аккорды или выберите «Из аудио». После сохранения эта ссылка откроет песню.';
+}
+$('urlManual').onclick=()=>openLinkedDraft(null,$('urlValue').value.trim());
+$('urlForm').onsubmit=async e=>{
+  e.preventDefault();
+  const link=$('urlValue').value.trim();
+  if(!Songs.address(link)) {linkNotice('Нужна полная ссылка, начинающаяся с https://');return;}
+  const url=new URL(link);
+  const nonce=++linkRun;
+  const id='link-'+Date.now();
+  if(url.hash.startsWith('#song=')) {
+    try {
+      const entry=Songs.decode(url.hash.slice(6));
+      if(!validSong(entry) || !entry.name.trim() || !isChartText(entry.raw)) throw Error('chart');
+      const {name,raw,source,shift,spell,capo,edits,reduce}=entry;
+      acceptLink({id,name:name.slice(0,160),raw,source,shift,spell,capo,edits,reduce:!!reduce,player:Songs.options(entry)});
+    } catch {linkNotice('Ссылка на песню повреждена. Скопируйте её целиком.');}
+    return;
+  }
+  const {entry,found}=Songs.lookup(link,catalog,library.songs);
+  if(found) return acceptLink(found);
+  if(entry?.raw) return acceptLink(toSong(entry));
+  if(entry) return openLinkedDraft(entry,link);
+  // Only accept a direct plain-text document supplied by its author.
+  // Never crawl a page, load third-party HTML, or follow a redirect.
+  if(url.protocol!=='https:' || !/\.(txt|cho|chopro|chordpro|crd|pro)$/i.test(url.pathname)) {
+    linkNotice('В библиотеке такой ссылки нет. Для импорта укажите прямую ссылку на ваш файл с аккордами или вставьте текст.',true);
+    return;
+  }
+  if($('editor').open && $('raw').value.trim()) {
+    linkNotice('Сначала сохраните набранный текст или закройте редактор.');
+    return;
+  }
+  $('urlSave').disabled=true;
+  linkNotice('Открываю текстовый файл…');
+  controller=new AbortController();
+  const request=controller;
+  const timeout=setTimeout(()=>request.abort(),12000);
+  try {
+    const response=await fetch(url.href,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:request.signal});
+    if(!response.ok || +(response.headers.get('content-length')||0)>512000 ||
+      /html|xml|javascript|^audio|^video|^image/i.test(response.headers.get('content-type')||'')) throw Error('file');
+    const blob=await response.blob();
+    if(blob.size>512000) throw Error('file');
+    const raw=await readTextFile(blob);
+    if(nonce!==linkRun) return;
+    if(!isChartText(raw)) return linkNotice('В файле нет распознаваемых аккордов. Попробуйте TXT или ChordPro.',true);
+    const parsed=Music.parse(raw);
+    const name=parsed.title || decodeURIComponent(url.pathname.split('/').pop()).replace(/\.[^.]+$/,'');
+    const meta=matchBook(name);
+    acceptLink({id,name:name.slice(0,160),raw:Songs.withLyrics(raw,meta?.lyrics),book:meta?.id,link,
+      source:parsed.key,spell:'auto',shift:preferred(meta,parsed.key),tempo:meta?.tempo});
+  } catch {
+    if(nonce===linkRun) linkNotice('Не удалось открыть файл. Проверьте сеть и доступ для браузера. Файл можно также выбрать в редакторе.',true);
+  } finally {clearTimeout(timeout);if(nonce===linkRun) $('urlSave').disabled=false;}
+};
+function isChartText(raw) {
+  return typeof raw==='string' && raw.length<=180000 && !/<(?:!doctype|html|script|body)\b/i.test(raw) && !!Music.parse(raw).chords.length;
+}
+function offeredSong() {
+  if(!location.hash.startsWith('#song=')) return;
+  const value=location.href;
+  try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+  openLink(value);
+  try {
+    const entry=Songs.decode(new URL(value).hash.slice(6));
+    if(validSong(entry)) linkNotice('Добавить «'+entry.name+'» на это устройство? Ваша библиотека сохранится.');
+  } catch { linkNotice('Не удалось прочитать песню. Проверьте ссылку.'); }
+}
+addEventListener('hashchange',offeredSong);
+offeredSong();
+
+// Player timing in beats. Use an absolute clock, not a series of relative timers.
+transport=(()=>{
+  let running=false, currentSong=null, prefs, buttons=[], lines=[], active=-1;
+  let startTime=0, startBeat=0, frame=0, nextBeat=0, timer=0, master, noise;
+  let focusY=0, lastWritten=-1, layoutDirty=true, wake, moving=false, resumeAfterDrag=false;
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  const now=()=>performance.now()/1000;
+  const position=()=>startBeat+(running?(now()-startTime)*prefs.tempo/60:0);
+  const duration=()=>buttons.length*prefs.beats;
+  function showState() {
+    const button=$('play');
+    const label=running?'Приостановить прокрутку':startBeat?'Продолжить прокрутку':'Начать прокрутку';
+    button.replaceChildren(icon(running?'pause':'play'),make('span','',running?'Пауза':'Играть'));
+    button.title=label+' · Пробел';
+    button.setAttribute('aria-label',label);
+    button.setAttribute('aria-pressed',String(running));
+    button.disabled=!buttons.length;
+    $('rewind').disabled=!running && !startBeat && active<0;
+    document.body.classList.toggle('performing',running);
+    syncQuick();
+  }
+  function showPreferences() {
+    $('bpm').textContent=prefs.tempo;
+    $('tempo').value=prefs.tempo;
+    $('gain').value=prefs.volume;
+    $('beats').value=prefs.beats;
+    $('band').value=prefs.mode;
+    $('tempoValue').textContent=prefs.tempo+' BPM';
+    $('gainValue').textContent=prefs.volume+' %';
+    $('slower').disabled=prefs.tempo<=35;
+    $('faster').disabled=prefs.tempo>=200;
+    const seconds=prefs.beats*60/prefs.tempo;
+    const total=Math.round(buttons.length*seconds);
+    $('pace').textContent='Один аккорд ≈ '+seconds.toFixed(1).replace('.',',')+' с. Вся песня ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')+'.';
+  }
+  function highlight(i) {
+    if(active===i) return;
+    if(buttons[active]) {
+      buttons[active].classList.remove('current');
+      buttons[active].removeAttribute('aria-current');
+    }
+    active=i;
+    const current=buttons[active];
+    if(current) {
+      current.classList.add('current');
+      current.setAttribute('aria-current','true');
+    }
+  }
+  function refresh() {
+    const change=currentSong!==song || currentSong?.id!==song.id;
+    if(change) {
+      if(running) pause();
+      currentSong=song;
+      startBeat=0;
+      prefs=Songs.options(song);
+      $('progress').style.transform='scaleX(0)';
+    }
+    const selected=active>=0;
+    active=-1;
+    buttons=Array.from($('score').querySelectorAll('[data-position]'));
+    layoutDirty=true;
+    if(running || (!change && selected)) highlight(Math.floor(position()/prefs.beats));
+    showPreferences();
+    showState();
+    if(running) restartSound();
+  }
+  function geometry() {
+    lines=[];
+    const scroll=window.scrollY;
+    for(const [index,b] of buttons.entries()) {
+      const row=b.parentElement;
+      const last=lines.at(-1);
+      if(last && last.row===row) continue;
+      lines.push({row,beat:index*prefs.beats,top:row.getBoundingClientRect().top+scroll});
+    }
+    const bottom=$('score').getBoundingClientRect().bottom+scroll;
+    lines.push({beat:duration(),top:Math.max(lines.at(-1)?.top||0,bottom-12)});
+    layoutDirty=false;
+  }
+  function scrollTarget(beat) {
+    if(layoutDirty) geometry();
+    let a=0,b=lines.length-1;
+    while(b-a>1) {
+      const mid=(a+b)>>1;
+      if(lines[mid].beat<=beat) a=mid; else b=mid;
+    }
+    const line=lines[a],next=lines[b];
+    const y=line.top+(next.top-line.top)*clamp((beat-line.beat)/Math.max(1,next.beat-line.beat),0,1);
+    const maxY=Math.max(0,lines.at(-1).top-innerHeight+(compact.matches?96:44));
+    return clamp(y-focusY,0,maxY);
+  }
+  function tick() {
+    if(!running) return;
+    const beat=position();
+    if(beat>=duration()) {
+      pause();
+      startBeat=0;
+      highlight(-1);
+      $('progress').style.transform='scaleX(1)';
+      showState();
+      $('rewind').disabled=false;
+      return;
+    }
+    highlight(Math.floor(beat/prefs.beats));
+    $('progress').style.transform='scaleX('+(beat/duration())+')';
+    if(!moving && !$('speed').open) {
+      const to=scrollTarget(beat);
+      const delta=to-window.scrollY;
+      // Preserve a comfortable drift across line breaks and after manual seeking.
+      const target=Math.abs(delta)>3 ? window.scrollY+Math.sign(delta)*Math.min(Math.abs(delta),Math.max(2,Math.abs(delta)*.09)) : to;
+      const y=Math.round(target);
+      if(y!==lastWritten || Math.abs(window.scrollY-y)>1) {
+        window.scrollTo(0,y);
+        lastWritten=y;
+      }
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function haltSound() {
+    clearInterval(timer);
+    timer=0;
+    if(!master) return;
+    const old=master;
+    master=null;
+    old.gain.cancelScheduledValues(audio.currentTime);
+    old.gain.setTargetAtTime(0,audio.currentTime,.009);
+    setTimeout(()=>old.disconnect(),80);
+  }
+  // One short bass note derived from the displayed harmony. In capo mode
+  // use the actual sounding root or slash bass, not the shape name.
+  function bassNote(item,time,len,amount) {
+    const chord=Music.parseChord(item.actual);
+    const midi=28+Music.mod(Music.pitch(chord.bass||chord.root)-4);
+    const hz=440*2**((midi-69)/12);
+    const filter=audio.createBiquadFilter();
+    filter.type='lowpass';
+    filter.frequency.setValueAtTime(1250,time);
+    filter.frequency.exponentialRampToValueAtTime(260,time+len);
+    const env=audio.createGain();
+    env.gain.setValueAtTime(.0001,time);
+    env.gain.linearRampToValueAtTime(amount,time+.013);
+    env.gain.exponentialRampToValueAtTime(amount*.44,time+len*.55);
+    env.gain.exponentialRampToValueAtTime(.0001,time+len);
+    filter.connect(env).connect(master);
+    for(const [type,ratio,level] of [['triangle',1,.84],['sine',2,.33],['sine',3,.11]]) {
+      const osc=audio.createOscillator(),v=audio.createGain();
+      osc.type=type;
+      osc.frequency.value=hz*ratio;
+      v.gain.value=level;
+      osc.connect(v).connect(filter);
+      osc.start(time);osc.stop(time+len+.01);
+    }
+  }
+  function kick(time) {
+    const osc=audio.createOscillator(),env=audio.createGain();
+    osc.frequency.setValueAtTime(135,time);
+    osc.frequency.exponentialRampToValueAtTime(52,time+.08);
+    env.gain.setValueAtTime(.0001,time);
+    env.gain.linearRampToValueAtTime(.52,time+.004);
+    env.gain.exponentialRampToValueAtTime(.0001,time+.27);
+    osc.connect(env).connect(master);
+    osc.start(time);osc.stop(time+.28);
+  }
+  function brush(time,snare=false) {
+    if(!noise) {
+      noise=audio.createBuffer(1,Math.floor(audio.sampleRate*.25),audio.sampleRate);
+      const channel=noise.getChannelData(0);
+      for(let i=0;i<channel.length;i++) channel[i]=Math.random()*2-1;
+    }
+    const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),env=audio.createGain();
+    source.buffer=noise;
+    filter.type=snare?'bandpass':'highpass';
+    filter.frequency.value=snare?1850:6900;
+    const length=snare?.15:.057;
+    env.gain.setValueAtTime(snare?.34:.105,time);
+    env.gain.exponentialRampToValueAtTime(.0001,time+length);
+    source.connect(filter).connect(env).connect(master);
+    source.start(time);source.stop(time+length);
+  }
+  function pulse(i,t) {
+    const b=buttons[Math.floor(i/prefs.beats)];
+    if(!b) return;
+    const item=trans.items.get(b.dataset.chord);
+    const local=i%prefs.beats, sec=60/prefs.tempo;
+    if(item && prefs.mode!=='drums' && (local===0 || (prefs.beats!==3 && local%2===0))) {
+      bassNote(item,t,Math.min(.92,sec*(local? .68: .99)),local?.43:.62);
+    }
+    if(prefs.mode!=='bass') {
+      const down=prefs.beats===3 ? local===0 : i%2===0;
+      if(down) kick(t);
+      else brush(t,true);
+      brush(t+sec*.5);
+    }
+  }
+  function schedule() {
+    if(!running || !master || audio.state!=='running') return;
+    const beat=position(),sec=60/prefs.tempo;
+    if(nextBeat<beat-.15) nextBeat=Math.ceil(beat);
+    while(nextBeat<duration() && (nextBeat-beat)*sec<.11) {
+      pulse(nextBeat,audio.currentTime+.018+Math.max(0,(nextBeat-beat)*sec));
+      nextBeat++;
+    }
+  }
+  function restartSound() {
+    haltSound();
+    if(!running || prefs.mode==='off') return;
+    try {
+      const Context=window.AudioContext||window.webkitAudioContext;
+      if(!Context) throw Error();
+      audio ||= new Context();
+      if(audio.state!=='running') audio.resume().catch(()=>toast('Разрешите звук и нажмите ▶ ещё раз.'));
+      master=audio.createGain();
+      master.gain.value=prefs.volume/100*.78;
+      master.connect(audio.destination);
+      nextBeat=Math.ceil(position()-.045);
+      schedule();
+      timer=setInterval(schedule,25);
+    } catch {haltSound();toast('Браузер не поддерживает сопровождение. Прокрутка продолжится без звука.');}
+  }
+  async function keepScreenOn() {
+    if(!navigator.wakeLock || wake) return;
+    try {
+      const lock=await navigator.wakeLock.request('screen');
+      if(!running) {lock.release();return;}
+      wake=lock;
+      lock.addEventListener('release',()=>{if(wake===lock) wake=null;});
+    } catch { /* Optional, playback works even without a wake lock. */ }
+  }
+  function start(index) {
+    if(!buttons.length || workspace.hidden) return;
+    clearTimeout(dragTimer);
+    moving=resumeAfterDrag=false;
+    silence();
+    if(Number.isInteger(index)) {
+      if(running) pause();
+      startBeat=clamp(index,0,buttons.length-1)*prefs.beats;
+    } else if(running) return;
+    if(startBeat>=duration()) startBeat=0;
+    running=true;
+    startTime=now();
+    const first=buttons[0].getBoundingClientRect().top+scrollY;
+    const sheetTop=document.querySelector('.sheet').getBoundingClientRect().top+scrollY;
+    // At the start lift only the settings out of view, then glide from the
+    // first beat. Resuming must keep the line where it was paused.
+    if(!startBeat || Number.isInteger(index) || !focusY) {
+      focusY=Math.max(reading?147:94,Math.min(innerHeight*.40,first-(compact.matches?sheetTop:0)));
+    }
+    lastWritten=-1;
+    layoutDirty=true;
+    showState();
+    keepScreenOn();
+    restartSound();
+    tick();
+  }
+  function pause() {
+    if(!running) return;
+    startBeat=position();
+    running=false;
+    cancelAnimationFrame(frame);
+    haltSound();
+    if(wake) {wake.release().catch(()=>{});wake=null;}
+    showState();
+  }
+  function stop(scroll=true) {
+    clearTimeout(dragTimer);
+    moving=resumeAfterDrag=false;
+    pause();
+    startBeat=0;
+    highlight(-1);
+    $('progress').style.transform='scaleX(0)';
+    showState();
+    if(scroll) window.scrollTo(0,0);
+  }
+  function preferences(next) {
+    const where=position()/prefs.beats;
+    prefs={...prefs,...next};
+    startBeat=where*prefs.beats;
+    startTime=now();
+    song.player={...prefs};
+    if('beats' in next) layoutDirty=true;
+    showPreferences();
+    if('volume' in next && master) master.gain.setTargetAtTime(prefs.volume/100*.78,audio.currentTime,.02);
+    else restartSound();
+    storeSongs();
+  }
+  $('play').onclick=()=>running?pause():start();
+  $('rewind').onclick=()=>stop();
+  $('band').onchange=e=>preferences({mode:e.target.value});
+  $('tempoOpen').onclick=()=>$('speed').showModal();
+  $('tempo').oninput=e=>preferences({tempo:+e.target.value});
+  $('slower').onclick=()=>preferences({tempo:Math.max(35,prefs.tempo-5)});
+  $('faster').onclick=()=>preferences({tempo:Math.min(200,prefs.tempo+5)});
+  $('gain').oninput=e=>preferences({volume:+e.target.value});
+  $('beats').onchange=e=>preferences({beats:+e.target.value});
+  $('defaultTempo').onclick=()=>{const {tempo,beats}=Songs.options({tempo:song.tempo});preferences({tempo,beats});};
+  // Resynchronise to the line under the reader's eye after a manual drag.
+  let dragTimer;
+  function dragging() {
+    if(!running && !moving) return;
+    if(!moving) {
+      moving=true;
+      resumeAfterDrag=running;
+      pause();
+    }
+    clearTimeout(dragTimer);
+    dragTimer=setTimeout(()=>{
+      moving=false;
+      if(!resumeAfterDrag || document.hidden || document.querySelector('dialog[open]')) return;
+      geometry();
+      const line=lines.slice(0,-1).reduce((a,b)=>Math.abs(a.top-scrollY-focusY)<Math.abs(b.top-scrollY-focusY)?a:b);
+      start(line.beat/prefs.beats);
+    },430);
+  }
+  addEventListener('touchmove',e=>{if(!e.target.closest('dialog,input,select')) dragging();},{passive:true});
+  addEventListener('wheel',e=>{if(!e.target.closest('dialog,input,select') && !e.ctrlKey) dragging();},{passive:true});
+  addEventListener('resize',()=>{layoutDirty=true;});
+  addEventListener('pagehide',pause);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) pause();});
+  addEventListener('keydown',e=>{
+    if(workspace.hidden || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return;
+    if(e.code==='Space' && !e.repeat && (!e.target.closest('button') || e.target===$('play'))) {
+      e.preventDefault();
+      $('play').click();
+    }
+  });
+  refresh();
+  return {start,pause,stop,refresh,get running(){return running;}};
+})();
+
 // This setup is independent of the transposer. A browser without workers can
 // still use the local HTML file, even when it cannot install a Home Screen app.
 (() => {
@@ -3131,6 +3945,10 @@ $('replaceChord').onsubmit=e=>{
     launch.dataset.state = installed ? next : 'install';
     launch.textContent = installed ? labels[next] : 'Установить на iPhone';
     hint.textContent = descriptions[next];
+    if(installed && next==='ok' && !launch.dataset.notified) {
+      toast('Доступно офлайн');
+      launch.dataset.notified='yes';
+    }
     $('retry').hidden = next !== 'error';
   }
   launch.onclick = () => {

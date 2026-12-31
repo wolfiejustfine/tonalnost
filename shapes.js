@@ -137,7 +137,13 @@ $('backShapes').onclick=()=>{
   $('shapeGrid').children[previousGrid.index]?.focus({preventScroll:true});
   $('diagrams').scrollTop=previousGrid.scroll;
 };
-function showFinger(name,fromGrid=false) {
+function showFinger(name,fromGrid=false,position=null) {
+  $('playHere').hidden=position===null;
+  $('playHere').onclick=()=>{
+    $('finger').close();
+    silence();
+    transport?.start(position);
+  };
   $('backShapes').hidden=!fromGrid;
   selectedChord=name;
   useLight=false;

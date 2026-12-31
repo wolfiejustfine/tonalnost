@@ -1,7 +1,9 @@
 [
   {
     "id": 1,
-    "name": "Лететь"
+    "name": "Лететь",
+    "lyrics": "Однажды он сказал\nТвой полет всего лишь сон!\nИ ты летать не стал\nСтал таким, как он\nИ по земле ходить\nНаучился, как ребенок ты\nНо все не мог забыть\nТой прозрачной высоты\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, все то, что жаль\n\nОднажды ты привык\nИ почти не стал мечтать\nНо только чей-то крик\nВдруг позвал летать\nИ поднял ты глаза\nВ высоту, где голоса плывут\nТам люди в не-, в небесах\nИ тебя с собой зовут\n\nПолететь по белому свету\nСтать одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставить все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, оставив все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь, лететь, лететь, лететь\nИ не думать, как приземлиться\nА у птиц свободе учиться\nЛететь, лететь, лететь, лететь\n\nНа-на-на-на-на-на-на-на\nЛететь куда-то вдаль\nНа-на-на-на-на-на-на-на\nОставив, все то, что жаль\n\nОднажды он сказал",
+    "artist": "Амега"
   },
   {
     "id": 2,
@@ -13,7 +15,8 @@
     "id": 3,
     "name": "Выхода нет",
     "artist": "Сплин",
-    "url": "https://amdm.ru/akkordi/splin/121655/vyhoda_net/"
+    "url": "https://amdm.ru/akkordi/splin/121655/vyhoda_net/",
+    "lyrics": "Сколько лет прошло, всё о том же гудят провода\nВсё того же ждут самолёты\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nДолжен же растаять хоть кто-то\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nГде-то мы расстались, не помню в каких городах\nСловно это было в похмелье\nЧерез мои песни идут и идут поезда\nИсчезая в тёмном тоннеле\nЛишь бы мы проснулись в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nСколько лет пройдёт, всё о том же гудеть проводам\nВсё того же ждать самолётам\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nЛишь бы мы проснулись с тобой в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\nВыхода нет\nВыхода нет"
   },
   {
     "id": 4,
@@ -91,7 +94,8 @@
     "id": 16,
     "name": "Как жизнь без весны",
     "artist": "Гардемарины, вперёд!",
-    "url": "https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/"
+    "url": "https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/",
+    "lyrics": "Как жизнь без весны, весна без листвы,\nЛиства без грозы и гроза без молнии,\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\n\nУвы, не предскажешь беду,\nЗови, я удар отведу.\nПусть голову сам за это отдам,\nГадать о цене не по мне, любимая.\n\nДороги любви у нас нелегки,\nЗато к нам добры белый мох и клевер.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой."
   },
   {
     "id": 17,
@@ -100,8 +104,10 @@
     "url": "https://tabs.ultimate-guitar.com/tab/linkin-park/in-the-end-chords-906380",
     "shift": -2,
     "source": "Ebm",
-    "note": "Подбор по записи · версия из PDF может отличаться",
-    "raw": "[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |"
+    "note": "Слова из MP3 · расстановка аккордов примерная",
+    "raw": "[0:00 · Вступление]\n| Ebm | Db | B | Db |\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет]\nEbm\nIt starts with one One thing I don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo explain in due time All I know.\nEbm\nTime is a valuable thing\nDb\nWatch it fly by as the pendulum swings\nB\nWatch it count down ’till the end of the day\nDb\nThe clock ticks life away It’s so unreal\nEbm\nYou didn’t look out below\nDb\nWatch the time go right out the window\nB\nTrying to hold on. Didn’t even know, I wasted it all\nDb\nJust to watch you go\nEbm\nI kept everything inside\nDb\nAnd even know I tried It all fell apart\nB\nWhat it meant to be Will eventually be\nDb\nA memory of a time, when.\n\n[0:55 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[1:13 · Куплет]\nEbm\nOne thing, i don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo remind myself How I tried so hard.\nEbm\nIn spite the way you were mocking me\nDb\nActing like i was part of your property\nB\nRemembering all the times you fought with me\nDb\nI’m surprised it got so far\nEbm\nThings aren’t the way they were before\nDb\nYou wouldn’t even recognize me anymore\nB\nNot that you knew me back then\nDb\nBut it all comes back to me In the end.\nEbm\nYou kept everything inside\nDb\nAnd even know i tried it all fell apart\nB\nWhat it meant to me, will\nDb\nEventually, be a memory of a time when.\n\n[1:50 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[2:10 · Переход]\nEbm         Db\nI’ve put my trust in you\nB             Db\nPushed as far as I can go\nEbm     Db\nFor all this\nB                      Db\nThere’s only one thing you should know.\n\n[2:29 · Нарастание]\nEbm         Gb\nI’ve put my trust in you\nDb            B\nPushed as far as I can go\nEbm     Gb\nFor all this\nDb                     B\nThere’s only one thing you should know.\n\n[2:47 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[3:05 · Финал]\n| Ebm |",
+    "previous": "[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |",
+    "tempo": 105
   },
   {
     "id": 18,
@@ -123,7 +129,8 @@
     "id": 21,
     "name": "Smells Like Teen Spirit",
     "artist": "Nirvana",
-    "url": "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883"
+    "url": "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883",
+    "lyrics": "Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's over-bored, and self-assured\nOh no, I know a dirty word\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nI'm worse at what I do best\nAnd for this gift, I feel blessed\nOur little group has always been\nAnd always will until the end\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nAnd I forget just why I taste\nOh yeah, I guess it makes me smile\nI found it hard, it's hard to find\nOh well, whatever, never mind\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido\n\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial"
   },
   {
     "id": 22,
@@ -180,8 +187,9 @@
     "artist": "Breaking Benjamin",
     "url": "https://tabs.ultimate-guitar.com/tab/breaking-benjamin/the-diary-of-jane-chords-730091",
     "source": "Bbm",
-    "note": "Подбор по записи · лоу-фай кавер",
-    "raw": "[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |"
+    "note": "Инструментальный кавер · подбор по аудио",
+    "raw": "[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |",
+    "tempo": 86
   },
   {
     "id": 30,
@@ -256,7 +264,8 @@
     "id": 43,
     "name": "Искала",
     "artist": "Земфира",
-    "url": "https://akkords.pro/songs/zemfira/iskala/"
+    "url": "https://akkords.pro/songs/zemfira/iskala/",
+    "lyrics": "Я  искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, среди друзей\nИ в день, когда нашла, с ума сошла\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nДальше были звонки, ночные больше\nСлезы, нервы, любовь и стрелки в Польше\nДети, но не мои, и старые зазнобы\nКуришь каждые пять\nмы устали оба\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nГодами долгими\nНочами темными\nГодами долгими\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nЯ искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, годами долгими\nИскала тебя, ночами-чами-чами"
   },
   {
     "id": 44,
@@ -269,7 +278,8 @@
     "id": 45,
     "name": "Бобр",
     "artist": "Слава Скрипка",
-    "url": "https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/"
+    "url": "https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/",
+    "lyrics": "Сидим с бобром за столом\nВдвоём, на ужин готовим полено\nДавай поговорим, бобёр\nО том, что наболело\nСкажи, зачем же между нами плотина?\nСкажи, зачем между нами обрыв?\nЯ обниму твоё пушистое тело\nНу почему бобры так добры?\n\nСидим с бобром за столом\nЯ и он, текила, ром, точим полено\nСкажи мне честно, бобёр\nПочему, бобёр, мне так офигенно?\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nИдём с бобром мы в лесу\nНа руках его несу (Болтает хвост на весу)\nИдём вдвоём и поём\nС бобром хиты Алсу (Алсу)\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nПришли мы к дому бобра (Бобра)\nОн мне дал (Дал) с собой добра четыре ведра\nИ произнёс мне бобёр:\n«Ну всё, давай, а-а, я попёр!» (Ej!)"
   },
   {
     "id": 46,
@@ -281,6 +291,7 @@
     "id": 47,
     "name": "Валет и дама",
     "artist": "Король и Шут",
-    "url": "https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/"
+    "url": "https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/",
+    "lyrics": "Шёл с улыбкой здоровяк по ночному парку\nИ у тихого пруда повстречал гадалку\nОбратился парень к ней: \"Вот что знать хочу я\nСколько мне осталось дней? Как, скажи, умру я?\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nИ воскликнул здоровяк, руки потирая\n\"Что ты хочешь мне сказать, я не понимаю\"\nИ блеснул во мраке нож, и раздался хохот\n\"Прямо щас и прямо здесь будет тебе плохо!\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nHа тело ведьма покосилась\nИ в неизвестном направленьи\nСкрылась!\n\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\""
   }
 ]

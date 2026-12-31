@@ -1,8 +1,8 @@
 {
   "name": "tonality-offline",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "scripts": { "build": "node build.cjs && node phone.cjs", "test": "node --test test.cjs offline.test.cjs guitar.test.cjs" },
+  "scripts": { "build": "node build.cjs && node phone.cjs", "test": "node --test test.cjs offline.test.cjs guitar.test.cjs songs.test.cjs" },
   "devDependencies": {
     "@fontsource-variable/lora": "6.0.2",
     "@fontsource-variable/onest": "6.0.2",
