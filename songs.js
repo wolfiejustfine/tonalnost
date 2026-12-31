@@ -99,10 +99,33 @@ const Songs=((M)=>{
   function lookup(link,list,library) {
     const path=address(link);
     if(!path) return {};
-    const entry=list.find(x=>x.url && address(x.url)===path);
+    const entry=list.find(x=>[x.url,x.tableUrl].some(url=>url && address(url)===path));
     const found=library.find(s=>(entry && s.book===entry.id) || (s.link && address(s.link)===path));
     return {entry,found};
   }
-  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup};
+  function fromBook(entry) {
+    return {id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
+      shift:entry.defaultShift??entry.shift??entry.trial??0,raw:entry.raw,note:entry.note,tempo:entry.tempo};
+  }
+  // Only install entries introduced since the user's previous release.
+  // A deleted song stays deleted and a personal chart always wins.
+  function upgradeBook(library,builtins) {
+    const from=library.bookVersion||0;
+    if(from>=3) return false;
+    for(const entry of builtins) {
+      if((entry.introduced??1)<=from) continue;
+      if(library.songs.some(x=>x.book===entry.id || x.id==='book-'+entry.id || x.raw===entry.raw)) continue;
+      library.songs.push(fromBook(entry));
+    }
+    library.bookVersion=3;
+    return true;
+  }
+  function arrangement(s,entry) {
+    if(!entry) return null;
+    if(s.raw===entry.raw || s.edition===0) return entry;
+    if(s.raw===entry.alternate?.raw || s.edition===1) return entry.alternate;
+    return null;
+  }
+  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup,fromBook,upgradeBook,arrangement};
 })(typeof module!=='undefined'?require('./music.js'):Music);
 if(typeof module!=='undefined') module.exports=Songs;

@@ -7,7 +7,7 @@ const G=require('./guitar.js');
 const A=require('./detect-audio.js');
 const book=require('./catalog.json');
 const example=fs.readFileSync(path.join(__dirname,'song.txt'),'utf8');
-test('PDF entries, links and preferences survive the import',()=>{
+test('original PDF metadata and both audio charts survive the import',()=>{
   assert.equal(book.length,46);
   assert.equal(book.filter(x=>x.url && !x.webSource).length,40);
   assert.equal(book.filter(x=>x.url && x.webSource).length,6);
@@ -45,7 +45,8 @@ test('6-string diagrams play every required note, including slash bass',()=>{
   for(const name of ['C/G','Bb/F','G/B','F/A','D/F#','H7','F#m7b5']) check(name);
 });
 test('all bundled charts have diagrams at the default pitch and after transposition',()=>{
-  for (const song of [{source:'Am',raw:example},...book.filter(x=>x.raw)]) {
+  const charts=require('./book.cjs')().flatMap(e=>[e,e.alternate]).filter(e=>e?.raw);
+  for (const song of [{source:'Am',raw:example},...charts]) {
     const chart=M.parse(song.raw);
     for(let shift=-6;shift<6;shift++) {
       const plan=G.plan({...song,shift},chart);

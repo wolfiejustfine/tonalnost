@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="tonality-version" content="71e5cc1b177fdf77">
+<meta name="tonality-version" content="61b61f416093cb86">
 <link rel="manifest" href="./app.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>Тональность</title>
@@ -869,8 +869,15 @@ h1[tabindex="-1"]:focus { outline:none }
 .harmony { position:relative; height:max(24px,1.31em); font-weight:700; color:var(--warm); font-size:.92em; line-height:1.24 }
 .harmony>* { position:absolute; display:inline; font:inherit; text-align:left; bottom:0; border-radius:4px; max-width:100%; white-space:nowrap }
 .harmony button { min-width:24px; min-height:24px; scroll-margin-block:72px }
-.harmony button:hover,.harmony .playing { background:#ffeadc; box-shadow:0 0 0 3px #ffeadc; color:#a53810 }
+.harmony .playing { background:#ffeadc; box-shadow:0 0 0 3px #ffeadc; color:#a53810 }
+@media (hover:hover) {
+  .harmony button:hover { background:#ffeadc; box-shadow:0 0 0 3px #ffeadc; color:#a53810 }
+}
 .harmony span { color:var(--muted) }
+#score .chord-row { display:flex; flex-wrap:wrap; height:auto; gap:0 .8em; font-size:1.13em; break-inside:avoid }
+#score .chord-row button { position:static; min-height:44px; min-width:44px }
+#score .chord-row+.label { margin-top:.85em }
+#score .label:has(+.chord-row) { margin-bottom:.2em }
 .rest { height:.93em }
 .words { margin-bottom:.28em }
 h2 { font-size:21px; line-height:1.25; font-weight:700; letter-spacing:-.65px }
@@ -985,6 +992,8 @@ body.reading #score { font-size:24px }
   button:not(:disabled):active:not(.black) { transform:none }
 }
 @media screen and (max-width:900px) {
+  .brief .listen .heading,.brief #palette { display:none }
+  .brief .listen { padding-top:0; margin-top:0 }
   html { -webkit-text-size-adjust:100%; scroll-padding-block:65px 24px }
   body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right) }
   .workspace,body.reading .workspace { display:block; width:100%; max-width:740px; padding:calc(4px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom)) }
@@ -1144,11 +1153,10 @@ body.touch-focus dialog .heading button:focus-visible { outline:none }
 #progress { width:100%; height:100%; background:var(--warm); transform:scaleX(0); transform-origin:0 50% }
 #score .harmony .current { background:var(--action); color:var(--surface); box-shadow:0 0 0 3px var(--action) }
 #score .harmony button { scroll-margin-block:145px }
-#missingWords { margin:8px var(--pad) 0 }
-#attachWords,#playHere { min-height:44px }
-#missingWords+#chartNote { margin-top:5px }
+#attachWords { width:100% }
+#playHere { min-height:44px }
 #playHere { margin:8px 0 -7px }
-body.reading #missingWords,body.reading #chartNote { display:none }
+body.reading #chartNote { display:none }
 body.performing { overflow-anchor:none }
 body.performing #toast { bottom:max(22px,env(safe-area-inset-bottom)) }
 #extra { width:min(94%,420px); padding:16px 18px 20px }
@@ -1303,9 +1311,6 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
       <div class="progress-track"><div id="progress"></div></div>
     </div>
     <button id="playHint" class="link" hidden></button>
-    <div id="missingWords" hidden>
-      <button id="attachWords" class="link accent" data-icon="plus">Добавить слова</button>
-    </div>
     <p id="chartNote" hidden></p>
     <div id="score" role="group" aria-label="Текст с аккордами"></div>
   </article>
@@ -1339,7 +1344,11 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
       <button id="bigger" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
     </div>
     <button id="stage" data-icon="expand">Режим чтения</button>
+    <button id="switchChart" hidden>Другой подбор</button>
     <button id="edit" data-icon="edit">Изменить песню</button>
+    <div id="missingWords" hidden>
+      <button id="attachWords" data-icon="plus">Добавить слова</button>
+    </div>
     <button id="lyricsOpen" data-icon="words">Слова песни</button>
     <a id="sourceLink" target="_blank" rel="noopener noreferrer" data-icon="chain" hidden>Открыть подбор онлайн</a>
     <details id="exportSong">
@@ -1376,7 +1385,7 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
     <div class="heading speed-head"><label for="gain">Громкость</label><strong id="gainValue"></strong></div>
     <input id="gain" type="range" min="0" max="100">
   </div>
-  <p>Прокрутка следует за аккордами. Уменьшите темп, чтобы замедлить её. Если нужно начать с другой строки, нажмите на её аккорд.</p>
+  <p>Уменьшите темп, чтобы замедлить прокрутку. Чтобы начать с другой строки, нажмите на её аккорд.</p>
   <div class="footer"><button id="defaultTempo" class="btn plain">Сбросить темп</button><button class="btn primary" data-close>Готово</button></div>
 </dialog>
 <dialog id="urlDialog" aria-labelledby="urlTitle">
@@ -1486,6 +1495,7 @@ body:has(#urlDialog[open],#lyricsDialog[open]) #editor[open] { visibility:hidden
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="heading"><h2 id="guideTitle">Как подобрать тональность</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
   <h3>Как играть под прокрутку</h3>
+  <p>В песнях с пометкой «Основные ходы» показаны только известные фрагменты. Если слова идут отдельным блоком, после последнего аккорда текст продолжает прокручиваться без сопровождения. Слова можно добавить через «…» в песне.</p>
   <p>Нажмите ▶ для запуска. Эта же кнопка ставит песню на паузу. В меню «…» выберите «Прокрутка и звук», чтобы настроить темп, количество долей на аккорд и громкость. Настройки и тональность запоминаются для каждой песни на этом устройстве.</p>
   <p>В настройках темпа вместо «Без звука» выберите «Бас», «Ритм» или «Бас и ритм». Аккомпанемент идёт в заданном темпе по аккордам песни. Микрофон не нужен. Если сбились, нажмите на аккорд в тексте и выберите «Играть отсюда».</p>
   <h3>Если петь высоко</h3>
@@ -2113,15 +2123,38 @@ const Songs=((M)=>{
   function lookup(link,list,library) {
     const path=address(link);
     if(!path) return {};
-    const entry=list.find(x=>x.url && address(x.url)===path);
+    const entry=list.find(x=>[x.url,x.tableUrl].some(url=>url && address(url)===path));
     const found=library.find(s=>(entry && s.book===entry.id) || (s.link && address(s.link)===path));
     return {entry,found};
   }
-  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup};
+  function fromBook(entry) {
+    return {id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
+      shift:entry.defaultShift??entry.shift??entry.trial??0,raw:entry.raw,note:entry.note,tempo:entry.tempo};
+  }
+  // Only install entries introduced since the user's previous release.
+  // A deleted song stays deleted and a personal chart always wins.
+  function upgradeBook(library,builtins) {
+    const from=library.bookVersion||0;
+    if(from>=3) return false;
+    for(const entry of builtins) {
+      if((entry.introduced??1)<=from) continue;
+      if(library.songs.some(x=>x.book===entry.id || x.id==='book-'+entry.id || x.raw===entry.raw)) continue;
+      library.songs.push(fromBook(entry));
+    }
+    library.bookVersion=3;
+    return true;
+  }
+  function arrangement(s,entry) {
+    if(!entry) return null;
+    if(s.raw===entry.raw || s.edition===0) return entry;
+    if(s.raw===entry.alternate?.raw || s.edition===1) return entry.alternate;
+    return null;
+  }
+  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup,fromBook,upgradeBook,arrangement};
 })(typeof module!=='undefined'?require('./music.js'):Music);
 if(typeof module!=='undefined') module.exports=Songs;
 
-const catalog = [{"id":1,"name":"Лететь","lyrics":"Однажды он сказал\nТвой полет всего лишь сон!\nИ ты летать не стал\nСтал таким, как он\nИ по земле ходить\nНаучился, как ребенок ты\nНо все не мог забыть\nТой прозрачной высоты\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, все то, что жаль\n\nОднажды ты привык\nИ почти не стал мечтать\nНо только чей-то крик\nВдруг позвал летать\nИ поднял ты глаза\nВ высоту, где голоса плывут\nТам люди в не-, в небесах\nИ тебя с собой зовут\n\nПолететь по белому свету\nСтать одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставить все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, оставив все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь, лететь, лететь, лететь\nИ не думать, как приземлиться\nА у птиц свободе учиться\nЛететь, лететь, лететь, лететь\n\nНа-на-на-на-на-на-на-на\nЛететь куда-то вдаль\nНа-на-на-на-на-на-на-на\nОставив, все то, что жаль\n\nОднажды он сказал","artist":"Амега","url":"https://akkords.pro/songs/amega/letet/","webSource":true},{"id":2,"name":"От заката до рассвета","artist":"Место встречи","url":"https://amdm.ru/akkordi/mesto_vstrechi/5040/ot_zakata_do_rassveta/"},{"id":3,"name":"Выхода нет","artist":"Сплин","url":"https://amdm.ru/akkordi/splin/121655/vyhoda_net/","lyrics":"Сколько лет прошло, всё о том же гудят провода\nВсё того же ждут самолёты\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nДолжен же растаять хоть кто-то\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nГде-то мы расстались, не помню в каких городах\nСловно это было в похмелье\nЧерез мои песни идут и идут поезда\nИсчезая в тёмном тоннеле\nЛишь бы мы проснулись в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nСколько лет пройдёт, всё о том же гудеть проводам\nВсё того же ждать самолётам\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nЛишь бы мы проснулись с тобой в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\nВыхода нет\nВыхода нет"},{"id":4,"name":"Сансара","artist":"Баста","url":"https://amdm.ru/akkordi/basta/159636/sansara/"},{"id":5,"name":"Люби меня люби","artist":"Гречка","url":"https://amdm.ru/akkordi/grechka/163159/lyubi_menya_lyubi/"},{"id":6,"name":"Дорога в облака","artist":"Браво","url":"https://amdm.ru/akkordi/bravo/97301/doroga_v_oblaka/"},{"id":7,"name":"Проклятый старый дом","artist":"Король и Шут","url":"https://amdm.ru/akkordi/korol_i_shut/1034/proklyatyy_staryy_dom/"},{"id":8,"name":"House of the Rising Sun","artist":"The Animals","url":"https://akkords.pro/songs/animals/the-house-of-the-rising-sun/","webSource":true},{"id":9,"name":"Песня друзей","artist":"Бременские музыканты","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/23138/bremenskie_muzykanty_pesnya_druzey/"},{"id":10,"name":"Медведица","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/24025/medvedica/"},{"id":11,"name":"Утекай","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/3106/utekay/"},{"id":12,"name":"Rape Me","artist":"Nirvana","url":"https://akkords.pro/songs/nirvana/rape-me/","webSource":true},{"id":13,"name":"Heart Shaped Box","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/heart-shaped-box-chords-53240","shift":-5,"target":"B"},{"id":14,"name":"Duck Tales","artist":"Darren Criss","url":"https://tabs.ultimate-guitar.com/tab/darren-criss/duck-tales-chords-1102216"},{"id":15,"name":"Прекрасное далёко","artist":"Гостья из будущего","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/3018/gostya_iz_budushchego_prekrasnoe_dalyoko/","shift":-4,"target":"Gm"},{"id":16,"name":"Как жизнь без весны","artist":"Гардемарины, вперёд!","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/","lyrics":"Как жизнь без весны, весна без листвы,\nЛиства без грозы и гроза без молнии,\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\n\nУвы, не предскажешь беду,\nЗови, я удар отведу.\nПусть голову сам за это отдам,\nГадать о цене не по мне, любимая.\n\nДороги любви у нас нелегки,\nЗато к нам добры белый мох и клевер.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой."},{"id":17,"name":"In the End","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/in-the-end-chords-906380","shift":-2,"source":"Ebm","note":"Слова из MP3 · расстановка аккордов примерная","raw":"[0:00 · Вступление]\n| Ebm | Db | B | Db |\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет]\nEbm\nIt starts with one One thing I don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo explain in due time All I know.\nEbm\nTime is a valuable thing\nDb\nWatch it fly by as the pendulum swings\nB\nWatch it count down ’till the end of the day\nDb\nThe clock ticks life away It’s so unreal\nEbm\nYou didn’t look out below\nDb\nWatch the time go right out the window\nB\nTrying to hold on. Didn’t even know, I wasted it all\nDb\nJust to watch you go\nEbm\nI kept everything inside\nDb\nAnd even know I tried It all fell apart\nB\nWhat it meant to be Will eventually be\nDb\nA memory of a time, when.\n\n[0:55 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[1:13 · Куплет]\nEbm\nOne thing, i don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo remind myself How I tried so hard.\nEbm\nIn spite the way you were mocking me\nDb\nActing like i was part of your property\nB\nRemembering all the times you fought with me\nDb\nI’m surprised it got so far\nEbm\nThings aren’t the way they were before\nDb\nYou wouldn’t even recognize me anymore\nB\nNot that you knew me back then\nDb\nBut it all comes back to me In the end.\nEbm\nYou kept everything inside\nDb\nAnd even know i tried it all fell apart\nB\nWhat it meant to me, will\nDb\nEventually, be a memory of a time when.\n\n[1:50 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[2:10 · Переход]\nEbm         Db\nI’ve put my trust in you\nB             Db\nPushed as far as I can go\nEbm     Db\nFor all this\nB                      Db\nThere’s only one thing you should know.\n\n[2:29 · Нарастание]\nEbm         Gb\nI’ve put my trust in you\nDb            B\nPushed as far as I can go\nEbm     Gb\nFor all this\nDb                     B\nThere’s only one thing you should know.\n\n[2:47 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[3:05 · Финал]\n| Ebm |","previous":"[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |","tempo":105},{"id":18,"name":"Why Don’t You Get a Job?","artist":"The Offspring","url":"https://tabs.ultimate-guitar.com/tab/the-offspring/why-dont-you-get-a-job-chords-716585"},{"id":19,"name":"Сид и Ненси","artist":"Lumen","url":"https://akkords.pro/songs/lumen/sid-i-nensi/","webSource":true},{"id":20,"name":"Omen","artist":"The Prodigy","url":"https://tabs.ultimate-guitar.com/tab/the-prodigy/omen-tabs-803638"},{"id":21,"name":"Smells Like Teen Spirit","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883","lyrics":"Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's over-bored, and self-assured\nOh no, I know a dirty word\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nI'm worse at what I do best\nAnd for this gift, I feel blessed\nOur little group has always been\nAnd always will until the end\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nAnd I forget just why I taste\nOh yeah, I guess it makes me smile\nI found it hard, it's hard to find\nOh well, whatever, never mind\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido\n\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial"},{"id":22,"name":"I Hate Everything About You","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/i-hate-everything-about-you-chords-1049444","shift":-4,"target":"Cm"},{"id":23,"name":"Чёрная луна","url":"https://tabs.ultimate-guitar.com/tab/2415803","shift":-6,"target":"C#m"},{"id":24,"name":"What I’ve Done","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/what-ive-done-chords-746410","shift":-7,"target":"Am"},{"id":25,"name":"Frozen — Let It Go","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/frozen-let-it-go-chords-1445224","shift":5,"target":"Am"},{"id":26,"name":"Further on Up the Road","artist":"Johnny Cash","url":"https://tabs.ultimate-guitar.com/tab/johnny-cash/further-on-up-the-road-chords-409706"},{"id":27,"name":"Кончится лето","url":"https://tabs.ultimate-guitar.com/tab/2411825"},{"id":28,"name":"Северный ветер","artist":"Линда","url":"https://ukula.ru/singer/99394-linda-severnyy-veter.html","target":"Cm"},{"id":29,"name":"The Diary of Jane","trial":-1,"artist":"Breaking Benjamin","url":"https://tabs.ultimate-guitar.com/tab/breaking-benjamin/the-diary-of-jane-chords-730091","source":"Bbm","note":"Инструментальный кавер · подбор по аудио","raw":"[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |","tempo":86},{"id":30,"name":"Королевна","artist":"Мельница","url":"https://akkords.pro/songs/melnitsa/korolevna/","webSource":true},{"id":31,"name":"Дракон","artist":"Мельница","url":"https://akkords.fun/rus/melnitsa/drakon/","webSource":true},{"id":32,"name":"Двери Тамерлана","artist":"Мельница","url":"https://akkords.pro/songs/melnitsa/dveri-tamerlana/"},{"id":33,"name":"Around the World (La La La La La)","artist":"ATC","url":"https://tabs.ultimate-guitar.com/tab/atc-a-touch-of-class/around-the-world-la-la-la-la-la-chords-1751493"},{"id":34,"name":"Roulette","artist":"System of a Down","url":"https://tabs.ultimate-guitar.com/tab/system-of-a-down/roulette-chords-948592"},{"id":35,"name":"Fine Again","artist":"Seether","url":"https://tabs.ultimate-guitar.com/tab/seether/fine-again-chords-35763"},{"id":37,"name":"Russians","artist":"Sting","url":"https://tabs.ultimate-guitar.com/tab/sting/russians-chords-1498283","shift":-1,"target":"Bm"},{"id":38,"name":"We Will Rock You","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/we-will-rock-you-chords-1022937"},{"id":39,"name":"I Want to Break Free","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/i-want-to-break-free-chords-100919"},{"id":40,"name":"Jango","artist":"Django Unchained","url":"https://tabs.ultimate-guitar.com/tab/misc-soundtrack/django-unchained-theme-chords-1753358"},{"id":41,"name":"Той ден","artist":"Океан Ельзи","url":"https://187.amdm.ru/akkordi/okean_elzi/5614/toy_den/"},{"id":42,"name":"Moana — You’re Welcome","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/moana-youre-welcome-chords-1904336"},{"id":43,"name":"Искала","artist":"Земфира","url":"https://akkords.pro/songs/zemfira/iskala/","lyrics":"Я  искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, среди друзей\nИ в день, когда нашла, с ума сошла\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nДальше были звонки, ночные больше\nСлезы, нервы, любовь и стрелки в Польше\nДети, но не мои, и старые зазнобы\nКуришь каждые пять\nмы устали оба\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nГодами долгими\nНочами темными\nГодами долгими\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nЯ искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, годами долгими\nИскала тебя, ночами-чами-чами"},{"id":44,"name":"Gone Forever","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/gone-forever-chords-977541","shift":5},{"id":45,"name":"Бобр","artist":"Слава Скрипка","url":"https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/","lyrics":"Сидим с бобром за столом\nВдвоём, на ужин готовим полено\nДавай поговорим, бобёр\nО том, что наболело\nСкажи, зачем же между нами плотина?\nСкажи, зачем между нами обрыв?\nЯ обниму твоё пушистое тело\nНу почему бобры так добры?\n\nСидим с бобром за столом\nЯ и он, текила, ром, точим полено\nСкажи мне честно, бобёр\nПочему, бобёр, мне так офигенно?\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nИдём с бобром мы в лесу\nНа руках его несу (Болтает хвост на весу)\nИдём вдвоём и поём\nС бобром хиты Алсу (Алсу)\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nПришли мы к дому бобра (Бобра)\nОн мне дал (Дал) с собой добра четыре ведра\nИ произнёс мне бобёр:\n«Ну всё, давай, а-а, я попёр!» (Ej!)"},{"id":46,"name":"Солнце Монако","artist":"Люся Чеботина","url":"https://86.amdm.ru/akkordi/lyusya_chebotina/187840/solnce_monako/"},{"id":47,"name":"Валет и дама","artist":"Король и Шут","url":"https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/","lyrics":"Шёл с улыбкой здоровяк по ночному парку\nИ у тихого пруда повстречал гадалку\nОбратился парень к ней: \"Вот что знать хочу я\nСколько мне осталось дней? Как, скажи, умру я?\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nИ воскликнул здоровяк, руки потирая\n\"Что ты хочешь мне сказать, я не понимаю\"\nИ блеснул во мраке нож, и раздался хохот\n\"Прямо щас и прямо здесь будет тебе плохо!\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nHа тело ведьма покосилась\nИ в неизвестном направленьи\nСкрылась!\n\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\""}];
+const catalog = [{"id":1,"name":"Лететь","lyrics":"Однажды он сказал\nТвой полет всего лишь сон!\nИ ты летать не стал\nСтал таким, как он\nИ по земле ходить\nНаучился, как ребенок ты\nНо все не мог забыть\nТой прозрачной высоты\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, все то, что жаль\n\nОднажды ты привык\nИ почти не стал мечтать\nНо только чей-то крик\nВдруг позвал летать\nИ поднял ты глаза\nВ высоту, где голоса плывут\nТам люди в не-, в небесах\nИ тебя с собой зовут\n\nПолететь по белому свету\nСтать одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставить все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, оставив все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь, лететь, лететь, лететь\nИ не думать, как приземлиться\nА у птиц свободе учиться\nЛететь, лететь, лететь, лететь\n\nНа-на-на-на-на-на-на-на\nЛететь куда-то вдаль\nНа-на-на-на-на-на-на-на\nОставив, все то, что жаль\n\nОднажды он сказал","artist":"Амега","url":"https://akkords.pro/songs/amega/letet/","webSource":true,"tableUrl":"https://amdm.ru/akkordi/amega/138922/letet/","raw":"[Куплет]\nCm    Gm    F    Eb\n\n[Припев]\nCm    Gm    Bb    F\n\n[Слова]\nОднажды он сказал\nТвой полет всего лишь сон!\nИ ты летать не стал\nСтал таким, как он\nИ по земле ходить\nНаучился, как ребенок ты\nНо все не мог забыть\nТой прозрачной высоты\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, все то, что жаль\n\nОднажды ты привык\nИ почти не стал мечтать\nНо только чей-то крик\nВдруг позвал летать\nИ поднял ты глаза\nВ высоту, где голоса плывут\nТам люди в не-, в небесах\nИ тебя с собой зовут\n\nПолететь по белому свету\nСтать одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставить все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь куда-то вдаль\nИ не думать, как приземлиться\nА у птиц свободе учиться\nОставив, оставив все то, что жаль\n\nИ лететь по белому свету\nСтав одним движением ветра\nЛететь, лететь, лететь, лететь\nИ не думать, как приземлиться\nА у птиц свободе учиться\nЛететь, лететь, лететь, лететь\n\nНа-на-на-на-на-на-на-на\nЛететь куда-то вдаль\nНа-на-на-на-на-на-на-на\nОставив, все то, что жаль\n\nОднажды он сказал","source":"Cm","defaultShift":-3,"brief":true,"note":"Без каподастра на три полутона ниже. Слова без разметки.","introduced":3},{"id":2,"name":"От заката до рассвета","artist":"Место встречи","url":"https://amdm.ru/akkordi/mesto_vstrechi/5040/ot_zakata_do_rassveta/","raw":"[Основной ход]\nC    Am    Em","source":"C","defaultShift":0,"brief":true,"note":"","introduced":3,"alternate":{"raw":"[Другой подбор]\nC    E    Am    F","source":"C","defaultShift":0,"brief":true,"note":""}},{"id":3,"name":"Выхода нет","artist":"Сплин","url":"https://amdm.ru/akkordi/splin/121655/vyhoda_net/","lyrics":"Сколько лет прошло, всё о том же гудят провода\nВсё того же ждут самолёты\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nДолжен же растаять хоть кто-то\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nГде-то мы расстались, не помню в каких городах\nСловно это было в похмелье\nЧерез мои песни идут и идут поезда\nИсчезая в тёмном тоннеле\nЛишь бы мы проснулись в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nСколько лет пройдёт, всё о том же гудеть проводам\nВсё того же ждать самолётам\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nЛишь бы мы проснулись с тобой в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\nВыхода нет\nВыхода нет","tableUrl":"https://mychords.net/en/splin/240181-splin-vykhoda-net.html","raw":"[Вступление]\nEm\n\n[Куплет]\nC    G    D    Em    C    G\n\n[Припев]\nEm    C    G    D\n\n[Конец припева]\nC    D    Em\n\n[Слова]\nСколько лет прошло, всё о том же гудят провода\nВсё того же ждут самолёты\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nДолжен же растаять хоть кто-то\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nГде-то мы расстались, не помню в каких городах\nСловно это было в похмелье\nЧерез мои песни идут и идут поезда\nИсчезая в тёмном тоннеле\nЛишь бы мы проснулись в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\n\nСколько лет пройдёт, всё о том же гудеть проводам\nВсё того же ждать самолётам\nДевочка с глазами из самого синего льда\nТает под огнём пулемёта\nЛишь бы мы проснулись с тобой в одной постели\n\nСкоро рассвет, выхода нет\nКлюч поверни и полетели\nНужно писать в чью-то тетрадь\nКровью, как в метрополитене\nВыхода нет\nВыхода нет\nВыхода нет\nВыхода нет","source":"Em","defaultShift":0,"brief":true,"note":"Слова без разметки.","introduced":3},{"id":4,"name":"Сансара","artist":"Баста","url":"https://amdm.ru/akkordi/basta/159636/sansara/","tableUrl":"https://mychords.net/en/basta/92494-basta-sansara.html","raw":"[Вступление]\nC    Am    Em    D\n\n[Куплет]\nC    Am    Em\n\n[Припев]\nAm    C    G    D\nAm    C    Em    D","source":"Em","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":5,"name":"Люби меня люби","artist":"Гречка","url":"https://amdm.ru/akkordi/grechka/163159/lyubi_menya_lyubi/","tableUrl":"https://mychords.net/ru/grechka/101638-grechka-lyubi-menya-lyubi.html","raw":"[Основной ход]\nBbm    Db    Ab    Gb","source":"Bbm","defaultShift":-1,"brief":true,"note":"В записи на полтона выше.","introduced":3},{"id":6,"name":"Дорога в облака","artist":"Браво","url":"https://amdm.ru/akkordi/bravo/97301/doroga_v_oblaka/","tableUrl":"https://mychords.net/en/bravo/5966-bravo-doroga-v-oblaka.html","raw":"[Куплет]\nGm    Cm    Gm\n\n[Переход]\nD7    Gm\nF    Gm\nEb    D7\n\n[Припев]\nD7    Gm    Cm    Dm    Eb\nCm    Gm    Eb    D7    Gm","source":"Gm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":7,"name":"Проклятый старый дом","artist":"Король и Шут","url":"https://amdm.ru/akkordi/korol_i_shut/1034/proklyatyy_staryy_dom/","tableUrl":"https://akkords.pro/songs/korol-i-shut/prokljatyj-staryj-dom/","raw":"[Вступление]\nBm    A    Em    G\n\n[Куплет]\nBm    A    Em    F#m\nG    A    F#m    Bm\n\n[Припев]\nBm    G    A    F#m    Bm\n\n[Проигрыш]\nG    A    D    Bm","source":"Bm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":8,"name":"House of the Rising Sun","artist":"The Animals","url":"https://akkords.pro/songs/animals/the-house-of-the-rising-sun/","webSource":true,"tableUrl":"https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688","raw":"[Основной ход]\nAm    C    D    F\nAm    C    E\nAm    C    D    F\nAm    E    Am","source":"Am","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":9,"name":"Песня друзей","artist":"Бременские музыканты","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/23138/bremenskie_muzykanty_pesnya_druzey/","tableUrl":"https://mychords.net/ru/bremenskiye-muzykanty/283118-iz-mf-bremenskiye-muzykanty-pesnya-druzey-nichego.html","raw":"[Куплет]\nC    Em    Dm    G\nC    Em    Am\nDm    G    C    Am\n\n[Проигрыш]\nC    Bb    C    Eb","source":"C","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":10,"name":"Медведица","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/24025/medvedica/","raw":"[Основной ход]\nAm    F    C    E","source":"Am","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":11,"name":"Утекай","artist":"Мумий Тролль","url":"https://amdm.ru/akkordi/mumiy_troll/3106/utekay/","raw":"[Куплет]\nBm    E    Em    Bm\nE    Em    Bm\nE    F#\n\n[Припев]\nBm    D    E    F#    Bm","source":"Bm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":12,"name":"Rape Me","artist":"Nirvana","url":"https://akkords.pro/songs/nirvana/rape-me/","webSource":true,"tableUrl":"https://tabs.ultimate-guitar.com/tab/nirvana/rape-me-chords-841026","raw":"[Основной ход]\nAm    C    E    G","source":"Am","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":13,"name":"Heart Shaped Box","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/heart-shaped-box-chords-53240","shift":-5,"target":"B","raw":"[Основной ход]\nA    F    D","source":"A","defaultShift":-5,"brief":true,"note":"От A на пять полутонов вниз получается E. Пометка B в PDF с этим сдвигом расходится.","introduced":3},{"id":14,"name":"Duck Tales","artist":"Darren Criss","url":"https://tabs.ultimate-guitar.com/tab/darren-criss/duck-tales-chords-1102216"},{"id":15,"name":"Прекрасное далёко","artist":"Гостья из будущего","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/3018/gostya_iz_budushchego_prekrasnoe_dalyoko/","shift":-4,"target":"Gm","raw":"[Куплет]\nBm    Em    F#    Bm\nG    A    D\nEm    F#\n\n[Припев]\nBm    Em    F#    Bm\nG    D    A    D","source":"Bm","defaultShift":-4,"brief":true,"note":"","introduced":3},{"id":16,"name":"Как жизнь без весны","artist":"Гардемарины, вперёд!","url":"https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/","lyrics":"Как жизнь без весны, весна без листвы,\nЛиства без грозы и гроза без молнии,\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\n\nУвы, не предскажешь беду,\nЗови, я удар отведу.\nПусть голову сам за это отдам,\nГадать о цене не по мне, любимая.\n\nДороги любви у нас нелегки,\nЗато к нам добры белый мох и клевер.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.","raw":"[Основной ход]\nDm    Gm    A    Dm    Bb\nGm    A    Dm    D7\nGm    A    Dm    Bb\nGm    A    Dm\n\n[Дальше]\nBb    Dm\nBb    C    Dm    D7\n\n[Слова]\nКак жизнь без весны, весна без листвы,\nЛиства без грозы и гроза без молнии,\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\nТак годы скучны без права любви\nЛететь на призыв или стон безмолвный твой.\n\nУвы, не предскажешь беду,\nЗови, я удар отведу.\nПусть голову сам за это отдам,\nГадать о цене не по мне, любимая.\n\nДороги любви у нас нелегки,\nЗато к нам добры белый мох и клевер.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\nПолны соловьи счастливой тоски,\nИ вёсны щедры, возвратясь на север к нам.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.\n\nЗемля, где так много разлук,\nСама повенчает нас вдруг\nЗа то, что верны мы птицам весны,\nОни и зимой нам слышны, любимый мой.","source":"Dm","defaultShift":0,"brief":true,"note":"Слова без разметки.","introduced":3},{"id":17,"name":"In the End","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/in-the-end-chords-906380","shift":-2,"source":"Ebm","note":"Слова из MP3 · расстановка аккордов примерная","raw":"[0:00 · Вступление]\n| Ebm | Db | B | Db |\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет]\nEbm\nIt starts with one One thing I don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo explain in due time All I know.\nEbm\nTime is a valuable thing\nDb\nWatch it fly by as the pendulum swings\nB\nWatch it count down ’till the end of the day\nDb\nThe clock ticks life away It’s so unreal\nEbm\nYou didn’t look out below\nDb\nWatch the time go right out the window\nB\nTrying to hold on. Didn’t even know, I wasted it all\nDb\nJust to watch you go\nEbm\nI kept everything inside\nDb\nAnd even know I tried It all fell apart\nB\nWhat it meant to be Will eventually be\nDb\nA memory of a time, when.\n\n[0:55 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[1:13 · Куплет]\nEbm\nOne thing, i don’t know why\nDb\nIt doesn’t even matter how hard you try\nB\nKeep that in mind I designed this rhyme\nDb\nTo remind myself How I tried so hard.\nEbm\nIn spite the way you were mocking me\nDb\nActing like i was part of your property\nB\nRemembering all the times you fought with me\nDb\nI’m surprised it got so far\nEbm\nThings aren’t the way they were before\nDb\nYou wouldn’t even recognize me anymore\nB\nNot that you knew me back then\nDb\nBut it all comes back to me In the end.\nEbm\nYou kept everything inside\nDb\nAnd even know i tried it all fell apart\nB\nWhat it meant to me, will\nDb\nEventually, be a memory of a time when.\n\n[1:50 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[2:10 · Переход]\nEbm         Db\nI’ve put my trust in you\nB             Db\nPushed as far as I can go\nEbm     Db\nFor all this\nB                      Db\nThere’s only one thing you should know.\n\n[2:29 · Нарастание]\nEbm         Gb\nI’ve put my trust in you\nDb            B\nPushed as far as I can go\nEbm     Gb\nFor all this\nDb                     B\nThere’s only one thing you should know.\n\n[2:47 · Припев]\nEbm             Gb\nI tried so hard and got so far\nDb                B\nBut in the end It doesn’t even matter\nEbm              Gb\nI had to fall To lose it all\nDb                B\nBut in the end It doesn’t even matter.\n\n[3:05 · Финал]\n| Ebm |","previous":"[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |","tempo":105,"tableUrl":"https://www.e-chords.com/acordes/linkin-park/in-the-end","defaultShift":-1,"alternate":{"raw":"[Основной ход]\nEm    D    C    D\n\n[Слова]\nIt starts with one One thing I don’t know why\nIt doesn’t even matter how hard you try\nKeep that in mind I designed this rhyme\nTo explain in due time All I know.\nTime is a valuable thing\nWatch it fly by as the pendulum swings\nWatch it count down ’till the end of the day\nThe clock ticks life away It’s so unreal\nYou didn’t look out below\nWatch the time go right out the window\nTrying to hold on. Didn’t even know, I wasted it all\nJust to watch you go\nI kept everything inside\nAnd even know I tried It all fell apart\nWhat it meant to be Will eventually be\nA memory of a time, when.\nI tried so hard and got so far\nBut in the end It doesn’t even matter\nI had to fall To lose it all\nBut in the end It doesn’t even matter.\nOne thing, i don’t know why\nIt doesn’t even matter how hard you try\nKeep that in mind I designed this rhyme\nTo remind myself How I tried so hard.\nIn spite the way you were mocking me\nActing like i was part of your property\nRemembering all the times you fought with me\nI’m surprised it got so far\nThings aren’t the way they were before\nYou wouldn’t even recognize me anymore\nNot that you knew me back then\nBut it all comes back to me In the end.\nYou kept everything inside\nAnd even know i tried it all fell apart\nWhat it meant to me, will\nEventually, be a memory of a time when.\nI tried so hard and got so far\nBut in the end It doesn’t even matter\nI had to fall To lose it all\nBut in the end It doesn’t even matter.\nI’ve put my trust in you\nPushed as far as I can go\nFor all this\nThere’s only one thing you should know.\nI’ve put my trust in you\nPushed as far as I can go\nFor all this\nThere’s only one thing you should know.\nI tried so hard and got so far\nBut in the end It doesn’t even matter\nI had to fall To lose it all\nBut in the end It doesn’t even matter.","source":"Em","defaultShift":-2,"brief":true,"note":"Слова без разметки."}},{"id":18,"name":"Why Don’t You Get a Job?","artist":"The Offspring","url":"https://tabs.ultimate-guitar.com/tab/the-offspring/why-dont-you-get-a-job-chords-716585"},{"id":19,"name":"Сид и Нэнси","artist":"Lumen","url":"https://akkords.pro/songs/lumen/sid-i-nensi/","webSource":true,"alias":"Сид и Ненси","tableUrl":"https://mychords.net/ru/lumen/93269-lumen-lyumen-sid-i-nyensi.html","raw":"[Основной ход]\nEm    D    C\nD    D#    Em","source":"Em","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":20,"name":"Omen","artist":"The Prodigy","url":"https://tabs.ultimate-guitar.com/tab/the-prodigy/omen-tabs-803638"},{"id":21,"name":"Smells Like Teen Spirit","artist":"Nirvana","url":"https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883","lyrics":"Load up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's over-bored, and self-assured\nOh no, I know a dirty word\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nI'm worse at what I do best\nAnd for this gift, I feel blessed\nOur little group has always been\nAnd always will until the end\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nAnd I forget just why I taste\nOh yeah, I guess it makes me smile\nI found it hard, it's hard to find\nOh well, whatever, never mind\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido\n\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial","raw":"[Основной ход]\nF5    Bb5    Ab5    Db5\n\n[Слова]\nLoad up on guns, bring your friends\nIt's fun to lose and to pretend\nShe's over-bored, and self-assured\nOh no, I know a dirty word\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nI'm worse at what I do best\nAnd for this gift, I feel blessed\nOur little group has always been\nAnd always will until the end\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido, yeah\nHey, yey\n\nAnd I forget just why I taste\nOh yeah, I guess it makes me smile\nI found it hard, it's hard to find\nOh well, whatever, never mind\n\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello, how low?\nHello, hello, hello\n\nWith the lights out, it's less dangerous\nHere we are now, entertain us\nI feel stupid and contagious\nHere we are now, entertain us\nA mulatto, an albino\nA mosquito, my libido\n\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial, a denial\nA denial","source":"F","defaultShift":0,"brief":true,"note":"По памяти. F обозначает опорную ноту, в квинтах нет терции. Слова без разметки.","introduced":3},{"id":22,"name":"I Hate Everything About You","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/i-hate-everything-about-you-chords-1049444","shift":-4,"target":"Cm","raw":"[Куплет]\nEm    C\n\n[Предприпев]\nD    C\n\n[Припев]\nEm    C    G    D\nEm    C    D    G    D\n\n[Бридж]\nC    D    Em    D","source":"Em","defaultShift":-4,"brief":true,"note":"","introduced":3},{"id":23,"name":"Чёрная луна","url":"https://tabs.ultimate-guitar.com/tab/2415803","shift":-6,"target":"C#m","raw":"[Куплет]\nGm    Eb    D    Gm\n\n[Припев]\nGm    Cm    Gm    Cm    Eb    D","source":"Gm","defaultShift":-6,"brief":true,"note":"","introduced":3},{"id":24,"name":"What I’ve Done","artist":"Linkin Park","url":"https://tabs.ultimate-guitar.com/tab/linkin-park/what-ive-done-chords-746410","shift":-7,"target":"Am","raw":"[Припев]\nEm    G    D    Am    Em\nG    D    Am    Em","source":"Em","defaultShift":-7,"brief":true,"note":"","introduced":3},{"id":25,"name":"Frozen — Let It Go","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/frozen-let-it-go-chords-1445224","shift":5,"target":"Am","raw":"[Куплет]\nEm    C    D    Am\n\n[Припев]\nG    D    Em    C","source":"Em","defaultShift":5,"brief":true,"note":"Припев записан по памяти.","introduced":3},{"id":26,"name":"Further on Up the Road","artist":"Johnny Cash","url":"https://tabs.ultimate-guitar.com/tab/johnny-cash/further-on-up-the-road-chords-409706"},{"id":27,"name":"Кончится лето","url":"https://tabs.ultimate-guitar.com/tab/2411825","artist":"Кино","raw":"[Вступление]\nEm    D    Bm    C    Am    D","source":"Em","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":28,"name":"Северный ветер","artist":"Линда","url":"https://ukula.ru/singer/99394-linda-severnyy-veter.html","target":"Cm","tableUrl":"http://akkordbard.ru/poispolnitelem/360-linda/62286-veter","raw":"[Куплет]\nCm    Bb    Dm    Gm\n\n[Припев]\nEb    F    Gm","source":"Cm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":29,"name":"The Diary of Jane","trial":-1,"artist":"Breaking Benjamin","url":"https://tabs.ultimate-guitar.com/tab/breaking-benjamin/the-diary-of-jane-chords-730091","source":"Bbm","note":"Инструментальный кавер · подбор по аудио","raw":"[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |","tempo":86,"defaultShift":-1,"alternate":{"raw":"[Начало]\nBbm    Gb","source":"Bbm","defaultShift":-1,"brief":true,"note":"Без каподастра на полтона ниже."}},{"id":30,"name":"Королевна","artist":"Мельница","url":"https://akkords.pro/songs/melnitsa/korolevna/","webSource":true,"raw":"[Куплет]\nAm    Em    F    G\nC    G    F    E7\n\n[Припев]\nEm    C    D    G    D\nAm    F    G    E7","source":"Am","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":31,"name":"Дракон","artist":"Мельница","url":"https://akkords.fun/rus/melnitsa/drakon/","webSource":true,"tableUrl":"https://amdm.ru/akkordi/melnitsa/97148/drakon/","raw":"[Основной ход]\nDm    Bb    A\nDm    C\nF    Gm    A\nDm    C    Bb\nA    Dm","source":"Dm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":32,"name":"Двери Тамерлана","artist":"Мельница","url":"https://akkords.pro/songs/melnitsa/dveri-tamerlana/","raw":"[Куплет]\nAm    G    Dm\nF    G    Am\nAm    G    Dm\nF    G    C\n\n[Припев]\nC    G    Am    F\nC    G    Dm    G","source":"Am","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":33,"name":"Around the World (La La La La La)","artist":"ATC","url":"https://tabs.ultimate-guitar.com/tab/atc-a-touch-of-class/around-the-world-la-la-la-la-la-chords-1751493"},{"id":34,"name":"Roulette","artist":"System of a Down","url":"https://tabs.ultimate-guitar.com/tab/system-of-a-down/roulette-chords-948592"},{"id":35,"name":"Fine Again","artist":"Seether","url":"https://tabs.ultimate-guitar.com/tab/seether/fine-again-chords-35763"},{"id":37,"name":"Russians","artist":"Sting","url":"https://tabs.ultimate-guitar.com/tab/sting/russians-chords-1498283","shift":-1,"target":"Bm","raw":"[Вступление]\nCm    Ab    Cm/Eb    Cm/F\n\n[Куплет]\nCm    Cm7/Bb    Ab    Bb\n\n[Припев]\nEb    G    Cm    G\nCm    Ab    Bb\nFm    Gm    Ab    Bb    Cm","source":"Cm","defaultShift":-1,"brief":true,"note":"","introduced":3},{"id":38,"name":"We Will Rock You","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/we-will-rock-you-chords-1022937","hint":"В таблице указана только опорная нота A для финального риффа. Записано по памяти."},{"id":39,"name":"I Want to Break Free","artist":"Queen","url":"https://tabs.ultimate-guitar.com/tab/queen/i-want-to-break-free-chords-100919","raw":"[Основной ход]\nE\nA    E\nB    A    E","source":"E","defaultShift":0,"brief":true,"note":"По памяти, без проверки по источнику.","introduced":3},{"id":40,"name":"Jango","artist":"Django Unchained","url":"https://tabs.ultimate-guitar.com/tab/misc-soundtrack/django-unchained-theme-chords-1753358"},{"id":41,"name":"Той день","artist":"Океан Ельзи","url":"https://187.amdm.ru/akkordi/okean_elzi/5614/toy_den/","alias":"Той ден","tableUrl":"https://akkrods.ru/okean-elzi-toy-den/","raw":"[Куплет]\nBm    F#m    G\n\n[Переход]\nBm    A    Em\nBm    D    Em\n\n[Припев]\nBm    D    G    E","source":"Bm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":42,"name":"Moana — You’re Welcome","url":"https://tabs.ultimate-guitar.com/tab/misc-cartoons/moana-youre-welcome-chords-1904336"},{"id":43,"name":"Искала","artist":"Земфира","url":"https://akkords.pro/songs/zemfira/iskala/","lyrics":"Я  искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, среди друзей\nИ в день, когда нашла, с ума сошла\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nДальше были звонки, ночные больше\nСлезы, нервы, любовь и стрелки в Польше\nДети, но не мои, и старые зазнобы\nКуришь каждые пять\nмы устали оба\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nГодами долгими\nНочами темными\nГодами долгими\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nЯ искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, годами долгими\nИскала тебя, ночами-чами-чами","raw":"[Куплет]\nDm    C    G/B    A\n\n[Припев]\nF    A    F    A    F\nA    G    A\n\n[Слова]\nЯ  искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, среди друзей\nИ в день, когда нашла, с ума сошла\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nДальше были звонки, ночные больше\nСлезы, нервы, любовь и стрелки в Польше\nДети, но не мои, и старые зазнобы\nКуришь каждые пять\nмы устали оба\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nГодами долгими\nНочами темными\nГодами долгими\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nТы совсем как во сне\nСовсем как в альбомах\nГде я рисовала тебя гуашью\n\nЯ искала тебя, годами долгими\nИскала тебя, дворами темными\nВ журналах, в кино, годами долгими\nИскала тебя, ночами-чами-чами","source":"Dm","defaultShift":0,"brief":true,"note":"Слова без разметки.","introduced":3},{"id":44,"name":"Gone Forever","artist":"Three Days Grace","url":"https://tabs.ultimate-guitar.com/tab/three-days-grace/gone-forever-chords-977541","shift":5,"tableUrl":"https://www.cifraclub.com/three-days-grace/gone-forever/swkzsm.html","raw":"[Основной ход]\nBm    A    D    G","source":"Bm","defaultShift":5,"brief":true,"note":"Подборы расходятся. Проверьте на слух.","introduced":3},{"id":45,"name":"Бобр","artist":"Слава Скрипка","url":"https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/","lyrics":"Сидим с бобром за столом\nВдвоём, на ужин готовим полено\nДавай поговорим, бобёр\nО том, что наболело\nСкажи, зачем же между нами плотина?\nСкажи, зачем между нами обрыв?\nЯ обниму твоё пушистое тело\nНу почему бобры так добры?\n\nСидим с бобром за столом\nЯ и он, текила, ром, точим полено\nСкажи мне честно, бобёр\nПочему, бобёр, мне так офигенно?\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nИдём с бобром мы в лесу\nНа руках его несу (Болтает хвост на весу)\nИдём вдвоём и поём\nС бобром хиты Алсу (Алсу)\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nПришли мы к дому бобра (Бобра)\nОн мне дал (Дал) с собой добра четыре ведра\nИ произнёс мне бобёр:\n«Ну всё, давай, а-а, я попёр!» (Ej!)","raw":"[Акустическая версия]\nDm    F    Gm    Bb\n\n[Слова]\nСидим с бобром за столом\nВдвоём, на ужин готовим полено\nДавай поговорим, бобёр\nО том, что наболело\nСкажи, зачем же между нами плотина?\nСкажи, зачем между нами обрыв?\nЯ обниму твоё пушистое тело\nНу почему бобры так добры?\n\nСидим с бобром за столом\nЯ и он, текила, ром, точим полено\nСкажи мне честно, бобёр\nПочему, бобёр, мне так офигенно?\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nИдём с бобром мы в лесу\nНа руках его несу (Болтает хвост на весу)\nИдём вдвоём и поём\nС бобром хиты Алсу (Алсу)\n\nEj! Bóbr, kurwa (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\nEj! Bóbr, bóbr (Будь добр, будь добр!)\nEj! Bóbr, bóbr (Бобр, будь добр, будь kurwa!)\n\nПришли мы к дому бобра (Бобра)\nОн мне дал (Дал) с собой добра четыре ведра\nИ произнёс мне бобёр:\n«Ну всё, давай, а-а, я попёр!» (Ej!)","source":"Dm","defaultShift":0,"brief":true,"note":"Слова без разметки.","introduced":3},{"id":46,"name":"Солнце Монако","artist":"Люся Чеботина","url":"https://86.amdm.ru/akkordi/lyusya_chebotina/187840/solnce_monako/","raw":"[Основной ход]\nBm    G    Em    A","source":"Bm","defaultShift":0,"brief":true,"note":"","introduced":3},{"id":47,"name":"Валет и дама","artist":"Король и Шут","url":"https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/","lyrics":"Шёл с улыбкой здоровяк по ночному парку\nИ у тихого пруда повстречал гадалку\nОбратился парень к ней: \"Вот что знать хочу я\nСколько мне осталось дней? Как, скажи, умру я?\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nИ воскликнул здоровяк, руки потирая\n\"Что ты хочешь мне сказать, я не понимаю\"\nИ блеснул во мраке нож, и раздался хохот\n\"Прямо щас и прямо здесь будет тебе плохо!\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nHа тело ведьма покосилась\nИ в неизвестном направленьи\nСкрылась!\n\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"","tableUrl":"https://akkords.pro/songs/korol-i-shut/valet-i-dama/","raw":"[Куплет]\nEm    C    D\n\n[Припев]\nEm    C\nEm    A\n\n[Концовка]\nG    D\n\n[Слова]\nШёл с улыбкой здоровяк по ночному парку\nИ у тихого пруда повстречал гадалку\nОбратился парень к ней: \"Вот что знать хочу я\nСколько мне осталось дней? Как, скажи, умру я?\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nИ воскликнул здоровяк, руки потирая\n\"Что ты хочешь мне сказать, я не понимаю\"\nИ блеснул во мраке нож, и раздался хохот\n\"Прямо щас и прямо здесь будет тебе плохо!\"\n\nИ упали карты на снег, и старуха парню сказала\nСквозь хриплый смех\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"\n\nHа тело ведьма покосилась\nИ в неизвестном направленьи\nСкрылась!\n\n\"Весь в крови несчастный Валет, а над ним ужасная Дама\nС ножом в руке!\"","source":"Em","defaultShift":0,"brief":true,"note":"Слова без разметки.","introduced":3}];
 const initialText = "[Куплет 1]\nAm           Dm           E\nМне нравится, что Вы больны не мной,\nAm         Dm            E\nМне нравится, что я больна не Вами,\nA               Dm\nЧто никогда тяжелый шар земной,\nF                E7\nНе уплывет под нашими ногами.\nAm           Dm             E\nМне нравится, что можно быть смешной,\nDm     G7               C\nРаспущенной и не играть словами.\nA7               Dm\nИ не краснеть удушливой волной,\nA7               Dm\nСлегка соприкоснувшись рукавами.\n\n[Куплет 2]\nAm           Dm         E\nМне нравится еще, что вы при мне\nAm         Dm       E\nСпокойно обнимаете другую,\nA               Dm\nНе прочите мне в адовом огне\nF                E7\nГореть за то, что я не вас целую.\nAm           Dm           E\nЧто имя нежное мое, мой нежный, не\nDm     G7               C\nУпоминаете ни днем, ни ночью — всуе…\nA7               Dm\nЧто никогда в церковной тишине\nA7               Dm\nНе пропоют над нами: аллилуйя!\n\n[Финал]\nC             C/G          Gm\nСпасибо вам и сердцем и рукой\n             A7       Dm\nЗа то, что вы меня — не зная сами! —\nF\nТак любите: за мой ночной покой,\nBb\nЗа редкость встреч закатными часами,\nDm\nЗа наши негулянья под луной,\nE7\nЗа солнце, не у нас над головами, —\nAm           Dm             E\nЗа то, что вы больны — увы! — не мной,\nAm           Dm             E\nЗа то, что я — увы! — больна не вами.";
 const $ = id => document.getElementById(id);
 const make = (name, cls, text) => {
@@ -2134,6 +2167,7 @@ const paths = {
   play:'M7 4l13 8L7 20Z',pause:'M7 5v14M17 5v14',rewind:'M5 5v14M19 5L8 12l11 7z',
   back:'M15 5l-7 7 7 7',forward:'M9 5l7 7-7 7',
   phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18.5h2',
+  swap:'M3 7h17l-4-4M21 17H4l4 4',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21',
   more:'M5 12h.2M12 12h.2M19 12h.2',
   chain:'M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M17 14l2-2a5 5 0 0 0-7-7l-2 2',
@@ -2178,12 +2212,9 @@ function toast(message) {
 
 const storage = 'tonality.songs.v1';
 const demo = () => ({ id:'sample', name:'Мне нравится', raw:initialText, source:'Am', shift:-2, spell:'auto' });
-const toSong = entry => ({
-  id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
-  shift:entry.shift??entry.trial??-2,raw:entry.raw,note:entry.note,tempo:entry.tempo
-});
+const toSong = Songs.fromBook;
 const builtins = catalog.filter(x=>x.raw);
-let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:2, open:'sample', zoom:0 };
+let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:3, open:'sample', zoom:0 };
 const validSong = s => s && typeof s.raw === 'string' && typeof s.name === 'string' &&
   typeof s.source === 'string' && /^[A-H][#b]?m?$/.test(s.source) && Number.isInteger(s.shift) &&
   Math.abs(s.shift) <= 11 && ['auto','sharp','flat'].includes(s.spell) &&
@@ -2195,12 +2226,6 @@ try {
   const saved = JSON.parse(localStorage.getItem(storage));
   if (Array.isArray(saved?.songs) && saved.songs.every(validSong)) library = saved;
 } catch { toast('Хранилище недоступно. Скачайте песню, чтобы сохранить её.'); }
-if (!library.bookVersion) {
-  for(const entry of builtins) {
-    if(!library.songs.some(x=>x.book===entry.id || x.raw===entry.raw)) library.songs.push(toSong(entry));
-  }
-  library.bookVersion=1;
-}
 function storeSongs() {
   try { localStorage.setItem(storage, JSON.stringify(library)); }
   catch { toast('Не удалось сохранить в браузере. Скачайте песню в TXT.'); }
@@ -2214,11 +2239,8 @@ function updateBuiltins(s) {
     s.tempo??=entry.tempo;
   }
 }
-if(library.bookVersion<2) {
-  library.songs.forEach(updateBuiltins);
-  library.bookVersion=2;
-  storeSongs();
-}
+if((library.bookVersion||0)<2) library.songs.forEach(updateBuiltins);
+if(Songs.upgradeBook(library,builtins)) storeSongs();
 let transport;
 let song = library.songs.find(s => s.id === library.open) || library.songs[0] || demo();
 let chart = Music.parse(song.raw), trans, chords = new Map(), reading = false, inPrint = false;
@@ -2356,9 +2378,21 @@ function render(save = true) {
   if(Number.isInteger(song.beforeEasy)) hints.push('До упрощения — '+Music.transpose(song.source,song.beforeEasy,song.spell).target);
   $('playHint').hidden=!hints.length;
   $('playHint').textContent=hints.join(' · ');
-  $('chartNote').hidden=!song.note;
-  $('chartNote').textContent=song.note||'';
+  const entry=metaFor(song);
+  const variant=Songs.arrangement(song,entry);
+  const short=variant?.brief && variant.raw===song.raw;
+  workspace.classList.toggle('brief',!!short);
+  $('chartNote').textContent=song.note || (short && chart.lines.filter(l=>l.kind==='label').length>1 ? 'Основные ходы' : '');
+  $('chartNote').hidden=!$('chartNote').textContent;
   $('missingWords').hidden=!!Songs.text(chart);
+  $('lyricsOpen').hidden=!$('missingWords').hidden;
+  $('switchChart').hidden=!variant || !entry?.alternate;
+  if(!$('switchChart').hidden) {
+    const switchText=variant===entry
+      ? (entry.brief?'Другой подбор':'Короткий вариант из таблицы')
+      : (entry.brief?'Основной подбор':'Вернуться к подбору по записи');
+    $('switchChart').replaceChildren(icon('swap'),switchText);
+  }
   $('title').textContent = song.name;
   document.title = song.name + ' · ' + trans.target + ' — Тональность';
   $('tonicName').textContent = trans.target;
@@ -2374,7 +2408,7 @@ function render(save = true) {
   $('foldKey').textContent = trans.target;
   $('fold').setAttribute('aria-label','Тональность '+trans.target+' · настройки');
   $('tonic').setAttribute('aria-label','Послушать '+trans.target);
-  const sourceUrl = metaFor(song)?.url;
+  const sourceUrl=short && entry.tableUrl?.startsWith('https:') ? entry.tableUrl : entry?.url;
   $('sourceLink').hidden = !sourceUrl;
   if (sourceUrl) $('sourceLink').href = sourceUrl;
   $('reset').disabled = !song.shift && song.spell === 'auto' && !hints.length;
@@ -2408,11 +2442,30 @@ function renderScore() {
   const chordFont = '700 ' + (.92*size) + 'px ' + font;
   const output = document.createDocumentFragment();
   let chordIndex=0;
+  let separateWords=false;
   for (const line of chart.lines) {
-    if (line.kind !== 'lyrics') { output.append(make('div', line.kind === 'space' ? 'rest' : 'label',line.text)); continue; }
-    if (!line.cells.length) { output.append(make('div','words',line.text)); continue; }
+    if (line.kind !== 'lyrics') {
+      if(line.kind==='label') separateWords=line.text==='Слова';
+      output.append(make('div', line.kind === 'space' ? 'rest' : 'label',line.text));
+      continue;
+    }
+    if (!line.cells.length) {
+      output.append(make('div',separateWords?'words unaligned':'words',line.text));
+      continue;
+    }
+    separateWords=false;
     const cells = Music.mapCells(line.cells,trans.format);
     const text = line.text;
+    if(!text && workspace.classList.contains('brief') && cells.every(c=>c.name)) {
+      const row=make('div','harmony chord-row');
+      for(const item of cells) {
+        const el=chordButton(item.name,item.text);
+        el.dataset.position=chordIndex++;
+        row.append(el);
+      }
+      output.append(row);
+      continue;
+    }
     let start = 0, index = 0;
     do {
       measure.font = lyricFont;
@@ -2673,6 +2726,8 @@ $('newShift').onchange=()=>userShift=true;
 function inspect() {
   draft = Music.parse($('raw').value);
   const count = draft.chords.length;
+  document.querySelector('.analysis label').hidden=!count;
+  document.querySelector('.new-shift').hidden=!creating || !count;
   $('count').textContent = count ? 'Найдено аккордов — ' + count : $('raw').value.trim() ?
     'Аккорды не распознаны. Проверьте запись, например Am или C/G.' : '';
   $('save').disabled = count === 0;
@@ -2692,11 +2747,10 @@ function editor(isNew,entry=null) {
   $('pasteLink').hidden=!isNew || !!entry;
   $('audioStatus').hidden=true;
   $('audioImport').disabled=false;
-  document.querySelector('.new-shift').hidden=!isNew;
   $('fromBook').hidden=!entry;
   $('origin').hidden=!entry?.url;
   $('origin').href=entry?.url||'';
-  $('songNote').textContent=entry ? bookHint(entry) : '';
+  $('songNote').textContent=entry ? entry.hint || bookHint(entry) : '';
   silence();
   creating = isNew;
   manualKey = !isNew;
@@ -2820,6 +2874,9 @@ $('songform').onsubmit = e => {
     const match=bookEntry || matchBook(name);
     if(match) entry.book=match.id;
   } else if (song.raw!==$('raw').value) {
+    const meta=metaFor(song);
+    const version=Songs.arrangement(song,meta);
+    if(version && meta.alternate) entry.edition=version===meta ? 0 : 1;
     entry.edits=[];
     delete entry.note;
   }
@@ -2867,7 +2924,7 @@ $('backupFile').onchange = async e => {
     libraryNotice('Выберите файл .json, созданный кнопкой «Скачать библиотеку».');
     return;
   }
-  const signature = s => JSON.stringify([s.name,s.raw,s.source,s.shift,s.spell,s.capo||0,!!s.reduce,s.edits||[],Songs.options(s)]);
+  const signature = s => JSON.stringify([s.name,s.raw,s.source,s.shift,s.spell,s.capo||0,!!s.reduce,s.edits||[],Songs.options(s),s.otherSettings]);
   const existing = new Set(library.songs.map(signature));
   const added = [];
   for (const entry of data.songs) {
@@ -2875,8 +2932,10 @@ $('backupFile').onchange = async e => {
     const key = signature(entry);
     if (existing.has(key)) continue;
     existing.add(key);
-    const {name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy} = entry;
+    const {name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy,otherSettings} = entry;
     added.push({id:Date.now()+'-'+added.length,name,raw,source,shift,spell,book,note,capo,edits,reduce,beforeEasy,
+      edition:[0,1].includes(entry.edition)?entry.edition:undefined,
+      otherSettings:otherSettings && validSong({...otherSettings,name}) ? chartSettings(otherSettings) : undefined,
       player:Songs.options(entry),tempo:entry.tempo,link:typeof entry.link==='string'?entry.link:undefined});
   }
   if (!added.length) { libraryNotice('Все песни из копии уже в библиотеке.'); return; }
@@ -2893,7 +2952,7 @@ const normal=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/gi,'
 const bookHint=item=>[item.shift?shiftText(item.shift):'',item.target||''].filter(Boolean).join(' · ');
 function matchBook(title) {
   const match=normal(title);
-  const exact=catalog.find(e=>normal(e.name)===match ||
+  const exact=catalog.find(e=>normal(e.name)===match || (e.alias && normal(e.alias)===match) ||
     normal((e.artist||'')+e.name)===match || normal(e.name+(e.artist||''))===match);
   if(exact) return exact;
   const similar=catalog.filter(e=>{
@@ -2903,6 +2962,28 @@ function matchBook(title) {
   return similar.length===1 ? similar[0] : null;
 }
 const metaFor=s=>catalog.find(e=>e.id===s.book);
+function chartSettings({source,shift,spell,capo,edits,reduce,beforeEasy,raw,note}) {
+  return {source,shift,spell,capo,edits,reduce,beforeEasy,raw,note};
+}
+$('switchChart').onclick=()=>{
+  const entry=metaFor(song);
+  const current=Songs.arrangement(song,entry);
+  if(!current || !entry.alternate) return;
+  const next=current===entry ? entry.alternate : entry;
+  const saved=song.otherSettings;
+  const settings=saved && validSong({...saved,name:song.name}) ? saved : toSong(next);
+  const otherSettings=chartSettings(song);
+  Object.assign(song,chartSettings(settings),{edition:next===entry ? 0 : 1,otherSettings});
+  openSong(song);
+};
+const wordsCache=new WeakMap();
+function hasLyrics(item) {
+  const cached=wordsCache.get(item);
+  if(cached?.raw===item.raw) return cached.found;
+  const found=!!Songs.text(Music.parse(item.raw));
+  wordsCache.set(item,{raw:item.raw,found});
+  return found;
+}
 function fillLibrary() {
   const savedIds = new Set(library.songs.map(s=>s.book));
   const pending = catalog.filter(item=>!savedIds.has(item.id));
@@ -2920,11 +3001,12 @@ function fillLibrary() {
   for (const [index,item] of rows.entries()) {
     const saved=index<songs.length;
     const meta=saved ? metaFor(item) : item;
-    if (query && !normal([item.name,meta?.artist||'',meta?.name||''].join(' ')).includes(query)) continue;
+    if (query && !normal([item.name,meta?.artist||'',meta?.name||'',meta?.alias||''].join(' ')).includes(query)) continue;
     const choose=make('button','choose');
     if(saved) choose.dataset.song=item.id;
     const title=make('span','',item.name);
-    const details=[meta?.artist,!saved && bookHint(meta),!saved && meta?.lyrics && 'Есть слова',
+    const details=[meta?.artist,!saved && bookHint(meta),!saved && meta?.hint && 'Есть подсказка',
+      (saved ? hasLyrics(item) : !!meta?.lyrics) && 'Есть слова',
       item.capo && 'Капо '+item.capo].filter(Boolean).join(' · ');
     if (details) title.append(make('small','',details));
     choose.append(title);
@@ -3375,7 +3457,7 @@ function openLinkedDraft(entry,url) {
       $('fromBook').hidden=false;
       $('origin').hidden=!entry.url;
       $('origin').href=entry.url||'';
-      $('songNote').textContent=bookHint(entry);
+      $('songNote').textContent=entry.hint||bookHint(entry);
       inspect();
     }
   } else {editor(true,entry||null);draftLink=url;}
@@ -3454,13 +3536,14 @@ offeredSong();
 
 // Player timing in beats. Use an absolute clock, not a series of relative timers.
 transport=(()=>{
-  let running=false, currentSong=null, prefs, buttons=[], lines=[], active=-1;
+  let running=false, currentSong=null, prefs, buttons=[], wordRows=[], lines=[], active=-1;
   let startTime=0, startBeat=0, frame=0, nextBeat=0, timer=0, master, noise;
   let focusY=0, lastWritten=-1, layoutDirty=true, wake, moving=false, resumeAfterDrag=false;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const now=()=>performance.now()/1000;
   const position=()=>startBeat+(running?(now()-startTime)*prefs.tempo/60:0);
-  const duration=()=>buttons.length*prefs.beats;
+  const steps=()=>buttons.length+wordRows.length;
+  const duration=()=>steps()*prefs.beats;
   function showState() {
     const button=$('play');
     const label=running?'Приостановить прокрутку':startBeat?'Продолжить прокрутку':'Начать прокрутку';
@@ -3486,8 +3569,9 @@ transport=(()=>{
     $('slower').disabled=prefs.tempo<=35;
     $('faster').disabled=prefs.tempo>=200;
     const seconds=prefs.beats*60/prefs.tempo;
-    const total=Math.round(buttons.length*seconds);
-    $('pace').textContent='Один аккорд ≈ '+seconds.toFixed(1).replace('.',',')+' с. Вся песня ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')+'.';
+    const total=Math.round(steps()*seconds);
+    $('pace').textContent='Один аккорд ≈ '+seconds.toFixed(1).replace('.',',')+' с. Прокрутка ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')+'.'+
+      (wordRows.length?' После аккордов слова листаются в том же темпе без сопровождения.':'');
   }
   function highlight(i) {
     if(active===i) return;
@@ -3514,6 +3598,11 @@ transport=(()=>{
     const selected=active>=0;
     active=-1;
     buttons=Array.from($('score').querySelectorAll('[data-position]'));
+    // A separate [Слова] block has no chord timing. Scroll its lines without
+    // stretching the last bass note or guessing the missing arrangement.
+    const last=buttons.at(-1);
+    wordRows=Array.from($('score').querySelectorAll('.words.unaligned'))
+      .filter(el=>last && (last.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING));
     layoutDirty=true;
     if(running || (!change && selected)) highlight(Math.floor(position()/prefs.beats));
     showPreferences();
@@ -3528,6 +3617,9 @@ transport=(()=>{
       const last=lines.at(-1);
       if(last && last.row===row) continue;
       lines.push({row,beat:index*prefs.beats,top:row.getBoundingClientRect().top+scroll});
+    }
+    for(const [index,row] of wordRows.entries()) {
+      lines.push({row,beat:(buttons.length+index)*prefs.beats,top:row.getBoundingClientRect().top+scroll});
     }
     const bottom=$('score').getBoundingClientRect().bottom+scroll;
     lines.push({beat:duration(),top:Math.max(lines.at(-1)?.top||0,bottom-12)});
@@ -3652,7 +3744,7 @@ transport=(()=>{
     if(!running || !master || audio.state!=='running') return;
     const beat=position(),sec=60/prefs.tempo;
     if(nextBeat<beat-.15) nextBeat=Math.ceil(beat);
-    while(nextBeat<duration() && (nextBeat-beat)*sec<.11) {
+    while(nextBeat<buttons.length*prefs.beats && (nextBeat-beat)*sec<.11) {
       pulse(nextBeat,audio.currentTime+.018+Math.max(0,(nextBeat-beat)*sec));
       nextBeat++;
     }
@@ -3689,7 +3781,7 @@ transport=(()=>{
     silence();
     if(Number.isInteger(index)) {
       if(running) pause();
-      startBeat=clamp(index,0,buttons.length-1)*prefs.beats;
+      startBeat=clamp(index,0,steps()-1)*prefs.beats;
     } else if(running) return;
     if(startBeat>=duration()) startBeat=0;
     running=true;

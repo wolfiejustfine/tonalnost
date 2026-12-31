@@ -1,12 +1,13 @@
 // Player timing in beats. Use an absolute clock, not a series of relative timers.
 transport=(()=>{
-  let running=false, currentSong=null, prefs, buttons=[], lines=[], active=-1;
+  let running=false, currentSong=null, prefs, buttons=[], wordRows=[], lines=[], active=-1;
   let startTime=0, startBeat=0, frame=0, nextBeat=0, timer=0, master, noise;
   let focusY=0, lastWritten=-1, layoutDirty=true, wake, moving=false, resumeAfterDrag=false;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const now=()=>performance.now()/1000;
   const position=()=>startBeat+(running?(now()-startTime)*prefs.tempo/60:0);
-  const duration=()=>buttons.length*prefs.beats;
+  const steps=()=>buttons.length+wordRows.length;
+  const duration=()=>steps()*prefs.beats;
   function showState() {
     const button=$('play');
     const label=running?'Приостановить прокрутку':startBeat?'Продолжить прокрутку':'Начать прокрутку';
@@ -32,8 +33,9 @@ transport=(()=>{
     $('slower').disabled=prefs.tempo<=35;
     $('faster').disabled=prefs.tempo>=200;
     const seconds=prefs.beats*60/prefs.tempo;
-    const total=Math.round(buttons.length*seconds);
-    $('pace').textContent='Один аккорд ≈ '+seconds.toFixed(1).replace('.',',')+' с. Вся песня ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')+'.';
+    const total=Math.round(steps()*seconds);
+    $('pace').textContent='Один аккорд ≈ '+seconds.toFixed(1).replace('.',',')+' с. Прокрутка ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')+'.'+
+      (wordRows.length?' После аккордов слова листаются в том же темпе без сопровождения.':'');
   }
   function highlight(i) {
     if(active===i) return;
@@ -60,6 +62,11 @@ transport=(()=>{
     const selected=active>=0;
     active=-1;
     buttons=Array.from($('score').querySelectorAll('[data-position]'));
+    // A separate [Слова] block has no chord timing. Scroll its lines without
+    // stretching the last bass note or guessing the missing arrangement.
+    const last=buttons.at(-1);
+    wordRows=Array.from($('score').querySelectorAll('.words.unaligned'))
+      .filter(el=>last && (last.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING));
     layoutDirty=true;
     if(running || (!change && selected)) highlight(Math.floor(position()/prefs.beats));
     showPreferences();
@@ -74,6 +81,9 @@ transport=(()=>{
       const last=lines.at(-1);
       if(last && last.row===row) continue;
       lines.push({row,beat:index*prefs.beats,top:row.getBoundingClientRect().top+scroll});
+    }
+    for(const [index,row] of wordRows.entries()) {
+      lines.push({row,beat:(buttons.length+index)*prefs.beats,top:row.getBoundingClientRect().top+scroll});
     }
     const bottom=$('score').getBoundingClientRect().bottom+scroll;
     lines.push({beat:duration(),top:Math.max(lines.at(-1)?.top||0,bottom-12)});
@@ -198,7 +208,7 @@ transport=(()=>{
     if(!running || !master || audio.state!=='running') return;
     const beat=position(),sec=60/prefs.tempo;
     if(nextBeat<beat-.15) nextBeat=Math.ceil(beat);
-    while(nextBeat<duration() && (nextBeat-beat)*sec<.11) {
+    while(nextBeat<buttons.length*prefs.beats && (nextBeat-beat)*sec<.11) {
       pulse(nextBeat,audio.currentTime+.018+Math.max(0,(nextBeat-beat)*sec));
       nextBeat++;
     }
@@ -235,7 +245,7 @@ transport=(()=>{
     silence();
     if(Number.isInteger(index)) {
       if(running) pause();
-      startBeat=clamp(index,0,buttons.length-1)*prefs.beats;
+      startBeat=clamp(index,0,steps()-1)*prefs.beats;
     } else if(running) return;
     if(startBeat>=duration()) startBeat=0;
     running=true;

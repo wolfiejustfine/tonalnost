@@ -1,0 +1,175 @@
+[
+  {
+    "id": 1, "name": "Лететь", "key": "Am", "shift": -3,
+    "parts": [["Куплет", "Am Em D C"], ["Припев", "Am Em G D"]],
+    "note": "Без каподастра на три полутона ниже.",
+    "url": "https://amdm.ru/akkordi/amega/138922/letet/"
+  },
+  {
+    "id": 2, "name": "От заката до рассвета", "key": "C",
+    "parts": [["Основной ход", "C Am Em"]],
+    "other": [["Другой подбор", "C E Am F"]]
+  },
+  {
+    "id": 3, "name": "Выхода нет", "key": "Em",
+    "parts": [["Вступление", "Em"], ["Куплет", "C G D Em C G"], ["Припев", "Em C G D"], ["Конец припева", "C D Em"]],
+    "url": "https://mychords.net/en/splin/240181-splin-vykhoda-net.html"
+  },
+  {
+    "id": 4, "name": "Сансара", "key": "Em",
+    "parts": [["Вступление", "C Am Em D"], ["Куплет", "C Am Em"], ["Припев", "Am C G D", "Am C Em D"]],
+    "url": "https://mychords.net/en/basta/92494-basta-sansara.html"
+  },
+  {
+    "id": 5, "name": "Люби меня люби", "key": "Am", "shift": -1,
+    "parts": [["Основной ход", "Am C G F"]],
+    "note": "В записи на полтона выше.",
+    "url": "https://mychords.net/ru/grechka/101638-grechka-lyubi-menya-lyubi.html"
+  },
+  {
+    "id": 6, "name": "Дорога в облака", "key": "Gm",
+    "parts": [["Куплет", "Gm Cm Gm"], ["Переход", "D7 Gm", "F Gm", "Eb D7"], ["Припев", "D7 Gm Cm Dm Eb", "Cm Gm Eb D7 Gm"]],
+    "url": "https://mychords.net/en/bravo/5966-bravo-doroga-v-oblaka.html"
+  },
+  {
+    "id": 7, "name": "Проклятый старый дом", "key": "Bm",
+    "parts": [["Вступление", "Bm A Em G"], ["Куплет", "Bm A Em F#m", "G A F#m Bm"], ["Припев", "Bm G A F#m Bm"], ["Проигрыш", "G A D Bm"]],
+    "url": "https://akkords.pro/songs/korol-i-shut/prokljatyj-staryj-dom/"
+  },
+  {
+    "id": 8, "name": "House of the Rising Sun", "key": "Am",
+    "parts": [["Основной ход", "Am C D F", "Am C E", "Am C D F", "Am E Am"]],
+    "url": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688"
+  },
+  {
+    "id": 9, "name": "Песня друзей", "key": "C",
+    "parts": [["Куплет", "C Em Dm G", "C Em Am", "Dm G C Am"], ["Проигрыш", "C Bb C Eb"]],
+    "url": "https://mychords.net/ru/bremenskiye-muzykanty/283118-iz-mf-bremenskiye-muzykanty-pesnya-druzey-nichego.html"
+  },
+  {
+    "id": 10, "name": "Медведица", "key": "Am",
+    "parts": [["Основной ход", "Am F C E"]]
+  },
+  {
+    "id": 11, "name": "Утекай", "key": "Bm",
+    "parts": [["Куплет", "Bm E Em Bm", "E Em Bm", "E F#"], ["Припев", "Bm D E F# Bm"]]
+  },
+  {
+    "id": 12, "name": "Rape Me", "key": "Am",
+    "parts": [["Основной ход", "Am C E G"]],
+    "url": "https://tabs.ultimate-guitar.com/tab/nirvana/rape-me-chords-841026"
+  },
+  {
+    "id": 13, "name": "Heart Shaped Box", "key": "E", "shift": -5,
+    "parts": [["Основной ход", "E C A"]],
+    "note": "От A на пять полутонов вниз получается E. Пометка B в PDF с этим сдвигом расходится."
+  },
+  {
+    "id": 15, "name": "Прекрасное далёко", "key": "Gm", "shift": -4,
+    "parts": [["Куплет", "Gm Cm D Gm", "Eb F Bb", "Cm D"], ["Припев", "Gm Cm D Gm", "Eb Bb F Bb"]]
+  },
+  {
+    "id": 16, "name": "Как жизнь без весны", "key": "Dm",
+    "parts": [["Основной ход", "Dm Gm A Dm Bb", "Gm A Dm D7", "Gm A Dm Bb", "Gm A Dm"], ["Дальше", "Bb Dm", "Bb C Dm D7"]]
+  },
+  {
+    "id": 17, "name": "In the End", "key": "Dm", "shift": -2,
+    "parts": [["Основной ход", "Dm C Bb C"]],
+    "url": "https://www.e-chords.com/acordes/linkin-park/in-the-end"
+  },
+  {
+    "id": 19, "name": "Сид и Ненси", "displayName": "Сид и Нэнси", "key": "Em",
+    "parts": [["Основной ход", "Em D C", "D D# Em"]],
+    "url": "https://mychords.net/ru/lumen/93269-lumen-lyumen-sid-i-nyensi.html"
+  },
+  {
+    "id": 21, "name": "Smells Like Teen Spirit", "key": "F",
+    "parts": [["Основной ход", "F5 Bb5 Ab5 Db5"]],
+    "note": "По памяти. F обозначает опорную ноту, в квинтах нет терции."
+  },
+  {
+    "id": 22, "name": "I Hate Everything About You", "key": "Cm", "shift": -4,
+    "parts": [["Куплет", "Cm Ab"], ["Предприпев", "Bb Ab"], ["Припев", "Cm Ab Eb Bb", "Cm Ab Bb Eb Bb"], ["Бридж", "Ab Bb Cm Bb"]]
+  },
+  {
+    "id": 23, "name": "Чёрная луна", "key": "C#m", "shift": -6,
+    "parts": [["Куплет", "C#m A G# C#m"], ["Припев", "C#m F#m C#m F#m A G#"]]
+  },
+  {
+    "id": 24, "name": "What I’ve Done", "key": "Am", "shift": -7,
+    "parts": [["Припев", "Am C G Dm Am", "C G Dm Am"]]
+  },
+  {
+    "id": 25, "name": "Frozen — Let It Go", "key": "Am", "shift": 5,
+    "parts": [["Куплет", "Am F G Dm"], ["Припев", "C G Am F"]],
+    "note": "Припев записан по памяти."
+  },
+  {
+    "id": 27, "name": "Кончится лето", "artist": "Кино", "key": "Em",
+    "parts": [["Вступление", "Em D Bm C Am D"]]
+  },
+  {
+    "id": 28, "name": "Северный ветер", "key": "Cm",
+    "parts": [["Куплет", "Cm Bb Dm Gm"], ["Припев", "Eb F Gm"]],
+    "url": "http://akkordbard.ru/poispolnitelem/360-linda/62286-veter"
+  },
+  {
+    "id": 29, "name": "The Diary of Jane", "key": "Am", "shift": -1,
+    "parts": [["Начало", "Am F"]],
+    "note": "Без каподастра на полтона ниже."
+  },
+  {
+    "id": 30, "name": "Королевна", "key": "Am",
+    "parts": [["Куплет", "Am Em F G", "C G F E7"], ["Припев", "Em C D G D", "Am F G E7"]]
+  },
+  {
+    "id": 31, "name": "Дракон", "key": "Dm",
+    "parts": [["Основной ход", "Dm Bb A", "Dm C", "F Gm A", "Dm C Bb", "A Dm"]],
+    "url": "https://amdm.ru/akkordi/melnitsa/97148/drakon/"
+  },
+  {
+    "id": 32, "name": "Двери Тамерлана", "key": "Am",
+    "parts": [["Куплет", "Am G Dm", "F G Am", "Am G Dm", "F G C"], ["Припев", "C G Am F", "C G Dm G"]]
+  },
+  {
+    "id": 37, "name": "Russians", "key": "Bm", "shift": -1,
+    "parts": [["Вступление", "Bm G Bm/D Bm/E"], ["Куплет", "Bm Bm7/A G A"], ["Припев", "D F# Bm F#", "Bm G A", "Em F#m G A Bm"]]
+  },
+  {
+    "id": 38, "name": "We Will Rock You",
+    "hint": "В таблице указана только опорная нота A для финального риффа. Записано по памяти."
+  },
+  {
+    "id": 39, "name": "I Want to Break Free", "key": "E",
+    "parts": [["Основной ход", "E", "A E", "B A E"]],
+    "note": "По памяти, без проверки по источнику."
+  },
+  {
+    "id": 41, "name": "Той ден", "displayName": "Той день", "key": "Bm",
+    "parts": [["Куплет", "Bm F#m G"], ["Переход", "Bm A Em", "Bm D Em"], ["Припев", "Bm D G E"]],
+    "url": "https://akkrods.ru/okean-elzi-toy-den/"
+  },
+  {
+    "id": 43, "name": "Искала", "key": "Dm",
+    "parts": [["Куплет", "Dm C G/B A"], ["Припев", "F A F A F", "A G A"]]
+  },
+  {
+    "id": 44, "name": "Gone Forever", "key": "Em", "shift": 5,
+    "parts": [["Основной ход", "Em D G C"]],
+    "note": "Подборы расходятся. Проверьте на слух.",
+    "url": "https://www.cifraclub.com/three-days-grace/gone-forever/swkzsm.html"
+  },
+  {
+    "id": 45, "name": "Бобр", "key": "Dm",
+    "parts": [["Акустическая версия", "Dm F Gm Bb"]]
+  },
+  {
+    "id": 46, "name": "Солнце Монако", "key": "Bm",
+    "parts": [["Основной ход", "Bm G Em A"]]
+  },
+  {
+    "id": 47, "name": "Валет и дама", "key": "Em",
+    "parts": [["Куплет", "Em C D"], ["Припев", "Em C", "Em A"], ["Концовка", "G D"]],
+    "url": "https://akkords.pro/songs/korol-i-shut/valet-i-dama/"
+  }
+]

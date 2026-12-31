@@ -102,9 +102,6 @@
       <div class="progress-track"><div id="progress"></div></div>
     </div>
     <button id="playHint" class="link" hidden></button>
-    <div id="missingWords" hidden>
-      <button id="attachWords" class="link accent" data-icon="plus">Добавить слова</button>
-    </div>
     <p id="chartNote" hidden></p>
     <div id="score" role="group" aria-label="Текст с аккордами"></div>
   </article>
@@ -138,7 +135,11 @@
       <button id="bigger" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
     </div>
     <button id="stage" data-icon="expand">Режим чтения</button>
+    <button id="switchChart" hidden>Другой подбор</button>
     <button id="edit" data-icon="edit">Изменить песню</button>
+    <div id="missingWords" hidden>
+      <button id="attachWords" data-icon="plus">Добавить слова</button>
+    </div>
     <button id="lyricsOpen" data-icon="words">Слова песни</button>
     <a id="sourceLink" target="_blank" rel="noopener noreferrer" data-icon="chain" hidden>Открыть подбор онлайн</a>
     <details id="exportSong">
@@ -175,7 +176,7 @@
     <div class="heading speed-head"><label for="gain">Громкость</label><strong id="gainValue"></strong></div>
     <input id="gain" type="range" min="0" max="100">
   </div>
-  <p>Прокрутка следует за аккордами. Уменьшите темп, чтобы замедлить её. Если нужно начать с другой строки, нажмите на её аккорд.</p>
+  <p>Уменьшите темп, чтобы замедлить прокрутку. Чтобы начать с другой строки, нажмите на её аккорд.</p>
   <div class="footer"><button id="defaultTempo" class="btn plain">Сбросить темп</button><button class="btn primary" data-close>Готово</button></div>
 </dialog>
 <dialog id="urlDialog" aria-labelledby="urlTitle">
@@ -285,6 +286,7 @@
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="heading"><h2 id="guideTitle">Как подобрать тональность</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
   <h3>Как играть под прокрутку</h3>
+  <p>В песнях с пометкой «Основные ходы» показаны только известные фрагменты. Если слова идут отдельным блоком, после последнего аккорда текст продолжает прокручиваться без сопровождения. Слова можно добавить через «…» в песне.</p>
   <p>Нажмите ▶ для запуска. Эта же кнопка ставит песню на паузу. В меню «…» выберите «Прокрутка и звук», чтобы настроить темп, количество долей на аккорд и громкость. Настройки и тональность запоминаются для каждой песни на этом устройстве.</p>
   <p>В настройках темпа вместо «Без звука» выберите «Бас», «Ритм» или «Бас и ритм». Аккомпанемент идёт в заданном темпе по аккордам песни. Микрофон не нужен. Если сбились, нажмите на аккорд в тексте и выберите «Играть отсюда».</p>
   <h3>Если петь высоко</h3>

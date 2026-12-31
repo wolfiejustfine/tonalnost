@@ -101,7 +101,7 @@ function openLinkedDraft(entry,url) {
       $('fromBook').hidden=false;
       $('origin').hidden=!entry.url;
       $('origin').href=entry.url||'';
-      $('songNote').textContent=bookHint(entry);
+      $('songNote').textContent=entry.hint||bookHint(entry);
       inspect();
     }
   } else {editor(true,entry||null);draftLink=url;}

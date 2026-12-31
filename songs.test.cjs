@@ -64,3 +64,60 @@ test('playback options are constrained, muted by default, tempo is per song',()=
   assert.deepEqual(S.options({player:{tempo:0,volume:250,beats:-1,mode:'none'}}),S.options({}));
   assert.equal(S.options({tempo:105,player:{tempo:84}}).tempo,84);
 });
+
+const book=require('./book.cjs')();
+const progressions=require('./progressions.json');
+const available=book.filter(e=>e.raw);
+test('book distinguishes supplied fragments from hints and preserves older lyrics',()=>{
+  assert.equal(available.length,36);
+  assert.equal(book.filter(e=>e.alternate).length,3);
+  assert.deepEqual(book.filter(e=>!e.raw).map(e=>e.id),[14,18,20,26,33,34,35,38,40,42]);
+  assert.match(book.find(e=>e.id===38).hint,/нота A/);
+  assert.equal(available.filter(e=>S.text(M.parse(e.raw))).length,8);
+  for(const entry of book.filter(e=>e.lyrics)) {
+    assert.equal(S.text(M.parse(entry.raw)),entry.lyrics.trim().replace(/\n+/g,'\n'));
+  }
+});
+test('all supplied sections, chords and bass notes appear exactly at the requested pitch',()=>{
+  for(const row of progressions.filter(x=>x.parts)) {
+    const entry=book.find(x=>x.id===row.id);
+    const variants=entry.brief?[entry,entry.alternate]:[entry.alternate];
+    for(const [i,parts] of [row.parts,row.other].entries()) {
+      if(!parts) continue;
+      const version=variants[i],song=S.fromBook(version);
+      assert.equal(song.capo||0,0);
+      assert.equal(song.shift,row.shift??0);
+      const chart=M.parse(song.raw);
+      const t=M.transpose(song.source,song.shift);
+      assert.equal(t.target,row.key,row.name);
+      const expected=parts.flatMap(([, ...lines])=>lines.flatMap(line=>line.split(' ')));
+      assert.deepEqual(chart.chords.map(t.format),expected,row.name);
+      assert.deepEqual(chart.lines.filter(l=>l.kind==='label' && l.text!=='Слова').map(l=>l.text),parts.map(p=>p[0]));
+      assert.equal(S.lookup(row.url||entry.url,book,[]).entry.id,row.id);
+    }
+  }
+  for(const id of [17,29]) {
+    const entry=book.find(e=>e.id===id);
+    const full=S.fromBook(entry);
+    assert.equal(M.transpose(full.source,full.shift).target,progressions.find(e=>e.id===id).key);
+    assert.ok(M.parse(full.raw).chords.length>50);
+  }
+  const h=book.find(e=>e.id===13);
+  assert.deepEqual(M.parse(h.raw).chords.map(c=>c.raw),['A','F','D']);
+});
+test('upgrade adds new rows once and leaves local settings, user charts and deletions alone',()=>{
+  const existing={...S.fromBook(available.find(x=>x.id===17)),shift:-4,player:{mode:'bass',tempo:98}};
+  const personal={...S.fromBook(available.find(x=>x.id===3)),raw:'[Dm]Тест',id:'custom',shift:-1};
+  const library={bookVersion:2,songs:[existing,personal],open:'custom',zoom:4};
+  const old=structuredClone(library);
+  assert.ok(S.upgradeBook(library,available));
+  assert.equal(library.songs.length,35);
+  assert.deepEqual(library.songs.slice(0,2),old.songs);
+  assert.equal(library.songs.filter(x=>x.book===3).length,1);
+  assert.equal(library.songs.some(x=>x.book===29),false);
+  assert.equal(library.open,'custom');
+  assert.equal(library.zoom,4);
+  library.songs.pop();
+  assert.equal(S.upgradeBook(library,available),false);
+  assert.equal(library.songs.length,34);
+});
