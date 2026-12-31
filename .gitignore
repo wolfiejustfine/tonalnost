@@ -1,0 +1,8 @@
+node_modules/
+.unslop-anything/
+iphone-site/
+Тональность.html
+install.html
+*.log
+.DS_Store
+Thumbs.db

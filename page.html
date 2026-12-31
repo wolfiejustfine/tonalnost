@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Тональность">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#202022">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="tonality-version" content="%%VERSION%%">
+%%WEBAPP%%
+<title>Тональность</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23202022'/%3E%3Cpath fill='none' stroke='%23ffac64' stroke-width='4' stroke-linecap='round' d='M9 18v7m7-16v22m8-18v14m7-11v6'/%3E%3C/svg%3E">
+<!-- %%LICENSES%% -->
+<style>%%FONTS%%
+%%CSS%%</style>
+</head>
+<body>
+<header class="mast"><div class="frame bar">
+  <div class="brand">
+    <svg viewBox="0 0 42 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round">
+      <path d="M4 16v8M12.5 9v20M29.5 12v15M38 16v5"/><path d="M21 4v30" stroke="#e26537"/>
+    </svg><div>Тональность<button id="install" aria-haspopup="dialog">Установить на iPhone</button></div>
+  </div>
+  <nav aria-label="Песни">
+    <button id="library" class="btn plain" title="Песенник" aria-label="Песенник" data-icon="books"><span>Песенник</span><span class="phone-label">Песни</span></button>
+    <button id="new" class="btn primary" data-icon="plus">Новая песня</button>
+    <button id="help" class="icon" data-icon="help" title="Как пользоваться" aria-label="Как пользоваться"></button>
+  </nav>
+</div></header>
+<section id="empty" class="frame panel" hidden>
+  <h2>Добавьте первую песню</h2>
+  <p>Вставьте текст с аккордами или откройте файл.</p>
+  <button id="emptyNew" class="btn primary" data-icon="plus">Новая песня</button>
+  <button id="example" class="btn plain">Открыть пример</button>
+</section>
+<main class="frame workspace">
+  <aside class="tools" aria-label="Управление тональностью">
+    <section class="panel knobs">
+      <div class="heading"><h2><span class="desk-heading">Тональность</span>
+        <button id="fold" aria-expanded="true" data-icon="down">Тональность<span id="foldKey"></span></button></h2>
+        <button id="reset" class="link" data-icon="reset">Сбросить</button>
+      </div>
+      <div class="keys">
+        <label>Исходная
+          <span class="select"><select id="source" aria-label="Исходная тональность"></select><i data-icon="down"></i></span>
+        </label>
+        <i data-icon="right"></i>
+        <label>Новая
+          <span class="select destination"><select id="target" aria-label="Новая тональность"></select><i data-icon="down"></i></span>
+        </label>
+      </div>
+      <div class="adjust">
+        <button id="lower" class="step" data-icon="minus" aria-label="Ниже на полтона" title="Ниже на полтона (−)"></button>
+        <output id="result" aria-live="polite"><b id="shift"></b><span id="unit"></span></output>
+        <button id="higher" class="step" data-icon="plus" aria-label="Выше на полтона" title="Выше на полтона (+)"></button>
+      </div>
+      <div class="signs">
+        <button id="simplify" class="link accent" data-icon="guitar" aria-haspopup="dialog">Упростить</button>
+        <div class="segments" role="group" aria-label="Знаки альтерации">
+          <button data-spell="auto">Авто</button>
+          <button data-spell="sharp" title="Диезы" aria-label="Диезы">♯</button>
+          <button data-spell="flat" title="Бемоли" aria-label="Бемоли">♭</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel listen">
+      <div class="heading"><h2>Аккорды песни</h2><i data-icon="sound"></i></div>
+      <p>Нажмите на аккорд, чтобы услышать его и увидеть аппликатуру.</p>
+      <div id="palette" role="group" aria-label="Аккорды песни"></div>
+      <div id="piano" role="group" aria-label="Клавиши фортепиано"></div>
+    </section>
+  </aside>
+  <article class="panel sheet">
+    <div class="song-head">
+        <h1 id="title"></h1>
+        <button id="tonic" data-icon="sound" title="Послушать тонический аккорд">
+          <strong id="tonicName"></strong><span id="ruKey"></span>
+        </button>
+        <button id="shapes" class="link" data-icon="grid" aria-haspopup="dialog">Схемы</button>
+    </div>
+    <button id="playHint" class="link" hidden></button>
+    <div class="actions">
+      <button id="edit" title="Изменить исходный текст" aria-label="Изменить" data-icon="edit"><span>Изменить</span></button>
+      <button id="copy" title="Скопировать текст с аккордами" aria-label="Копировать" data-icon="copy"><span>Копировать</span></button>
+      <button id="download" data-icon="download" title="Скачать TXT" aria-label="Скачать TXT"></button>
+      <button id="print" data-icon="print" title="Печать или сохранение в PDF" aria-label="Печать"></button>
+      <div class="flex"></div>
+      <button id="smaller" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A−</button>
+      <button id="bigger" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
+      <span class="sep"></span>
+      <button id="stage" data-icon="expand" title="Режим чтения" aria-label="Режим чтения"></button>
+    </div>
+    <p id="chartNote" hidden></p>
+    <div id="score" role="group" aria-label="Текст с аккордами"></div>
+  </article>
+</main>
+<div id="quick" aria-label="Тональность при чтении" role="group" hidden>
+  <button id="qdown" class="step" data-icon="minus" aria-label="Ниже на полтона"></button>
+  <button id="qkey" data-icon="sound" title="Послушать тональность"><strong></strong><span></span></button>
+  <button id="qup" class="step" data-icon="plus" aria-label="Выше на полтона"></button>
+</div>
+<dialog id="editor" aria-labelledby="editTitle">
+  <form id="songform">
+    <div class="heading"><h2 id="editTitle"></h2><button class="icon" type="button" data-close data-icon="close" aria-label="Закрыть"></button></div>
+    <div class="edit-body">
+    <label class="field">Название песни<input id="name" type="text" maxlength="160" placeholder="Можно оставить пустым" autocomplete="off"></label>
+    <div id="fromBook" hidden><span id="songNote"></span><a id="origin" target="_blank" rel="noopener noreferrer">Ссылка из PDF ↗</a></div>
+    <div class="heading rawhead"><label for="raw">Текст с аккордами</label>
+      <div><button class="link" type="button" data-icon="sound" id="audioImport">Из аудио</button>
+      <button class="link" type="button" data-icon="upload" id="import">Из файла</button></div>
+      <input hidden type="file" id="audioFile" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg">
+      <input hidden type="file" id="file" accept=".txt,.cho,.chopro,.pro,.crd,.md,.chordpro,text/plain">
+    </div>
+    <p id="audioStatus" role="status" hidden></p>
+    <textarea id="raw" aria-describedby="hint" wrap="off" spellcheck="false" placeholder="Вставьте сюда песню…"></textarea>
+    <p id="hint">Аккорды можно поставить над словами или вписать в текст в квадратных скобках, например [Am]слово. Подходит и запись **Am Dm E** перед строкой.</p>
+    <div class="analysis">
+      <span id="count" aria-live="polite"></span>
+      <label>Исходная тональность <select id="editkey"></select></label>
+    </div>
+    <label class="new-shift" hidden>Для голоса <select id="newShift"></select></label>
+    </div>
+    <div class="footer"><button type="button" class="btn plain" data-close>Отмена</button>
+      <button id="save" class="btn primary" type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+<dialog id="installation" aria-labelledby="installTitle">
+  <div class="heading"><h2 id="installTitle">Установка на iPhone</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <div id="setupSteps">
+    <figure id="qrCode">%%QR%%</figure>
+    <p id="desktopIntro">Наведите камеру iPhone на код и откройте ссылку в Safari.</p>
+    <a id="openSite" href="%%SITE%%">Открыть страницу установки</a>
+    <ol>
+      <li>В Safari нажмите «Поделиться» и выберите «На экран Домой».</li>
+      <li>Если есть переключатель «Открыть как веб-приложение», включите его. Нажмите «Добавить».</li>
+      <li>Откройте «Тональность» с экрана «Домой» при включённом интернете. Дождитесь надписи «Доступно офлайн» под названием.</li>
+    </ol>
+    <p>Добавляйте песни уже в установленном приложении. У него своя библиотека.</p>
+  </div>
+  <div id="offlineInfo" hidden>
+    <p id="offlineStatus" role="status"></p>
+    <button id="retry" class="btn primary" hidden>Повторить загрузку</button>
+    <p>Песни хранятся на этом устройстве. Скачайте копию библиотеки перед удалением приложения или очисткой данных.</p>
+  </div>
+</dialog>
+<dialog id="collection" aria-labelledby="songsTitle">
+  <div class="heading"><h2 id="songsTitle">Песенник</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <input id="findSong" type="search" aria-label="Поиск по песеннику" placeholder="Название или исполнитель" autocomplete="off">
+  <div class="tabs" role="group" aria-label="Песни">
+    <button id="showReady" aria-pressed="true">С аккордами</button>
+    <button id="showBook" aria-pressed="false">Из PDF</button>
+  </div>
+  <p id="bookDescription"></p>
+  <div id="entries" aria-label="Список песен"></div>
+  <div class="heading bottom-tools">
+    <button id="add" class="btn primary" data-icon="plus">Новая песня</button>
+    <button id="bulk" class="link" data-icon="upload">Аудио и TXT</button>
+    <input id="bulkFile" hidden multiple type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.txt,.cho,.chopro,.pro,.crd,.md,.chordpro,text/plain">
+  </div>
+  <div class="backup-tools">
+    <button id="backup" class="link" data-icon="download">Скачать библиотеку</button>
+    <button id="restore" class="link" data-icon="upload">Из копии</button>
+    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  </div>
+  <p role="status" id="libraryStatus" hidden></p>
+</dialog>
+<dialog id="guitar" aria-labelledby="guitarTitle">
+  <div class="heading"><h2 id="guitarTitle">Упростить аккорды</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <div class="tabs" role="group" aria-label="Способ упрощения">
+    <button id="noCapo" aria-pressed="true">Без каподастра</button>
+    <button id="useCapo" aria-pressed="false">С каподастром</button>
+  </div>
+  <div class="heading capo-field"><label id="capoLabel" for="fret">Лад</label><select id="fret"></select></div>
+  <p id="suggestion" aria-live="polite"></p>
+  <div id="changes"></div>
+  <label class="reduce"><input id="reduce" type="checkbox">Убрать надстройки и отдельный бас</label>
+  <p class="fine">Например, Dm7 станет Dm, а G/B станет G. Гармония немного изменится.</p>
+  <div class="footer"><button id="undoGuitar" class="btn plain">Убрать упрощения</button><button id="applyGuitar" class="btn primary">Применить</button></div>
+</dialog>
+<dialog id="diagrams" aria-labelledby="diagramsTitle">
+  <div class="heading"><h2 id="diagramsTitle">Аккорды песни</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <p id="shapeHelp"></p>
+  <div id="shapeGrid"></div>
+</dialog>
+<dialog id="finger" aria-labelledby="fingerTitle">
+  <div class="heading">
+    <button id="backShapes" class="link accent" aria-label="Все схемы" hidden>‹ Схемы</button>
+    <h2 id="fingerTitle">Аппликатура</h2>
+    <button class="icon" data-close data-icon="close" aria-label="Закрыть"></button>
+  </div>
+  <div class="fingering">
+    <div id="fretboard"></div>
+    <div class="finger-info">
+      <button id="hearShape" data-icon="sound" class="btn plain">Послушать</button>
+      <p id="shapeNotes"></p>
+      <button id="otherShape" class="link accent"></button>
+    </div>
+  </div>
+  <p class="legend">Слева толстая струна. × — пропустить, ○ — открытая. Пальцы от 1 (указательный) до 4 (мизинец).</p>
+  <details id="substitution">
+    <summary>Заменить аккорд в песне</summary>
+    <form id="replaceChord">
+      <label id="replaceLabel" for="replaceValue"></label>
+      <div class="heading"><input id="replaceValue" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="36" placeholder="Например, G"><button class="btn primary">Заменить</button></div>
+      <p class="fine" id="replaceInfo" role="status"></p>
+    </form>
+  </details>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="heading"><h2 id="guideTitle">Как подобрать тональность</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <h3>Если петь высоко</h3>
+  <p>Нажмите «−», послушайте первый аккорд и спойте самую высокую фразу. Каждое нажатие опускает песню на полтона. Если петь низко, нажмите «+». Можно использовать и клавиши − и +.</p>
+  <h3>Если уже знаете свою тональность</h3>
+  <p>Проверьте поле «Исходная» и выберите нужное значение в поле «Новая». Приложение сохранит лад и выберет ближайшую тональность. «Сбросить» возвращает исходные аккорды.</p>
+  <h3>Как добавить свою песню</h3>
+  <p>Нажмите «Новая песня». Вставьте аккорды с текстом или откройте текстовый файл. Используйте буквенные обозначения от A до G, где B означает си, а Bb — си-бемоль. Допускается H для си. Первый аккорд даёт лишь подсказку о тональности.</p>
+  <p>В «Песеннике» откройте вкладку «Из PDF». Выберите песню и вставьте свои аккорды или нажмите «Из аудио». Приложение распознаёт основные аккорды на устройстве. Проверьте получившийся черновик на слух.</p>
+  <h3>Как играть проще</h3>
+  <p>«Упростить» подберёт лад каподастра, чтобы сохранить высоту голоса. Без каподастра можно перенести всю песню ниже. «Схемы» показывают аппликатуры от каподастра или верхнего порожка.</p>
+  <p>Нажмите на аккорд в тексте или списке, чтобы услышать его, посмотреть, как зажать струны, или заменить аккорд во всей песне. С клавиатуры выбирайте аккорды и клавиши пианино стрелками и нажимайте пробел. Динамик у названия играет основной аккорд тональности.</p>
+  <p>В режиме чтения оставлены только текст, аккорды и настройки размера. Нажмите Esc для выхода.</p>
+</dialog>
+<dialog id="remove" aria-labelledby="removeTitle">
+  <h2 id="removeTitle">Удалить песню?</h2><p id="removeText"></p>
+  <div class="footer"><button class="btn plain" data-close>Отмена</button><button class="btn primary" id="confirmRemove">Удалить</button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="heading"><h2 id="manualTitle">Выделенный текст</h2><button class="icon" data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <p>Браузер ограничил доступ к буферу обмена. Нажмите Ctrl+C или выберите «Копировать».</p>
+  <textarea readonly id="manualText"></textarea>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data:text/javascript;charset=utf-8;base64,%%DECODER%%"></script>
+<script>
+'use strict';
+%%ENGINE%%
+%%GUITAR%%
+%%DETECT%%
+const catalog = %%CATALOG%%;
+const initialText = %%EXAMPLE%%;
+%%APP%%
+%%SHAPES%%
+%%OFFLINE%%
+</script>
+</body>
+</html>

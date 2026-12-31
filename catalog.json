@@ -1,0 +1,286 @@
+[
+  {
+    "id": 1,
+    "name": "Лететь"
+  },
+  {
+    "id": 2,
+    "name": "От заката до рассвета",
+    "artist": "Место встречи",
+    "url": "https://amdm.ru/akkordi/mesto_vstrechi/5040/ot_zakata_do_rassveta/"
+  },
+  {
+    "id": 3,
+    "name": "Выхода нет",
+    "artist": "Сплин",
+    "url": "https://amdm.ru/akkordi/splin/121655/vyhoda_net/"
+  },
+  {
+    "id": 4,
+    "name": "Сансара",
+    "artist": "Баста",
+    "url": "https://amdm.ru/akkordi/basta/159636/sansara/"
+  },
+  {
+    "id": 5,
+    "name": "Люби меня люби",
+    "artist": "Гречка",
+    "url": "https://amdm.ru/akkordi/grechka/163159/lyubi_menya_lyubi/"
+  },
+  {
+    "id": 6,
+    "name": "Дорога в облака",
+    "artist": "Браво",
+    "url": "https://amdm.ru/akkordi/bravo/97301/doroga_v_oblaka/"
+  },
+  {
+    "id": 7,
+    "name": "Проклятый старый дом",
+    "artist": "Король и Шут",
+    "url": "https://amdm.ru/akkordi/korol_i_shut/1034/proklyatyy_staryy_dom/"
+  },
+  {
+    "id": 8,
+    "name": "House of the Rising Sun"
+  },
+  {
+    "id": 9,
+    "name": "Песня друзей",
+    "artist": "Бременские музыканты",
+    "url": "https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/23138/bremenskie_muzykanty_pesnya_druzey/"
+  },
+  {
+    "id": 10,
+    "name": "Медведица",
+    "artist": "Мумий Тролль",
+    "url": "https://amdm.ru/akkordi/mumiy_troll/24025/medvedica/"
+  },
+  {
+    "id": 11,
+    "name": "Утекай",
+    "artist": "Мумий Тролль",
+    "url": "https://amdm.ru/akkordi/mumiy_troll/3106/utekay/"
+  },
+  {
+    "id": 12,
+    "name": "Rape Me"
+  },
+  {
+    "id": 13,
+    "name": "Heart Shaped Box",
+    "artist": "Nirvana",
+    "url": "https://tabs.ultimate-guitar.com/tab/nirvana/heart-shaped-box-chords-53240",
+    "shift": -5,
+    "target": "B"
+  },
+  {
+    "id": 14,
+    "name": "Duck Tales",
+    "artist": "Darren Criss",
+    "url": "https://tabs.ultimate-guitar.com/tab/darren-criss/duck-tales-chords-1102216"
+  },
+  {
+    "id": 15,
+    "name": "Прекрасное далёко",
+    "artist": "Гостья из будущего",
+    "url": "https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/3018/gostya_iz_budushchego_prekrasnoe_dalyoko/",
+    "shift": -4,
+    "target": "Gm"
+  },
+  {
+    "id": 16,
+    "name": "Как жизнь без весны",
+    "artist": "Гардемарины, вперёд!",
+    "url": "https://amdm.ru/akkordi/pesni_iz_kino_i_multfilmov/15368/gardemariny_vperyod_kak_zhizn_bez_vesny/"
+  },
+  {
+    "id": 17,
+    "name": "In the End",
+    "artist": "Linkin Park",
+    "url": "https://tabs.ultimate-guitar.com/tab/linkin-park/in-the-end-chords-906380",
+    "shift": -2,
+    "source": "Ebm",
+    "note": "Подбор по записи · версия из PDF может отличаться",
+    "raw": "[0:00 · Вступление, 2 раза]\n| Ebm | Db | B | Db |\n\n[0:18 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[0:55 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[1:13 · Куплет, 4 раза]\n| Ebm | Db | B | Db |\n\n[1:50 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:10 · Переход, 2 раза]\n| Ebm | Db | B | Db |\n\n[2:29 · Нарастание, 2 раза]\n| Ebm | Gb | Db | B |\n\n[2:47 · Припев, 2 раза]\n| Ebm | Gb | Db | B |\n\n[3:05 · Финал]\n| Ebm |"
+  },
+  {
+    "id": 18,
+    "name": "Why Don’t You Get a Job?",
+    "artist": "The Offspring",
+    "url": "https://tabs.ultimate-guitar.com/tab/the-offspring/why-dont-you-get-a-job-chords-716585"
+  },
+  {
+    "id": 19,
+    "name": "Сид и Ненси"
+  },
+  {
+    "id": 20,
+    "name": "Omen",
+    "artist": "The Prodigy",
+    "url": "https://tabs.ultimate-guitar.com/tab/the-prodigy/omen-tabs-803638"
+  },
+  {
+    "id": 21,
+    "name": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "url": "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-chords-807883"
+  },
+  {
+    "id": 22,
+    "name": "I Hate Everything About You",
+    "artist": "Three Days Grace",
+    "url": "https://tabs.ultimate-guitar.com/tab/three-days-grace/i-hate-everything-about-you-chords-1049444",
+    "shift": -4,
+    "target": "Cm"
+  },
+  {
+    "id": 23,
+    "name": "Чёрная луна",
+    "url": "https://tabs.ultimate-guitar.com/tab/2415803",
+    "shift": -6,
+    "target": "C#m"
+  },
+  {
+    "id": 24,
+    "name": "What I’ve Done",
+    "artist": "Linkin Park",
+    "url": "https://tabs.ultimate-guitar.com/tab/linkin-park/what-ive-done-chords-746410",
+    "shift": -7,
+    "target": "Am"
+  },
+  {
+    "id": 25,
+    "name": "Frozen — Let It Go",
+    "url": "https://tabs.ultimate-guitar.com/tab/misc-cartoons/frozen-let-it-go-chords-1445224",
+    "shift": 5,
+    "target": "Am"
+  },
+  {
+    "id": 26,
+    "name": "Further on Up the Road",
+    "artist": "Johnny Cash",
+    "url": "https://tabs.ultimate-guitar.com/tab/johnny-cash/further-on-up-the-road-chords-409706"
+  },
+  {
+    "id": 27,
+    "name": "Кончится лето",
+    "url": "https://tabs.ultimate-guitar.com/tab/2411825"
+  },
+  {
+    "id": 28,
+    "name": "Северный ветер",
+    "artist": "Линда",
+    "url": "https://ukula.ru/singer/99394-linda-severnyy-veter.html",
+    "target": "Cm"
+  },
+  {
+    "id": 29,
+    "name": "The Diary of Jane",
+    "trial": -1,
+    "artist": "Breaking Benjamin",
+    "url": "https://tabs.ultimate-guitar.com/tab/breaking-benjamin/the-diary-of-jane-chords-730091",
+    "source": "Bbm",
+    "note": "Подбор по записи · лоу-фай кавер",
+    "raw": "[0:00 · Вступление]\n| Bbm | Bbm |\n\n[0:06 · Первая часть]\n| Bbm | Bbm | Absus2 | Absus2 |\n| Bbm | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Gm7 | Gm7 |\n| Bbsus2 | Bbsus2 | Gbmaj7 | Bbsus4 |\n| Bbsus4 | Eb5 |\n\n[0:56 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[1:24 · Вторая часть]\n| Bbm7 | Bbm7 | Absus2 | Absus2 |\n| Bbm7 | Bb5 | Gb | Bbsus2 |\n| Bbm | Gb |\n\n[1:52 · Припев]\n| Fm | Gb | Db | Ab |\n| Bbm | Gb | Db | Ab |\n| Gb | Ab |\n\n[2:20 · Финал]\n| Bbsus2 | Bbm | Absus2 | Absus2 |\n| Eb5 | Eb5 | Bbsus4 | Absus2 |\n| Gb | Eb5 | Bbsus4 | Bbm |"
+  },
+  {
+    "id": 30,
+    "name": "Королевна"
+  },
+  {
+    "id": 31,
+    "name": "Дракон"
+  },
+  {
+    "id": 32,
+    "name": "Двери Тамерлана",
+    "artist": "Мельница",
+    "url": "https://akkords.pro/songs/melnitsa/dveri-tamerlana/"
+  },
+  {
+    "id": 33,
+    "name": "Around the World (La La La La La)",
+    "artist": "ATC",
+    "url": "https://tabs.ultimate-guitar.com/tab/atc-a-touch-of-class/around-the-world-la-la-la-la-la-chords-1751493"
+  },
+  {
+    "id": 34,
+    "name": "Roulette",
+    "artist": "System of a Down",
+    "url": "https://tabs.ultimate-guitar.com/tab/system-of-a-down/roulette-chords-948592"
+  },
+  {
+    "id": 35,
+    "name": "Fine Again",
+    "artist": "Seether",
+    "url": "https://tabs.ultimate-guitar.com/tab/seether/fine-again-chords-35763"
+  },
+  {
+    "id": 37,
+    "name": "Russians",
+    "artist": "Sting",
+    "url": "https://tabs.ultimate-guitar.com/tab/sting/russians-chords-1498283",
+    "shift": -1,
+    "target": "Bm"
+  },
+  {
+    "id": 38,
+    "name": "We Will Rock You",
+    "artist": "Queen",
+    "url": "https://tabs.ultimate-guitar.com/tab/queen/we-will-rock-you-chords-1022937"
+  },
+  {
+    "id": 39,
+    "name": "I Want to Break Free",
+    "artist": "Queen",
+    "url": "https://tabs.ultimate-guitar.com/tab/queen/i-want-to-break-free-chords-100919"
+  },
+  {
+    "id": 40,
+    "name": "Jango",
+    "artist": "Django Unchained",
+    "url": "https://tabs.ultimate-guitar.com/tab/misc-soundtrack/django-unchained-theme-chords-1753358"
+  },
+  {
+    "id": 41,
+    "name": "Той ден",
+    "artist": "Океан Ельзи",
+    "url": "https://187.amdm.ru/akkordi/okean_elzi/5614/toy_den/"
+  },
+  {
+    "id": 42,
+    "name": "Moana — You’re Welcome",
+    "url": "https://tabs.ultimate-guitar.com/tab/misc-cartoons/moana-youre-welcome-chords-1904336"
+  },
+  {
+    "id": 43,
+    "name": "Искала",
+    "artist": "Земфира",
+    "url": "https://akkords.pro/songs/zemfira/iskala/"
+  },
+  {
+    "id": 44,
+    "name": "Gone Forever",
+    "artist": "Three Days Grace",
+    "url": "https://tabs.ultimate-guitar.com/tab/three-days-grace/gone-forever-chords-977541",
+    "shift": 5
+  },
+  {
+    "id": 45,
+    "name": "Бобр",
+    "artist": "Слава Скрипка",
+    "url": "https://28.amdm.ru/akkordi/slava_skripka/210228/bobr_acoustic/"
+  },
+  {
+    "id": 46,
+    "name": "Солнце Монако",
+    "artist": "Люся Чеботина",
+    "url": "https://86.amdm.ru/akkordi/lyusya_chebotina/187840/solnce_monako/"
+  },
+  {
+    "id": 47,
+    "name": "Валет и дама",
+    "artist": "Король и Шут",
+    "url": "https://8218.amdm.ru/akkordi/korol_i_shut/94335/valet_i_dama/"
+  }
+]
