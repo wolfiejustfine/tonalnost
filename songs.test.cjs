@@ -87,11 +87,20 @@ test('all supplied sections, chords and bass notes appear exactly at the request
       const version=variants[i],song=S.fromBook(version);
       assert.equal(song.capo||0,0);
       assert.equal(song.shift,row.shift??0);
-      const chart=M.parse(song.raw);
+      // Check the exact table before layout expands rows across repeated stanzas.
+      const chart=M.parse(entry.lyrics ? version.previous : song.raw);
       const t=M.transpose(song.source,song.shift);
       assert.equal(t.target,row.key,row.name);
       const expected=parts.flatMap(([, ...lines])=>lines.flatMap(line=>line.split(' ')));
       assert.deepEqual(chart.chords.map(t.format),expected,row.name);
+      if(entry.lyrics) {
+        const shown=M.parse(song.raw).chords.map(t.format);
+        assert.deepEqual(new Set(shown),new Set(expected),row.name);
+        for(const [, ...lines] of parts) {
+          const fragment=lines.flatMap(line=>line.split(' '));
+          assert.ok(shown.some((_,i)=>fragment.every((chord,j)=>shown[i+j]===chord)),row.name);
+        }
+      }
       assert.deepEqual(chart.lines.filter(l=>l.kind==='label' && l.text!=='Слова').map(l=>l.text),parts.map(p=>p[0]));
       assert.equal(S.lookup(row.url||entry.url,book,[]).entry.id,row.id);
     }
@@ -104,6 +113,52 @@ test('all supplied sections, chords and bass notes appear exactly at the request
   }
   const h=book.find(e=>e.id===13);
   assert.deepEqual(M.parse(h.raw).chords.map(c=>c.raw),['A','F','D']);
+});
+test('all seven songbook texts have chords on word boundaries, in the same stanza order',()=>{
+  const aligned=available.filter(e=>e.lyrics);
+  assert.deepEqual(aligned.map(e=>e.id),[1,3,16,21,43,45,47]);
+  let count=0;
+  for(const entry of aligned) {
+    const parsed=M.parse(entry.raw);
+    const lyrics=parsed.lines.filter(line=>line.kind==='lyrics' && line.text);
+    const sections=parsed.lines.filter(line=>line.kind==='label');
+    assert.ok(!sections.some(line=>line.text==='Слова'));
+    assert.equal(sections.length,entry.lyrics.trim().split(/\n\s*\n/).length+(entry.id===3?1:0));
+    assert.equal(parsed.lines.filter(l=>l.kind==='lyrics' && !l.text).length,entry.id===3?1:0);
+    assert.deepEqual(lyrics.map(l=>l.text),entry.lyrics.trim().split(/\n+/));
+    assert.match(entry.note,/примерная/);
+    assert.equal(M.plain(parsed,c=>c.raw),entry.raw);
+    for(const line of lyrics) {
+      count++;
+      assert.equal(line.cells[0]?.pos,0,entry.name);
+      for(const cell of line.cells) {
+        assert.ok(cell.chord && line.text[cell.pos] && /\S/.test(line.text[cell.pos]));
+        assert.ok(!cell.pos || /\s/.test(line.text[cell.pos-1]),entry.name);
+      }
+    }
+  }
+  assert.equal(count,230);
+});
+test('v3 stock charts and backups gain word positions without changing personal settings',()=>{
+  const entries=available.filter(e=>e.lyrics);
+  const old=entries.map(e=>({...S.fromBook(e),raw:e.previous,note:'Слова без разметки.',
+    name:'Личное название',shift:-2,capo:1,spell:'flat',player:{tempo:84,mode:'off'},edits:[['G','G7']]}));
+  const saved=structuredClone(old);
+  const custom={...old[0],id:'personal',raw:old[0].raw+'\nМоя пометка'};
+  const library={bookVersion:3,open:custom.id,zoom:2,songs:[...old,structuredClone(custom)]};
+  assert.ok(S.upgradeBook(library,available));
+  assert.equal(library.bookVersion,4);
+  assert.equal(library.songs.length,entries.length+1);
+  for(const [i,entry] of entries.entries()) {
+    assert.deepEqual(library.songs[i],{...saved[i],raw:entry.raw,note:entry.note});
+    S.updateBuiltin(saved[i],available);
+    assert.deepEqual(saved[i],library.songs[i]);
+  }
+  assert.deepEqual(library.songs.at(-1),custom);
+  assert.equal(S.upgradeBook(library,available),false);
+  const removed={bookVersion:3,songs:[]};
+  S.upgradeBook(removed,available);
+  assert.equal(removed.songs.length,0);
 });
 test('upgrade adds new rows once and leaves local settings, user charts and deletions alone',()=>{
   const existing={...S.fromBook(available.find(x=>x.id===17)),shift:-4,player:{mode:'bass',tempo:98}};

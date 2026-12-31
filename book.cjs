@@ -2,6 +2,7 @@
 // at 2 and also contains a second index entry for «Искала».
 const Music=require('./music');
 const Songs=require('./songs');
+const align=require('./align.cjs');
 const list=require('./catalog.json');
 const excerpts=require('./progressions.json');
 
@@ -12,6 +13,7 @@ function brief(entry, row, parts) {
   const inverse=Music.transpose(row.key,-shift);
   const source=inverse.target;
   const render=Music.transpose(source,shift);
+  const rows=[];
   const groups=parts.map(([label,...lines])=>{
     const chords=lines.map(line=>line.split(' ').map(symbol=>{
       const chord=Music.parseChord(symbol);
@@ -20,12 +22,20 @@ function brief(entry, row, parts) {
       if(render.format(Music.parseChord(original))!==symbol) throw Error(entry.name+' cannot round trip '+symbol);
       return original;
     }).join('    '));
+    rows.push(...chords.map(line=>line.split(/\s+/)));
     return ['['+label+']',...chords].join('\n');
   });
   const lyrics=entry.lyrics || (entry.raw && Songs.text(Music.parse(entry.raw)));
   if(lyrics) groups.push('[Слова]\n'+lyrics.trim());
+  const raw=groups.join('\n\n');
+  const settings={source,defaultShift:shift,brief:true};
+  if(entry.lyrics) {
+    // Keep the exact v3 text to distinguish stock charts from personal edits.
+    const note=[row.note,'Расстановка аккордов примерная.'].filter(Boolean).join(' ');
+    return {...settings,raw:align(entry,rows),previous:raw,note};
+  }
   const note=[row.note,lyrics && 'Слова без разметки.'].filter(Boolean).join(' ');
-  return {raw:groups.join('\n\n'),source,defaultShift:shift,brief:true,note};
+  return {...settings,raw,note};
 }
 
 function buildBook() {

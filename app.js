@@ -56,7 +56,7 @@ const storage = 'tonality.songs.v1';
 const demo = () => ({ id:'sample', name:'Мне нравится', raw:initialText, source:'Am', shift:-2, spell:'auto' });
 const toSong = Songs.fromBook;
 const builtins = catalog.filter(x=>x.raw);
-let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:3, open:'sample', zoom:0 };
+let library = { songs:[demo(),...builtins.map(toSong)],bookVersion:Songs.bookVersion, open:'sample', zoom:0 };
 const validSong = s => s && typeof s.raw === 'string' && typeof s.name === 'string' &&
   typeof s.source === 'string' && /^[A-H][#b]?m?$/.test(s.source) && Number.isInteger(s.shift) &&
   Math.abs(s.shift) <= 11 && ['auto','sharp','flat'].includes(s.spell) &&
@@ -72,16 +72,6 @@ function storeSongs() {
   try { localStorage.setItem(storage, JSON.stringify(library)); }
   catch { toast('Не удалось сохранить в браузере. Скачайте песню в TXT.'); }
 }
-function updateBuiltins(s) {
-  const entry=builtins.find(b=>b.id===s.book);
-  if(!entry) return;
-  if(s.raw===entry.previous || (s.raw===entry.raw && s.id==='book-'+entry.id)) {
-    s.raw=entry.raw;
-    s.note=entry.note;
-    s.tempo??=entry.tempo;
-  }
-}
-if((library.bookVersion||0)<2) library.songs.forEach(updateBuiltins);
 if(Songs.upgradeBook(library,builtins)) storeSongs();
 let transport;
 let song = library.songs.find(s => s.id === library.open) || library.songs[0] || demo();
@@ -321,8 +311,19 @@ function renderScore() {
         }
         const space = text.lastIndexOf(' ',lo);
         end = space > start ? space+1 : lo;
+        // A very short tail looks like a new lyric. Prefer to wrap at a chord
+        // and keep its phrase together, or move the preceding word with it.
+        const tail=text.slice(end).trim();
+        if (space>start && /^\S+(?:\s+\S+)?$/.test(tail)) {
+          const cue=cells.slice().reverse().find(({pos})=>
+            pos>start && pos<=end && /\s/.test(text[pos-1]) && /\S\s+\S/.test(text.slice(pos)) &&
+            textWidth(text.slice(start,pos))>=width*.42 && textWidth(text.slice(pos))<=width);
+          const prev=text.lastIndexOf(' ',space-1);
+          if (cue) end=cue.pos;
+          else if (!/\s/.test(tail) && prev>start && textWidth(text.slice(prev+1))<=width) end=prev+1;
+        }
       }
-      const group = make('div','music-line');
+      const group = make('div',end<text.length?'music-line continues':'music-line');
       let row = make('div','harmony'), after = 0, origin = start;
       while (index < cells.length && (end === text.length || cells[index].pos < end)) {
         const item = cells[index++];
@@ -770,7 +771,7 @@ $('backupFile').onchange = async e => {
   const existing = new Set(library.songs.map(signature));
   const added = [];
   for (const entry of data.songs) {
-    updateBuiltins(entry);
+    Songs.updateBuiltin(entry,builtins);
     const key = signature(entry);
     if (existing.has(key)) continue;
     existing.add(key);

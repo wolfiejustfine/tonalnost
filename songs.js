@@ -107,17 +107,30 @@ const Songs=((M)=>{
     return {id:'book-'+entry.id,book:entry.id,name:entry.name,source:entry.source,spell:'auto',
       shift:entry.defaultShift??entry.shift??entry.trial??0,raw:entry.raw,note:entry.note,tempo:entry.tempo};
   }
+  const bookVersion=4;
+  // Used both on device upgrades and when importing a backup without a version.
+  // Match the old chart byte for byte. Keep all personal settings and edits.
+  function updateBuiltin(song,builtins,from=0) {
+    const entry=builtins.find(b=>b.id===song.book);
+    if(!entry || (from>=2 && !entry.lyrics)) return;
+    if(song.raw===entry.previous || (from<2 && song.raw===entry.raw && song.id==='book-'+entry.id)) {
+      song.raw=entry.raw;
+      song.note=entry.note;
+      song.tempo??=entry.tempo;
+    }
+  }
   // Only install entries introduced since the user's previous release.
   // A deleted song stays deleted and a personal chart always wins.
   function upgradeBook(library,builtins) {
     const from=library.bookVersion||0;
-    if(from>=3) return false;
+    if(from>=bookVersion) return false;
+    for(const song of library.songs) updateBuiltin(song,builtins,from);
     for(const entry of builtins) {
       if((entry.introduced??1)<=from) continue;
       if(library.songs.some(x=>x.book===entry.id || x.id==='book-'+entry.id || x.raw===entry.raw)) continue;
       library.songs.push(fromBook(entry));
     }
-    library.bookVersion=3;
+    library.bookVersion=bookVersion;
     return true;
   }
   function arrangement(s,entry) {
@@ -126,6 +139,6 @@ const Songs=((M)=>{
     if(s.raw===entry.alternate?.raw || s.edition===1) return entry.alternate;
     return null;
   }
-  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup,fromBook,upgradeBook,arrangement};
+  return {text,withLyrics,id3,fileLyrics,options,encode,decode,address,lookup,fromBook,bookVersion,updateBuiltin,upgradeBook,arrangement};
 })(typeof module!=='undefined'?require('./music.js'):Music);
 if(typeof module!=='undefined') module.exports=Songs;
